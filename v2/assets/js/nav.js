@@ -73,6 +73,7 @@
           '<a href="' + prefix + 'cheatsheets.html"' + (here === "cheatsheets.html" ? ' class="active"' : "") + '>速查</a>' +
           '<a href="' + prefix + 'sorting.html"' + (here === "sorting.html" ? ' class="active"' : "") + '>排序</a>' +
           '<a href="' + prefix + 'exam-pitfalls.html"' + (here === "exam-pitfalls.html" ? ' class="active"' : "") + '>易错</a>' +
+          '<a href="' + prefix + 'classroom.html"' + (here === "classroom.html" || here === "classroom-20261115.html" ? ' class="active"' : "") + '>课堂</a>' +
         "</nav>" +
         '<div class="header-actions v2-header-actions">' +
           '<button class="v2-palette-btn" type="button" data-v2-palette title="搜索全站（Ctrl+K）" aria-label="搜索全站">' +

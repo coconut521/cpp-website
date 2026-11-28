@@ -338,20 +338,20 @@
   /* ============================================================
    * 5. 专题页隐喻
    * ============================================================ */
-  function specialHead(key, count) {
+  function specialHead(key, count, unit) {
     var info = config().specials[key] || {};
     var el = document.createElement("section");
     el.className = "v2-special-head";
     el.innerHTML =
       '<div class="v2-special-kicker">' + esc(info.kicker || "SPECIAL") + "</div>" +
-      '<div class="v2-special-title-row"><h1>' + esc(info.title || pageTitle()) + '</h1><span class="v2-special-stamp">' + (count != null ? count : "—") + " 件</span></div>" +
+      '<div class="v2-special-title-row"><h1>' + esc(info.title || pageTitle()) + '</h1><span class="v2-special-stamp">' + (count != null ? count : "—") + " " + esc(unit || "件") + "</span></div>" +
       '<p class="v2-special-lead">' + esc(info.lead || "") + "</p>";
     return el;
   }
 
-  function insertSpecialHead(main, key, count) {
+  function insertSpecialHead(main, key, count, unit) {
     var oldHeader = $("header", main);
-    var head = specialHead(key, count);
+    var head = specialHead(key, count, unit);
     if (oldHeader) {
       oldHeader.parentNode.insertBefore(head, oldHeader);
       oldHeader.remove();
@@ -428,6 +428,23 @@
     if (practice) practice.classList.add("v2-practice");
   }
 
+  /* 课堂回顾：目录页是听课存档（LECTURE LOG），回顾页沿用 Listing 检查器 */
+  function initClassroomPage(main) {
+    var key = HERE.replace(/\.html$/, "");
+    var cfgKey = config().specials[key] ? key : "classroom";
+    var sessions = $$("a.cls-session", main).length;
+    var listings = $$(".example-card", main).length;
+    if (cfgKey === "classroom") {
+      insertSpecialHead(main, "classroom", sessions || null, sessions ? "期" : null);
+    } else {
+      insertSpecialHead(main, cfgKey, listings || null, listings ? "例" : null);
+      upgradeListings(main, "CLS");
+    }
+    wrapTables(main);
+    var list = document.getElementById("session-list");
+    if (list) list.classList.add("v2-lecture-log");
+  }
+
   function initSortingPage(main) {
     var data = window.SORTING_DATA || [];
     var head = insertSpecialHead(main, "sorting", data.length || 7);
@@ -476,6 +493,7 @@
     else if (HERE === "cheatsheets.html") initCheatsheetsPage(main);
     else if (HERE === "exam-pitfalls.html") initPitfallsPage(main);
     else if (HERE === "sorting.html") initSortingPage(main);
+    else if (HERE === "classroom.html" || HERE.indexOf("classroom-") === 0) initClassroomPage(main);
   }
 
   /* ============================================================
@@ -726,7 +744,7 @@
     var main = $("main.container");
     if (main && !main.id) main.id = "v2-main";
     if (CHAPTER_ID && main && main.classList.contains("chapter")) initChapterPage();
-    else if (HERE === "errors.html" || HERE === "cheatsheets.html" || HERE === "exam-pitfalls.html" || HERE === "sorting.html") initSpecialPage();
+    else if (HERE === "errors.html" || HERE === "cheatsheets.html" || HERE === "exam-pitfalls.html" || HERE === "sorting.html" || HERE === "classroom.html" || HERE.indexOf("classroom-") === 0) initSpecialPage();
     polishHeaderButtons();
     initPalette();
   }

@@ -62,11 +62,12 @@
     }
     var nav = "";
     nav += '<a href="' + prefix + 'index.html" class="' + (here === "index.html" ? "active" : "") + '">首页</a>';
-    var e = sp("errors"), c = sp("cheatsheets"), s = sp("sorting"), p = sp("exam-pitfalls");
+    var e = sp("errors"), c = sp("cheatsheets"), s = sp("sorting"), p = sp("exam-pitfalls"), cl = sp("classroom");
     if (e) nav += '<a href="' + prefix + e.file + '" class="' + (here === e.file ? "active" : "") + '">错误博物馆</a>';
     if (c) nav += '<a href="' + prefix + c.file + '" class="' + (here === c.file ? "active" : "") + '">速查表</a>';
     if (s) nav += '<a href="' + prefix + s.file + '" class="' + (here === s.file ? "active" : "") + '">排序专题</a>';
     if (p) nav += '<a href="' + prefix + p.file + '" class="' + (here === p.file ? "active" : "") + '">易错点</a>';
+    if (cl) nav += '<a href="' + prefix + cl.file + '" class="' + (here === cl.file || here === "classroom-20261115.html" ? "active" : "") + '">小课堂</a>';
     nav += '<a href="' + prefix + 'index.html#toc">目录</a>';
 
     var html =

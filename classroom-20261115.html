@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>期中复习专题（生科院+0991）| 蔡蔡的小课堂</title>
+<script src="assets/js/theme-init.js"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main class="container">
+
+  <p class="crumbs"><a href="index.html">首页</a> / <a href="classroom.html">蔡蔡的小课堂</a> / 期中复习专题（2026-11-15）</p>
+
+  <header>
+    <h1>期中复习专题（生科院+0991）课堂回顾</h1>
+    <p class="muted">2026 年 11 月 15 日的期中复习课：一条主线把前半学期串起来——<b>框架 → cout/cin → 变量 → 句子·词组·单词 → if → switch → for → 九九乘法表 → 数组</b>。重点考题示例都配了「逐步执行」。</p>
+  </header>
+
+  <!-- ================= 课堂信息 ================= -->
+  <section class="card" id="cls-info">
+    <h2 style="margin-top:0">课堂信息</h2>
+    <table class="data-table">
+      <tr><th style="width:110px">日期</th><td>2026-11-15（周六）</td></tr>
+      <tr><th>听课班级</th><td>生科院 · 0991 班</td></tr>
+      <tr><th>课型</th><td>期中复习专题（第 1 次课）</td></tr>
+      <tr><th>主线</th><td>课前准备 → cout/cin → 变量 → 句子·词组·单词 → if → switch → for → 九九乘法表 → 数组入门</td></tr>
+      <tr><th>使用方式</th><td>每段示例代码带「复制 / 下载 .cpp / 预期输出 / 逐步执行」；考点示例请务必单步跟一遍，随堂测验在页面末尾</td></tr>
+    </table>
+  </section>
+
+  <!-- ================= 复习目标 ================= -->
+  <section class="card">
+    <h2 style="margin-top:0">这节课结束后，你应该能</h2>
+    <ul>
+      <li>不假思索地默写出程序<b>框架</b>，并说清「现阶段为什么不用深究框架本身」。</li>
+      <li>用 <code>cout</code> 串联输出、用 <code>cin</code> 读入，并解释为什么 <code>cin</code> 之前必须先有<b>变量</b>。</li>
+      <li>说清变量五件事：类型、命名规则、初始化写法、<code>=</code> 的方向、取值范围（含 unsigned 回绕与 int 溢出的区别）。</li>
+      <li>用「<b>句子 / 词组 / 单词</b>」三层视角读代码：表达式既有过程又有返回值，身份由它出现的位置决定。</li>
+      <li>手写 if / else if / switch，并破解两类经典考题：<b>条件里的 ++、--</b> 与 <b>被跳过的分支</b>。</li>
+      <li>用「<b>ABCD 模型</b>」拆解 for 的执行顺序，写出九九乘法口诀表。</li>
+      <li>定义数组、按下标访问（从 0 开始）、写遍历循环，并知道越界为什么危险。</li>
+    </ul>
+    <p class="small muted">涉及章节：<a href="chapters/ch01-variables.html">第1章 变量与基本类型</a> · <a href="chapters/ch02-operators.html">第2章 运算符与表达式</a> · <a href="chapters/ch03-control-flow.html">第3章 控制流</a> · <a href="chapters/ch06-arrays-strings.html">第6章 数组与字符串</a>（回顾里每个知识点都链回原章节）。</p>
+  </section>
+
+  <!-- ================= 0. 课前准备 ================= -->
+  <h2>0. 课前准备：字体与框架</h2>
+
+  <h3>0-1 为什么要用等宽字体</h3>
+  <p>代码和文章不一样：<b>文章靠语感读，代码靠对齐读</b>。等宽字体（每个字符占相同宽度）让缩进层级一眼可见，还能帮你躲开两个经典混淆：<code>1 / l / I</code> 和 <code>0 / O</code>。看下面同一份代码在两种字体里的区别：</p>
+  <div class="compare">
+    <div class="compare-col good">
+      <h4>✅ 等宽字体（Consolas 等）</h4>
+      <pre style="margin:0"><code style="background:transparent;padding:0">int    score = 95;
+double weight = 62.5;
+char   grade = 'A';
+if (score &gt; 90) {
+    cout &lt;&lt; "优秀";
+}</code></pre>
+      <p class="small muted" style="margin:8px 0 0">每列严格对齐，层级一目了然。</p>
+    </div>
+    <div class="compare-col badc">
+      <h4>❌ 比例字体（正文宋体/雅黑）</h4>
+      <pre style="margin:0"><code style="background:transparent;padding:0;font-family:Georgia,'Times New Roman',serif">int    score = 95;
+double weight = 62.5;
+char   grade = 'A';
+if (score &gt; 90) {
+    cout &lt;&lt; "优秀";
+}</code></pre>
+      <p class="small muted" style="margin:8px 0 0">空格被「挤瘦」，缩进忽宽忽窄，配对全靠猜；<code>l</code> 和 <code>1</code> 几乎长一个样。</p>
+    </div>
+  </div>
+  <div class="note"><b>设置方式（Visual Studio）：</b>菜单栏 <b>工具 → 选项 → 环境 → 字体和颜色</b>，「显示项」选<b>文本编辑器</b>，字体选 <code>Consolas</code> / <code>Cascadia Mono</code> / <code>等距更纱黑体</code> 等任一等宽字体。VS Code 在设置里搜 <code>editor.fontFamily</code>，默认值本身就是等宽的，不用改也能用。</div>
+
+  <h3>0-2 「框架意识」：先会搭，不必深究</h3>
+  <p>每个 C++ 程序都长下面这个样子——<code>#include</code>、<code>using namespace std;</code>、<code>main</code> 函数、<code>return 0;</code>。现阶段的要求只有一条：<b>会默写、会往里填正文</b>。框架里每一行的原理（预处理是什么、命名空间是什么、main 的返回值给谁看），等学到<a href="chapters/ch04-functions.html">第4章 函数</a>、见到多文件工程时回头再补，现在背下来就是最高效的学法。</p>
+
+  <article class="example-card" id="cls-ex-01">
+    <div class="ex-head">
+      <h3 class="ex-title">示例1：最小可用框架</h3>
+      <div class="ex-meta"><span class="tag">知识点：程序框架</span><span class="tag green">必背</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // 框架已经搭好，正文从这里开始写
+    cout &lt;&lt; "Hello, 期中!" &lt;&lt; endl;
+
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">Hello, 期中!</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>框架四件套，各司其职</h4>
+      <ul>
+        <li><code>#include &lt;iostream&gt;</code>：把「输入输出工具箱」搬进来，<code>cout</code>/<code>cin</code>/<code>endl</code> 都住在里面。</li>
+        <li><code>using namespace std;</code>：标准库的东西都放在名叫 <code>std</code> 的「柜子」里，这句等于说「柜门常开」——之后直接写 <code>cout</code>，不用写全名 <code>std::cout</code>。</li>
+        <li><code>int main() { ... }</code>：程序入口。操作系统运行程序时，<b>从这里进场</b>；花括号 <code>{ }</code> 圈出「正文的地盘」。</li>
+        <li><code>return 0;</code>：向操作系统汇报「程序正常收工」。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>现阶段怎么用框架</h4>
+      <ul>
+        <li>每次新建源文件，先把框架一字不差敲出来（练到 30 秒内完成），再往 <code>main</code> 里填正文。</li>
+        <li>编译报错时先检查框架：头文件拼错、丢了分号、少了花括号，占新手报错的一大半（见<a href="errors.html#err-missing-semicolon">错误博物馆：缺分号</a>）。</li>
+        <li>原章节的完整讲解见<a href="chapters/ch01-variables.html#ch01-ex-01">第1章 示例1：定义变量并输出</a>。</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="example-card" id="cls-ex-02">
+    <div class="ex-head">
+      <h3 class="ex-title">练习：把最小框架拼回正确顺序</h3>
+      <div class="ex-meta"><span class="tag purple">互动练习</span></div>
+    </div>
+    <p>下面 6 行被打乱了，拖动（或用 ↑↓ 按钮）还原成能直接编译运行的程序：</p>
+    <div class="widget-parsons"><script type="application/json" class="parsons-data">{ "title": "拼回最小框架",
+      "items": [
+      "#include <iostream>",
+      "using namespace std;",
+      "int main() {",
+      "cout << \"框架搭好了！\" << endl;",
+      "return 0;",
+      "}"
+      ], "hint": "三件套打头：include 搬工具箱、using 开柜门、main 进门；正文夹在花括号里；return 0 收工、右花括号关门。",
+    "explain": "工具箱（include / using）必须在正文之前；main 的花括号圈住正文；return 0; 的分号不能丢；最后用 } 关门。顺序错了编译器会立刻喊停。" }</script></div>
+  </article>
+
+  <!-- ================= 1. cout 和 cin ================= -->
+  <h2>1. cout 和 cin：程序的第一句话与第一份输入</h2>
+
+  <h3>1-1 cout：用 &lt;&lt; 把内容串起来</h3>
+  <p><code>cout</code> 读作「C-out」，负责把内容<b>送到屏幕</b>。<code>&lt;&lt;</code> 像<b>传送带</b>：可以把好几段内容串在同一条传送带上，按顺序依次送出；每段之间不会自动加空格，想要空格要自己输出 <code>" "</code>。<code>endl</code> = <b>end l</b>ine（小写字母 L，不是数字 1），效果是<b>换行</b>。</p>
+
+  <article class="example-card" id="cls-ex-03">
+    <div class="ex-head">
+      <h3 class="ex-title">示例2：<< 串联与 endl</h3>
+      <div class="ex-meta"><span class="tag">知识点：cout / endl</span><span class="tag green">入门必会</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "我" &lt;&lt; "爱" &lt;&lt; "C++" &lt;&lt; endl;   // 传送带串 4 段，段间不加空格
+    cout &lt;&lt; "3 + 5 = " &lt;&lt; 3 + 5 &lt;&lt; endl;     // 字符串和算式可以混着串
+    cout &lt;&lt; endl;                            // 只输出一个 endl：空一行
+    cout &lt;&lt; "最后一句。" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">我爱C++
+3 + 5 = 8
+
+最后一句。</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>逐行解释</h4>
+      <ul>
+        <li><b>第5行</b>：三段字符串依次送出，中间<b>不加任何东西</b>——所以贴成「我爱C++」。想留空格就输出 <code>" "</code>。</li>
+        <li><b>第6行</b>：串到 <code>3 + 5</code> 时，cout 先<b>取表达式的值</b>（8）再送出——还记得 0-2 说的吗，正文才是我们真正学的地方。</li>
+        <li><b>第7行</b>：单独一个 <code>endl</code> = 只换一行，常用来做空行。</li>
+        <li>换行也可以用 <code>"\n"</code> 实现，两者区别见下个小节的转义字符。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>考点与延伸</h4>
+      <ul>
+        <li><code>endl</code> 与 <code>"\n"</code> 的细微区别（缓冲区刷新）现在不必记，当作「都能换行」用即可；常用转义符速查见<a href="cheatsheets.html#cs-cout-format">速查表 · cout 输出格式</a>。</li>
+        <li>完整讲解见<a href="chapters/ch01-variables.html#ch01-ex-01">第1章 示例1</a>。</li>
+      </ul>
+    </div>
+  </article>
+
+  <h3>1-2 转义字符：\n 与 \\</h3>
+  <p>有些字符「说不出口」——比如换行、反斜杠本身、字符串里的双引号。这时用<b>转义字符</b>：反斜杠 <code>\</code> 开头 + 一个字母，两个字符合成<b>一个</b>看不见或特殊的字符。<code>\n</code>（newline）换行；<code>\\</code> 输出一个反斜杠；<code>\"</code> 在字符串里打双引号；<code>\t</code> 制表符对齐。</p>
+
+  <article class="example-card" id="cls-ex-04">
+    <div class="ex-head">
+      <h3 class="ex-title">示例3：四个最常用的转义字符</h3>
+      <div class="ex-meta"><span class="tag">知识点：转义字符</span><span class="tag amber">高频考点</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "第一行\n第二行" &lt;&lt; endl;              // \n：换行
+    cout &lt;&lt; "文件在 C:\\temp\\score.txt" &lt;&lt; endl;  // \\：输出一个反斜杠
+    cout &lt;&lt; "他说：\"及格了！\"" &lt;&lt; endl;           // \"：字符串里打双引号
+    cout &lt;&lt; "A\tB\tC" &lt;&lt; endl;                     // \t：制表符，拿来对齐
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">第一行
+第二行
+文件在 C:\temp\score.txt
+他说："及格了！"
+A	B	C</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>逐行解释</h4>
+      <ul>
+        <li><b>第5行</b>：<code>\n</code> 是「两个字符合成一个换行动作」，字符串在这里被切成两行显示。</li>
+        <li><b>第6行</b>：<code>\\</code> 合成一个真正的反斜杠字符——想打印 Windows 路径必会踩到。源码里写两个，屏幕上出一个。</li>
+        <li><b>第7行</b>：<code>\"</code> 让双引号「成为内容」而不是「结束字符串」。</li>
+        <li><b>第8行</b>：<code>\t</code> 跳到下一个制表位，做表格对齐时好用（第 7 节的乘法表会再用它）。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>考点与延伸</h4>
+      <ul>
+        <li>常考：<code>cout &lt;&lt; "a\\b";</code> 输出什么？——<code>a\b</code>（源码两个，输出一个）。</li>
+        <li>完整转义符表格见<a href="cheatsheets.html#cs-escape-chars">速查表 · 转义字符</a>与<a href="chapters/ch01-variables.html#ch01-ex-08">第1章 示例8</a>。</li>
+      </ul>
+    </div>
+  </article>
+
+  <h3>1-3 cin：让程序「听」用户说话</h3>
+  <p><code>cin</code> 读作「C-in」，方向和 <code>cout</code> 正好相反：不是程序往外说话，而是<b>把用户敲的内容收进来</b>。注意箭头方向：<code>cin &gt;&gt; age</code> 是把数据「推入」变量 <code>age</code>。但问题来了——收进来的数据<b>放哪</b>？必须先准备一个「盒子」，这个盒子就叫<b>变量</b>。于是我们被 cin 自然引到了下一节的主角。</p>
+
+  <article class="example-card" id="cls-ex-05">
+    <div class="ex-head">
+      <h3 class="ex-title">示例4：读入一个年龄</h3>
+      <div class="ex-meta"><span class="tag">知识点：cin → 引出变量</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int age;                     // 先准备「盒子」：定义变量 age（下节主角）
+    cout &lt;&lt; "你今年多大了？";     // 提示语不带 endl：光标留在原地等输入
+    cin &gt;&gt; age;                  // 从键盘读一个整数，推进盒子里
+    cout &lt;&lt; "明年你就 " &lt;&lt; age + 1 &lt;&lt; " 岁啦" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 交互示例（输入 19）</div>
+      <pre><code class="output-text">你今年多大了？19
+明年你就 20 岁啦</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>逐行解释</h4>
+      <ul>
+        <li><b>第5行</b>：<code>int age;</code> 只是「预订盒子」，还没有值——为什么危险，2-4 会讲。</li>
+        <li><b>第6行</b>：提示语<b>故意不加换行</b>，这样用户的输入会跟在问句后面（看交互示例的第一行）。</li>
+        <li><b>第7行</b>：<code>cin &gt;&gt; age</code>：箭头指向变量——数据流向盒子。输入 <code>19</code> 回车，19 就存进了 age。</li>
+        <li><b>第8行</b>：<code>age + 1</code> 先取盒子里现在的值加 1，再被 cout 送出。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>考点与延伸</h4>
+      <ul>
+        <li><code>&gt;&gt;</code> 遇到空格/回车就停：想读「带空格的一句话」要用 <code>getline</code>（见<a href="chapters/ch06-arrays-strings.html#ch06-ex-12">第6章 示例12</a>，期末的伏笔）。</li>
+        <li>输入类型和变量类型不匹配（比如往 int 里敲 abc）会让 cin 进入出错状态——现阶段先记住「输什么类型，看提示」。</li>
+        <li>速查表：<a href="cheatsheets.html#cs-cin">cin 常用操作</a>。</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ================= 2. 变量 ================= -->
+  <h2>2. 变量：程序的记忆</h2>
+  <p>变量 = <b>内存里的一块空间 + 一个名字 + 一个当前值</b>。类型决定空间多大、能装什么值。本节把变量的「一生」过一遍：出生（定义/初始化）→ 改值（=）→ 极限（取值范围）→ 特殊性格（const、bool）→ 小动作（++、--）。</p>
+
+  <h3>2-1 类型与命名规则</h3>
+  <p>现阶段常用的四种类型：</p>
+  <table class="data-table">
+    <tr><th>类型</th><th>装什么</th><th>典型大小</th><th>例子</th></tr>
+    <tr><td><code>int</code></td><td>整数</td><td>4 字节（约 ±21 亿）</td><td><code>int age = 18;</code></td></tr>
+    <tr><td><code>double</code></td><td>小数（双精度浮点）</td><td>8 字节（15~16 位有效数字）</td><td><code>double score = 92.5;</code></td></tr>
+    <tr><td><code>char</code></td><td>单个字符</td><td>1 字节</td><td><code>char grade = 'A';</code>（单引号）</td></tr>
+    <tr><td><code>bool</code></td><td>真 / 假</td><td>1 字节</td><td><code>bool pass = true;</code></td></tr>
+  </table>
+  <p><b>命名规则（编译器强制）：</b>只能由字母、数字、下划线组成；<b>不能用数字开头</b>；<b>不能用关键字</b>（<code>int</code>、<code>for</code>、<code>return</code>…）；区分大小写（<code>Age</code> 和 <code>age</code> 是两个变量）。<b>命名建议（老师要求）：</b>见名知义，用 <code>score</code> 不用 <code>a1</code>。</p>
+
+  <article class="example-card" id="cls-ex-06">
+    <div class="ex-head">
+      <h3 class="ex-title">示例5：合法与非法的变量名</h3>
+      <div class="ex-meta"><span class="tag">知识点：类型 / 命名规则</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int age = 18;            // 整数：int
+    double score = 92.5;     // 小数：double
+    char grade = 'A';        // 单个字符用单引号
+    int _count = 1;          // 下划线开头：合法
+    // int 2b = 2;           // ❌ 数字开头，编译不过
+    // int for = 3;          // ❌ 关键字不能当名字
+    cout &lt;&lt; age &lt;&lt; " " &lt;&lt; score &lt;&lt; " " &lt;&lt; grade &lt;&lt; " " &lt;&lt; _count &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">18 92.5 A 1</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>逐行解释</h4>
+      <ul>
+        <li><b>第5~8行</b>：一行一个变量，类型在前、名字在后、初值随手给上（不给初值的后果见示例 8）。</li>
+        <li><b>第9~10行</b>：两条最典型的命名错误，用注释保住整个程序能编译——把注释去掉试试，看编译器怎么骂（更多报错见<a href="errors.html#err-keyword-as-name">错误博物馆：关键字当名字</a>）。</li>
+        <li><b>第11行</b>：一次串出四个变量，中间用 <code>" "</code> 手动补空格。</li>
+      </ul>
+    </div>
+  </article>
+
+  <h3>2-2 初始化的几种写法</h3>
+  <p>「给变量出生时的第一份值」叫<b>初始化</b>。C++ 提供了好几种写法，效果在现阶段几乎一样，但严格程度不同：</p>
+
+  <article class="example-card" id="cls-ex-07">
+    <div class="ex-head">
+      <h3 class="ex-title">示例6：= 、 () 、 {} 三种初始化</h3>
+      <div class="ex-meta"><span class="tag">知识点：初始化</span><span class="tag amber">高频考点</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a = 1;      // ① 拷贝初始化：最常用、最眼熟
+    int b(2);       // ② 直接初始化：函数式写法
+    int c{3};       // ③ 列表初始化：最严格，禁止「悄悄丢精度」
+    int d{};        // ④ 空花括号：初始化为 0
+    cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b &lt;&lt; " " &lt;&lt; c &lt;&lt; " " &lt;&lt; d &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">1 2 3 0</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>逐行解释</h4>
+      <ul>
+        <li><b>第5~7行</b>：三种写法都把变量送到了指定值；考试和日常用 ①，工程推荐 ③。</li>
+        <li><b>第7行</b>：③ 的严格体现在——<code>int x = 3.9;</code> 会<b>悄悄</b>把 3.9 砍成 3，而 <code>int x{3.9};</code> <b>直接编译报错</b>，把丢精度扼杀在编译期（对比见<a href="chapters/ch01-variables.html#ch01-ex-05">第1章 示例5</a>）。</li>
+        <li><b>第8行</b>：<code>d{}</code> = 清零。<b>考试爱考：</b><code>int d{};</code> 的值是 <code>0</code>。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>必须分清的一对</h4>
+      <ul>
+        <li><b>初始化</b>（出生时给第一份值）≠ <b>赋值</b>（出生后擦掉旧值写新值）。语法上初始化用 <code>= 值</code> / <code>(值)</code> / <code>{值}</code>，赋值只有 <code>=</code>。</li>
+        <li>五种写法的完整对比见<a href="chapters/ch01-variables.html#ch01-ex-02">第1章 示例2：五种初始化写法</a>。</li>
+      </ul>
+    </div>
+  </article>
+
+  <h3>2-3 = 的意义：从右往左的传送</h3>
+  <p><code>=</code> 不是「相等」，是<b>传送</b>：把<b>右边算出来的值</b>抄给<b>左边的变量</b>。方向永远<b>从右到左</b>——所以连续等号也是从最右边开始往左传。但<b>定义变量的同时</b>不能写连续等号：被传送的变量必须<b>先出生</b>，才能收值。</p>
+
+  <article class="example-card" id="cls-ex-08">
+    <div class="ex-head">
+      <h3 class="ex-title">示例7：连续等号：哪里行、哪里不行</h3>
+      <div class="ex-meta"><span class="tag">知识点：赋值方向</span><span class="tag amber">高频考点</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a;
+    int b;
+    a = b = 5;        // 从右往左：5 给 b，b 的值（5）再给 a
+    // int x = y = 5;   // ❌ 编译错误：y 还没出生就被使用
+    int x = 5;        // 定义的同时给值，一步到位
+    cout &lt;&lt; "a=" &lt;&lt; a &lt;&lt; " b=" &lt;&lt; b &lt;&lt; " x=" &lt;&lt; x &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">a=5 b=5 x=5</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>逐行解释</h4>
+      <ul>
+        <li><b>第7行</b>：<code>a = b = 5</code> 等价于 <code>a = (b = 5)</code>：先算右边的 <code>b = 5</code>（b 变 5，这个式子本身的值也是 5），再把 5 传给 a。</li>
+        <li><b>第8行</b>：把注释去掉会编译报错——<code>y</code> 在收到值之前根本不存在。想一行定义两个并赋同值，要写 <code>int x = 5, y = 5;</code>。</li>
+        <li><b>课堂追问：</b><code>a == b</code>（两个等号）才是「判断相等」；一个等号是传送，两个等号是比较——考试把 <code>if (a = 5)</code> 当陷阱出，见<a href="exam-pitfalls.html#pf-eqeq">易错点：= 与 ==</a>。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>延伸</h4>
+      <ul>
+        <li>赋值的「右结合」与三目、逗号运算符一起讲透了，见<a href="chapters/ch02-operators.html#ch02-ex-08">第2章 示例8：赋值右结合</a>。</li>
+      </ul>
+    </div>
+  </article>
+
+  <h3>2-4 一次建立多个变量</h3>
+  <p>同一行可以用逗号隔开建多个变量，但<b>每个变量自己带 <code>=</code> 才有自己的初值</b>——这是本节最大的坑。</p>
+
+  <article class="example-card" id="cls-ex-09">
+    <div class="ex-head">
+      <h3 class="ex-title">示例8：int a, b; 的真实含义</h3>
+      <div class="ex-meta"><span class="tag">知识点：多变量定义</span><span class="tag amber">易错</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int c = 1, d = 2;       // 一行两个，各给各的值
+    int e, f = 5;           // ⚠ 只有 f 拿到 5；e 没有初值！
+    e = 9;                  // 用之前补上
+    int g = 3, h = g + 1;   // 还可以用同一行里刚出生的 g
+    cout &lt;&lt; c &lt;&lt; " " &lt;&lt; d &lt;&lt; " " &lt;&lt; e &lt;&lt; " " &lt;&lt; f &lt;&lt; " " &lt;&lt; g &lt;&lt; " " &lt;&lt; h &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">1 2 9 5 3 4</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>逐行解释</h4>
+      <ul>
+        <li><b>第5行</b>：<code>c</code>、<code>d</code> 都有初值，安全。</li>
+        <li><b>第6行</b>：<code>int e, f = 5;</code> 里 <code>= 5</code> 只属于 <code>f</code>；<code>e</code> 是个「没装东西的空盒」——它的值是内存里恰好剩下的随机数。<b>读空盒是未定义行为</b>（程序什么都可能发生），所以第 7 行先给 e 补上值再用。</li>
+        <li><b>第8行</b>：<code>h = g + 1</code> 用到了同一行刚出生的 <code>g</code>——合法，因为逗号从左往右逐个定义。</li>
+      </ul>
+    </div>
+    <div class="ub-warning"><b>未初始化就使用</b>是未定义行为：调试时「每次运行结果不一样」的灵异事件，多半源头在这里。规则：变量出生时就给值（<code>int e{};</code> 至少清零）。</div>
+    <div class="ex-variants">
+      <h4>延伸</h4>
+      <ul>
+        <li>未初始化变量的示范与原理见<a href="chapters/ch01-variables.html#ch01-ex-11">第1章 示例11</a>。</li>
+      </ul>
+    </div>
+  </article>
+
+  <h3>2-5 值的范围</h3>
+  <p>每种类型能装的值有上限和下限。超过边界的处理方式，<b>unsigned 和 int 完全不同</b>——这是期中之后的必考对比。</p>
+
+  <h4>2-5-1 INT_MAX：先认识 bit 和 byte</h4>
+  <p><b>bit（位）</b>是内存最小单位，存一个 0 或 1；<b>byte（字节）= 8 bit</b>。<code>int</code> 占 4 字节 = 32 位，其中 1 位存正负号，剩 31 位存数值，所以最大是 2<sup>31</sup> − 1 = <b>2147483647</b>（约 21 亿，10 位数）。这个常数有个官方名字 <code>INT_MAX</code>，住在 <code>&lt;climits&gt;</code> 工具箱里。</p>
+
+  <article class="example-card" id="cls-ex-10">
+    <div class="ex-head">
+      <h3 class="ex-title">示例9：把 int 的家底打印出来</h3>
+      <div class="ex-meta"><span class="tag">知识点：INT_MAX / bit / byte</span><span class="tag amber">高频考点</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+#include &lt;climits&gt;     // INT_MAX、INT_MIN、CHAR_BIT 都住在这个工具箱里
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "int 占 " &lt;&lt; sizeof(int) &lt;&lt; " 字节" &lt;&lt; endl;
+    cout &lt;&lt; "1 字节 = " &lt;&lt; CHAR_BIT &lt;&lt; " 位（bit）" &lt;&lt; endl;
+    cout &lt;&lt; "INT_MAX = " &lt;&lt; INT_MAX &lt;&lt; endl;
+    cout &lt;&lt; "INT_MIN = " &lt;&lt; INT_MIN &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">int 占 4 字节
+1 字节 = 8 位（bit）
+INT_MAX = 2147483647
+INT_MIN = -2147483648</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>要点</h4>
+      <ul>
+        <li><b>账这么算</b>：4 字节 × 8 位 = 32 位；去掉 1 位符号剩 31 位；2<sup>31</sup> − 1 = 2147483647。考试让你「估算 int 最大值」，就写这笔账。</li>
+        <li><code>sizeof(int)</code> 问「int 占几字节」——<code>sizeof</code> 的两种用法下一小节正式讲。</li>
+        <li><code>CHAR_BIT</code> = 「一个字节的位数」，标准规定为 8。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>延伸</h4>
+      <ul>
+        <li>溢出（越过 INT_MAX）会发生什么？int 和 unsigned 的待遇完全不同——看完下面两小节再回到<a href="chapters/ch01-variables.html#ch01-ex-04">第1章 示例4：unsigned 的回绕</a>对比。<code>sizeof</code> 全家福见<a href="chapters/ch01-variables.html#ch01-ex-03">第1章 示例3</a>。</li>
+      </ul>
+    </div>
+  </article>
+
+  <h4>2-5-2 int 和 double 互相赋值</h4>
+  <article class="example-card" id="cls-ex-11">
+    <div class="ex-head">
+      <h3 class="ex-title">示例10：double d = 3; 与 int k = 3.99;</h3>
+      <div class="ex-meta"><span class="tag">知识点：类型转换</span><span class="tag amber">高频考点</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    double pi = 3;      // int → double：3 变 3.0，一路绿灯
+    int k = 3.99;       // double → int：直接砍掉小数，得 3（不是四舍五入！）
+    int m = -3.99;      // 负数也一样：朝着 0 的方向砍，得 -3
+    cout &lt;&lt; pi &lt;&lt; " " &lt;&lt; k &lt;&lt; " " &lt;&lt; m &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">3 3 -3</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>逐行解释</h4>
+      <ul>
+        <li><b>第5行</b>：小盒子装的内容搬进大盒子，毫无损失——int → double 永远安全。</li>
+        <li><b>第6行</b>：大盒子的内容硬塞进小盒子，<b>编译器放行但直接砍掉小数部分</b>（朝零截断）：3.99 → 3。<b>不四舍五入</b>。</li>
+        <li><b>第7行</b>：−3.99 → −3（也是朝零砍，不是朝负无穷）。</li>
+        <li><b>注意</b>：cout 打印 <code>pi</code> 显示 <code>3</code> 而不是 <code>3.0</code>——cout 默认不显示多余的 <code>.0</code>，别以为它变成了 int。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>考点与延伸</h4>
+      <ul>
+        <li>这种「编译器不吭声的转换」叫<b>窄化转换</b>，考试爱问结果，见<a href="exam-pitfalls.html#pf-narrowing">易错点：窄化转换</a>与<a href="chapters/ch01-variables.html#ch01-ex-09">第1章 示例9</a>。想让它报错？用 2-2 的 <code>int k{3.99};</code>。</li>
+      </ul>
+    </div>
+  </article>
+
+  <h4>2-5-3 unsigned：回绕是「定义好的转圈」</h4>
+  <p><code>unsigned</code> = 「不要符号位」，32 位全用来存数值：范围是 <b>0 ~ 4294967295</b>（2<sup>32</sup> − 1），装不下负数。它像个<b>环形跑道</b>：最小值 0 再往回退一步，落在最大值上；最大值再往前一步，绕回 0。这叫<b>回绕</b>，是标准<b>定义好的规则</b>——和 int 越界（未定义行为）有本质区别。</p>
+
+  <article class="example-card" id="cls-ex-12">
+    <div class="ex-head">
+      <h3 class="ex-title">示例11：unsigned 的环形跑道（逐步执行）</h3>
+      <div class="ex-meta"><span class="tag">知识点：unsigned 回绕</span><span class="tag amber">高频考点</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    unsigned u = 0;         // 只装 0 ~ 4294967295，没有负数区
+    u = u - 1;              // 0 再减 1：绕到「跑道尽头」——最大值
+    cout &lt;&lt; u &lt;&lt; endl;
+    u = u + 1;              // 最大值再加 1：绕回起点 0
+    cout &lt;&lt; u &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">4294967295
+0</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>课堂讲解词</h4>
+      <ul>
+        <li>把 unsigned 想成环形跑道：0 的前一格就是终点（4294967295），终点的后一格就是起点（0）。</li>
+        <li><b>和 int 的区别</b>：int 越过 INT_MAX 是<b>未定义行为</b>——标准不管，什么结果都可能；unsigned 越界是<b>标准明文规定的转圈</b>——结果可以预测。考试就这么问「unsigned 与 int 溢出的区别」。</li>
+        <li>顺带一个经典陷阱：<code>for (unsigned i = 3; i &gt;= 0; --i)</code> <b>永远停不下来</b>——unsigned 根本不可能 &lt; 0，条件恒真。见<a href="exam-pitfalls.html#pf-unsigned-loop">易错点：unsigned 循环</a>与<a href="chapters/ch02-operators.html#ch02-ex-07">第2章 示例7：-1 &lt; 1u 是 false</a>。</li>
+      </ul>
+    </div>
+    <div class="ub-warning"><b>对比记忆</b>：unsigned 回绕 = 定义好的行为（可预测）；int 溢出 = <b>未定义行为</b>（不可预测，编译器怎么处理都不违规）。别在考卷上写「int 溢出后变负数」——那只是常见后果，不是标准承诺。</div>
+    <script type="application/json" class="ex-steps">{ "steps": [
+      { "line": 5, "vars": { "u": "0" }, "out": "", "note": "unsigned 出生：u = 0。环形跑道只有 0 ~ 4294967295" },
+      { "line": 6, "vars": { "u": "4294967295" }, "out": "", "note": "0 − 1：从起点往回退一格，落在跑道尽头——最大值（这是规则，不是出错）" },
+      { "line": 7, "vars": { "u": "4294967295" }, "out": "4294967295", "note": "输出最大值" },
+      { "line": 8, "vars": { "u": "0" }, "out": "", "note": "最大值 + 1：越过终点线，绕回起点 0" },
+      { "line": 9, "vars": { "u": "0" }, "out": "0", "note": "输出 0。加减都只是在跑道上转圈" },
+      { "line": 10, "vars": { "u": "0" }, "out": "", "note": "对比：int 越过 2147483647 是未定义行为，连「绕回」都不保证" }
+    ] }</script>
+  </article>
+
+  <h3>2-6 const 和字面常量</h3>
+  <p><b>字面常量</b>就是直接写在代码里的值本身：<code>5</code>、<code>3.14</code>、<code>'A'</code>、<code>"hello"</code>——它们有值没名字。<code>const</code> 给它们一个名字，并附加一条铁律：<b>出生时必须给值，此后只读不许改</b>。</p>
+
+  <article class="example-card" id="cls-ex-13">
+    <div class="ex-head">
+      <h3 class="ex-title">示例12：const：一个不许改的量</h3>
+      <div class="ex-meta"><span class="tag">知识点：const</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    const double PI = 3.14159;   // const：出生时必须给值，此后只读
+    double r = 2.0;
+    cout &lt;&lt; "面积 = " &lt;&lt; PI * r * r &lt;&lt; endl;
+    // PI = 3.14;    // ❌ 编译错误：const 变量不许再赋值
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">面积 = 12.5664</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>要点</h4>
+      <ul>
+        <li><b>第5行</b>：const 变量必须在定义的同一条语句里初始化，否则编译报错；习惯上名字<b>全大写</b>（PI、MAX_N），一眼认出「这是个不许碰的量」。</li>
+        <li><b>第8行</b>：去掉注释试试——编译器直接拦下。这是 feature 不是 bug：把 π 写错的地方，编译器替你抓。</li>
+        <li><b>为什么好用</b>：魔法数字 <code>3.14159</code> 散落十处，改一处漏九处；<code>PI</code> 一处定义全站生效。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>延伸</h4>
+      <ul>
+        <li>const 的完整规则（含必须初始化）见<a href="chapters/ch01-variables.html#ch01-ex-07">第1章 示例7</a>；报错实录见<a href="errors.html#err-const-assign">错误博物馆：给 const 赋值</a>。</li>
+      </ul>
+    </div>
+  </article>
+
+  <h3>2-7 其他类型与 sizeof</h3>
+  <p>int 和 double 之外还有一批「同族亲戚」：<code>short</code> / <code>long</code> / <code>long long</code> 是 int 的宽窄版本，<code>float</code> 是 double 的省内存版本（4 字节，约 7 位有效数字；小数字面量默认是 double，想用 float 要写 <code>3.14f</code>）。<code>sizeof</code> 负责报尺寸，两种用法：<code>sizeof(类型)</code> 和 <code>sizeof(变量名)</code>。</p>
+
+  <article class="example-card" id="cls-ex-14">
+    <div class="ex-head">
+      <h3 class="ex-title">示例13：给所有类型量身高</h3>
+      <div class="ex-meta"><span class="tag">知识点：short / long / float / sizeof</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "sizeof(char)      = " &lt;&lt; sizeof(char) &lt;&lt; endl;
+    cout &lt;&lt; "sizeof(bool)      = " &lt;&lt; sizeof(bool) &lt;&lt; endl;
+    cout &lt;&lt; "sizeof(short)     = " &lt;&lt; sizeof(short) &lt;&lt; endl;
+    cout &lt;&lt; "sizeof(int)       = " &lt;&lt; sizeof(int) &lt;&lt; endl;
+    cout &lt;&lt; "sizeof(long)      = " &lt;&lt; sizeof(long) &lt;&lt; endl;
+    cout &lt;&lt; "sizeof(long long) = " &lt;&lt; sizeof(long long) &lt;&lt; endl;
+    cout &lt;&lt; "sizeof(float)     = " &lt;&lt; sizeof(float) &lt;&lt; endl;
+    cout &lt;&lt; "sizeof(double)    = " &lt;&lt; sizeof(double) &lt;&lt; endl;
+
+    int n = 100;
+    cout &lt;&lt; "sizeof(n)         = " &lt;&lt; sizeof(n) &lt;&lt; endl;   // 变量名同样可以
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出（Windows x64 典型结果）</div>
+      <pre><code class="output-text">sizeof(char)      = 1
+sizeof(bool)      = 1
+sizeof(short)     = 2
+sizeof(int)       = 4
+sizeof(long)      = 4
+sizeof(long long) = 8
+sizeof(float)     = 4
+sizeof(double)    = 8
+sizeof(n)         = 4</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>要点</h4>
+      <ul>
+        <li><b>char 恒为 1 字节</b>——这是标准规定的「尺子原点」，其他类型都是它的倍数。</li>
+        <li><b>平台差异要留心</b>：本表是 Windows x64 的典型结果；Linux/macOS 上 <code>long</code> 通常是 8 字节。考试答「int 通常 4 字节」比答「int 一定是 4 字节」严谨。</li>
+        <li><code>sizeof(n)</code> 与 <code>sizeof(int)</code> 结果一样——量变量名时量的是它类型的尺寸。</li>
+        <li>取值范围随宽度走：short ±3 万、int ±21 亿、long long 约 ±9.2×10<sup>18</sup>（10<sup>18</sup> 级）。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>延伸</h4>
+      <ul>
+        <li>类型尺寸表与平台保证见<a href="cheatsheets.html#cs-basic-types">速查表 · 基本类型</a>与<a href="chapters/ch01-variables.html#ch01-ex-03">第1章 示例3</a>。</li>
+      </ul>
+    </div>
+  </article>
+
+  <h3>2-8 bool 及初始化</h3>
+  <article class="example-card" id="cls-ex-15">
+    <div class="ex-head">
+      <h3 class="ex-title">示例14：bool 的两个值与两种打印</h3>
+      <div class="ex-meta"><span class="tag">知识点：bool</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+#include &lt;iomanip&gt;    // boolalpha 住在这里
+using namespace std;
+
+int main() {
+    bool ok = true;      // 只有两个值：true / false
+    bool bad = false;
+    bool zero{};         // 空花括号初始化：false
+    cout &lt;&lt; ok &lt;&lt; " " &lt;&lt; bad &lt;&lt; " " &lt;&lt; zero &lt;&lt; endl;     // 默认按整数打印
+    cout &lt;&lt; boolalpha &lt;&lt; ok &lt;&lt; " " &lt;&lt; bad &lt;&lt; endl;       // 切换成 true/false
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">1 0 0
+true false</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>要点</h4>
+      <ul>
+        <li>bool 本质是 1 字节的小盒子，只有 <code>true</code>（1）和 <code>false</code>（0）两种状态。</li>
+        <li>cout 默认把 bool <b>按整数</b>打印：true → 1、false → 0；想看单词要用 <code>boolalpha</code>（bool + alphabet，布尔字母化）。</li>
+        <li>条件语句里写 <code>if (ok)</code> 就是「ok 是 true 才进门」。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>延伸</h4>
+      <ul>
+        <li>bool 的输出细节见<a href="chapters/ch01-variables.html#ch01-ex-10">第1章 示例10</a>。</li>
+      </ul>
+    </div>
+  </article>
+
+  <h3>2-9 给 bool 赋一个表达式：存的是「照片」</h3>
+  <p>bool 最常见的出生方式不是 <code>= true</code>，而是<b>直接把一个比较表达式交给它</b>。注意：bool 存下的是<b>那一刻表达式的结果</b>——像拍照；之后变量再怎么变，旧照片不会自动更新。</p>
+
+  <article class="example-card" id="cls-ex-16">
+    <div class="ex-head">
+      <h3 class="ex-title">示例15：bool tf = a &lt; b;（逐步执行）</h3>
+      <div class="ex-meta"><span class="tag">知识点：bool + 表达式</span><span class="tag amber">高频考点</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a = 1, b = 2;
+    bool tf = a &lt; b;    // 先算 a &lt; b 的结果，再「拍照」存进 tf
+    cout &lt;&lt; boolalpha &lt;&lt; tf &lt;&lt; endl;
+
+    a = 5;
+    b = 3;
+    tf = a &lt; b;         // 再拍一张：此刻 5 &lt; 3 不成立
+    cout &lt;&lt; boolalpha &lt;&lt; tf &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">true
+false</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>课堂讲解词</h4>
+      <ul>
+        <li><b>第6行</b>：先把 <code>a &lt; b</code> 算出结果（true），再把结果存进 tf——「比较在前，存放在后」。</li>
+        <li><b>第9~10行</b>：改 a、b 的值，tf 里的旧照片<b>纹丝不动</b>——它只是 6 行那一刻的快照。这是考试第一问。</li>
+        <li><b>第11行</b>：再赋一次值 = 重拍一张，false 才覆盖掉 true。</li>
+      </ul>
+    </div>
+    <script type="application/json" class="ex-steps">{ "steps": [
+      { "line": 5, "vars": { "a": "1", "b": "2" }, "out": "", "note": "a = 1、b = 2 出生" },
+      { "line": 6, "vars": { "a": "1", "b": "2", "tf": "true" }, "out": "", "note": "先算 1 < 2 → true，把这张「照片」存进 tf" },
+      { "line": 7, "vars": { "a": "1", "b": "2", "tf": "true" }, "out": "true", "note": "输出 true" },
+      { "line": 9, "vars": { "a": "5", "b": "2", "tf": "true" }, "out": "", "note": "把 a 改成 5：注意 tf 没有跟着变——bool 存的是拍照那一刻" },
+      { "line": 10, "vars": { "a": "5", "b": "3", "tf": "true" }, "out": "", "note": "b 改成 3" },
+      { "line": 11, "vars": { "a": "5", "b": "3", "tf": "false" }, "out": "", "note": "重新拍照：5 < 3 不成立 → false 盖掉旧值" },
+      { "line": 12, "vars": { "a": "5", "b": "3", "tf": "false" }, "out": "false", "note": "输出 false" }
+    ] }</script>
+  </article>
+
+  <h3>2-10 连续大小判断：过程错了，结果会「碰巧对」</h3>
+  <p>数学里我们写 <code>1 &lt; a &lt; 10</code> 表示「a 在 1 和 10 之间」。C++ 眼里这串符号要从<b>左往右</b>拆：先算 <code>1 &lt; a</code> 得一个 bool（当作 1 或 0），再拿这个 0/1 去和 10 比。<b>过程完全不是你想的那个过程</b>——最坑的是：有时结果还碰巧是对的。</p>
+
+  <article class="example-card" id="cls-ex-17">
+    <div class="ex-head">
+      <h3 class="ex-title">示例16：1 &lt; a &lt; 10 的真面目（逐步执行）</h3>
+      <div class="ex-meta"><span class="tag">知识点：连续比较</span><span class="tag amber">高频考点</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a = 5;
+    bool tf = 1 &lt; a &lt; 10;    // 想写「a 在 1 和 10 之间」？过程是错的！
+    cout &lt;&lt; boolalpha &lt;&lt; tf &lt;&lt; endl;     // true（结果碰巧对）
+
+    int b = 0;
+    bool tf2 = 1 &lt; b &lt; 10;   // 换 b = 0：数学上明明是 false……
+    cout &lt;&lt; boolalpha &lt;&lt; tf2 &lt;&lt; endl;    // C++ 却给 true！
+
+    bool tf3 = 1 &lt; a &amp;&amp; a &lt; 10;   // 正确姿势：拆成两段，&amp;&amp; 连接
+    cout &lt;&lt; boolalpha &lt;&lt; tf3 &lt;&lt; endl;    // true（这次过程也对）
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">true
+true
+true</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>课堂讲解词</h4>
+      <ul>
+        <li><b>第6行</b>（a = 5）：先算 <code>1 &lt; 5</code> → true，true 在下一轮比较里<b>被当成 1</b>；再算 <code>1 &lt; 10</code> → true。结果碰巧对。</li>
+        <li><b>第10行</b>（b = 0）：先算 <code>1 &lt; 0</code> → false，被当成 0；再算 <code>0 &lt; 10</code> → true！数学上 <code>1 &lt; 0 &lt; 10</code> 是 false，程序却输出 true——<b>过程错，结果就不可信</b>，只是错误平时藏得住。</li>
+        <li><b>第13行</b>：正确写法把「且」拆成两段，用 <code>&amp;&amp;</code> 连接，每段各比各的。</li>
+      </ul>
+    </div>
+    <div class="warn"><b>考试信号</b>：选项里出现「先算左边得 0/1 再与右边比较」，选它；出现「编译器自动理解成介于两者之间」，是错的。</div>
+    <script type="application/json" class="ex-steps">{ "steps": [
+      { "line": 5, "vars": { "a": "5" }, "out": "", "note": "a = 5" },
+      { "line": 6, "vars": { "a": "5", "tf": "true" }, "out": "", "note": "从左往右：1 < 5 → true（当 1 用）；1 < 10 → true" },
+      { "line": 7, "vars": { "a": "5", "tf": "true" }, "out": "true", "note": "结果碰巧对——纯属运气" },
+      { "line": 9, "vars": { "a": "5", "b": "0" }, "out": "", "note": "换 b = 0" },
+      { "line": 10, "vars": { "a": "5", "b": "0", "tf2": "true" }, "out": "", "note": "1 < 0 → false（当 0 用）；0 < 10 → true —— 现原形了" },
+      { "line": 11, "vars": { "a": "5", "b": "0", "tf2": "true" }, "out": "true", "note": "数学上应为 false，程序输出 true：过程错，结果就不可信" },
+      { "line": 13, "vars": { "a": "5", "b": "0", "tf2": "true", "tf3": "true" }, "out": "", "note": "正确姿势：两段各自比较，&& 合并" },
+      { "line": 14, "vars": { "a": "5", "b": "0", "tf2": "true", "tf3": "true" }, "out": "true", "note": "这次 true 才是真·true" }
+    ] }</script>
+  </article>
+
+  <h3>2-11 由此引出：运算符的优先级与顺序</h3>
+  <p>上面的事故本质是<b>运算符的先后顺序</b>问题：一行里有很多运算符时，谁先谁后由<b>优先级</b>说了算，同级则看<b>结合性</b>（从左还是从右）。完整优先级表不用背全——记住三件事：① <b>括号永远最横</b>，拿不准就加；② 算术（<code>* / %</code>）高于加减，加减高于比较；③ <code>&lt;&lt;</code> 居然<b>高于</b>比较运算符——所以 <code>cout &lt;&lt; (a &lt; b)</code> 的括号不能省。</p>
+
+  <article class="example-card" id="cls-ex-18">
+    <div class="ex-head">
+      <h3 class="ex-title">示例17：优先级三连问</h3>
+      <div class="ex-meta"><span class="tag">知识点：优先级</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; 1 + 2 * 3 &lt;&lt; endl;      // * 优先级高：先算 2*3 → 7
+    cout &lt;&lt; (1 + 2) * 3 &lt;&lt; endl;    // 括号最横：先算 1+2 → 9
+    cout &lt;&lt; (5 &gt; 3) &lt;&lt; endl;        // 比较表达式有值：true 当 1 输出
+    // cout &lt;&lt; 5 &gt; 3 &lt;&lt; endl;       // ❌ << 比 > 还要横，拆开就编不过
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">7
+9
+1</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>要点</h4>
+      <ul>
+        <li><b>第5行</b>：乘除先于加减——和数学一致。</li>
+        <li><b>第6行</b>：想让谁先算，就把谁括起来，永远不亏。</li>
+        <li><b>第8行</b>：<code>cout &lt;&lt; 5 &gt; 3</code> 会被拆成「(cout &lt;&lt; 5) &gt; 3」——屏幕流和 3 比大小，毫无意义，直接编译报错。这就是「<code>&lt;&lt;</code> 优先级高于 <code>&gt;</code>」的现场教学。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>延伸</h4>
+      <ul>
+        <li>最易错的四组优先级（含本例）见<a href="cheatsheets.html#cs-operator-precedence">速查表 · 运算符优先级</a>与<a href="chapters/ch02-operators.html#ch02-ex-04">第2章 示例4</a>。</li>
+      </ul>
+    </div>
+  </article>
+
+  <h3>2-12 a++ 与 a--：先交值，后变账</h3>
+  <p>自增自减有两副面孔：<b>后置</b> <code>a++</code> 先把<b>旧值</b>交出去参与运算，回头自己加 1；<b>前置</b> <code>++a</code> 先自己加 1，再把<b>新值</b>交出去。共同点是：<b>a 本身一定会变</b>。等价的朴素写法：<code>a = a + 1;</code>、<code>a += 1;</code>。</p>
+
+  <article class="example-card" id="cls-ex-19">
+    <div class="ex-head">
+      <h3 class="ex-title">示例18：a++ == 5 与 ++a == 5（逐步执行）</h3>
+      <div class="ex-meta"><span class="tag">知识点：自增自减</span><span class="tag amber">必考</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a = 5;
+    bool tf1 = a++ == 5;   // 后置 ++：先交旧值 5 去比较，然后 a 自己变 6
+    bool tf2 = ++a == 5;   // 前置 ++：a 先变 7，再拿新值 7 去比较
+    cout &lt;&lt; boolalpha &lt;&lt; tf1 &lt;&lt; " " &lt;&lt; tf2 &lt;&lt; endl;
+    cout &lt;&lt; "a = " &lt;&lt; a &lt;&lt; endl;
+
+    int b = 5;
+    b++;           // 单独成句：前置后置没有区别
+    b += 1;        // 复合赋值：等价于 b = b + 1
+    b = b + 1;     // 最原始的写法
+    cout &lt;&lt; "b = " &lt;&lt; b &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">true false
+a = 7
+b = 8</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>课堂讲解词</h4>
+      <ul>
+        <li><b>第6行</b>：<code>a++</code> 交出<b>旧值 5</b>，5 == 5 成立 → tf1 = true；交完 a 自己变 6。</li>
+        <li><b>第7行</b>：<code>++a</code> 先把 a 加到 <b>7</b>，再拿新值 7 去比 → 7 == 5 不成立 → tf2 = false。</li>
+        <li><b>第9行</b>：a 最终是 <b>7</b>——不管表达式「用没用」交出去的值，a 的账都实打实加了两次。考试爱问「a 最终是几」，别只盯着比较结果。</li>
+        <li><b>第12~14行</b>：单独成句时 <code>b++;</code> 与 <code>++b;</code> 完全等价；<code>b += 1</code> 是 <code>b = b + 1</code> 的缩写。</li>
+      </ul>
+    </div>
+    <div class="ub-warning"><b>红线</b>：同一条语句里对同一个变量自增两次以上（如 <code>i = i++ + 1;</code>）是<b>未定义行为</b>，什么结果都可能——见<a href="exam-pitfalls.html#pf-seq-multiple-modify">易错点：一条语句修改多次</a>。</div>
+    <div class="ex-variants">
+      <h4>延伸</h4>
+      <ul>
+        <li>前后置差异的原始讲解见<a href="chapters/ch02-operators.html#ch02-ex-01">第2章 示例1：i++ 取旧值，++i 取新值</a>；口诀版见<a href="exam-pitfalls.html#pf-incdec">易错点：i++ 与 ++i</a>。</li>
+      </ul>
+    </div>
+    <script type="application/json" class="ex-steps">{ "steps": [
+      { "line": 5, "vars": { "a": "5" }, "out": "", "note": "a = 5" },
+      { "line": 6, "vars": { "a": "6", "tf1": "true" }, "out": "", "note": "a++ 交出旧值 5 → 5 == 5 成立；交完 a 自己变 6" },
+      { "line": 7, "vars": { "a": "7", "tf1": "true", "tf2": "false" }, "out": "", "note": "++a 先加：a 变 7，再用 7 比较 → 7 == 5 不成立" },
+      { "line": 8, "vars": { "a": "7", "tf1": "true", "tf2": "false" }, "out": "true false", "note": "tf1 = true，tf2 = false" },
+      { "line": 9, "vars": { "a": "7", "tf1": "true", "tf2": "false" }, "out": "a = 7", "note": "a 从 5 走到 7：两次自增都真实发生了" },
+      { "line": 11, "vars": { "a": "7", "b": "5", "tf1": "true", "tf2": "false" }, "out": "", "note": "b = 5，下面三种写法轮流加 1" },
+      { "line": 12, "vars": { "a": "7", "b": "6", "tf1": "true", "tf2": "false" }, "out": "", "note": "b++ → 6" },
+      { "line": 13, "vars": { "a": "7", "b": "7", "tf1": "true", "tf2": "false" }, "out": "", "note": "b += 1 → 7" },
+      { "line": 14, "vars": { "a": "7", "b": "8", "tf1": "true", "tf2": "false" }, "out": "", "note": "b = b + 1 → 8。三种写法等价" },
+      { "line": 15, "vars": { "a": "7", "b": "8", "tf1": "true", "tf2": "false" }, "out": "b = 8", "note": "输出 b = 8" }
+    ] }</script>
+  </article>
+
+  <!-- ================= 3. 句子 词组 单词 ================= -->
+  <h2>3. 句子、词组和单词</h2>
+  <p>用语文的分层来看 C++，很多规则瞬间好记：<b>单词</b>组成<b>词组</b>，词组配上分号成<b>句子</b>，句子装进花括号成<b>段落</b>。</p>
+
+  <h3>3-1 句子：分号说了算</h3>
+  <p>C++ 里<b>一条语句 = 一个分号</b>结束；程序从上到下一句一句执行。反过来说：<b>分号在哪里，句子就在哪里结束</b>——跟换行没关系，一行可以写多句，一句也可以写到两行。三个高频报错现场：漏分号（<a href="errors.html#err-missing-semicolon">错误博物馆</a>）；<code>#include</code> 行<b>不加分号</b>（它不是语句，是「搬工具箱」的指令）；花括号 <code>}</code> 后面通常不加分号。</p>
+
+  <h3>3-2 词组：表达式——有过程，也有结果</h3>
+  <p><b>表达式</b>（词组）是由变量、常量、运算符连成的「有含义的组合」，它有两个天然属性：</p>
+  <ul>
+    <li><b>本身有运算过程</b>：要考虑先算谁后算谁（2-10、2-11 的事故都源于此），过程中变量本身可能变化（<code>a++</code> 既交值又改账）。</li>
+    <li><b>本身有结果（返回值）</b>：<code>3 + 5</code> 的结果是 8，<code>a &lt; b</code> 的结果是 true/false。</li>
+  </ul>
+  <p>同一个表达式，<b>放在哪里就干什么活</b>：放在 cout 或赋值号右边，是「<b>取值表达式</b>」——要它的结果；放在 if / while 的括号里，是「<b>判断表达式</b>」——要它的真假。身份由位置决定，不由它自己决定。</p>
+
+  <article class="example-card" id="cls-ex-20">
+    <div class="ex-head">
+      <h3 class="ex-title">示例19：同一个变量，两种岗位</h3>
+      <div class="ex-meta"><span class="tag">知识点：表达式</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a = 5;
+    cout &lt;&lt; (a + 1) &lt;&lt; endl;            // a+1 站「取值岗」：交出 6
+    if (a &gt; 3) cout &lt;&lt; "及格" &lt;&lt; endl;  // a&gt;3 站「判断岗」：交出 true
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">6
+及格</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>要点</h4>
+      <ul>
+        <li><b>第6行</b>：cout 只关心 <code>a + 1</code> 的<b>值</b>（6）——取值表达式。</li>
+        <li><b>第7行</b>：if 只关心 <code>a &gt; 3</code> 的<b>真假</b>（true）——判断表达式。真假为真，才轮到后面的 cout。</li>
+        <li>回头看 2-12 的 <code>a++ == 5</code>：它既是判断表达式，又顺手改了 a——<b>过程与结果同在</b>，这正是考题的出点。</li>
+      </ul>
+    </div>
+  </article>
+
+  <h3>3-3 单词：学新代码就是背单词</h3>
+  <p>看到陌生代码先别慌——拆成单词读。<code>cout</code> 其实是 <b>c + out</b>（往屏幕输出）；<code>cin</code> 是 <b>c + in</b>（从键盘输入）；<code>endl</code> 是 <b>end + l</b>（end line，小写 L——把 endl 认成「end1」的同学不止你一个）。背下常用词，新代码就只是「单词的重新排列」：</p>
+  <table class="data-table">
+    <tr><th>单词</th><th>拆开记</th><th>意思</th></tr>
+    <tr><td><code>cout</code></td><td>c + out</td><td>输出到屏幕</td></tr>
+    <tr><td><code>cin</code></td><td>c + in</td><td>从键盘输入</td></tr>
+    <tr><td><code>endl</code></td><td>end + l</td><td>换行（end line）</td></tr>
+    <tr><td><code>include</code></td><td>包含</td><td>搬工具箱进来</td></tr>
+    <tr><td><code>using namespace std</code></td><td>使用 std 命名空间</td><td>「柜门常开」，少写 std::</td></tr>
+    <tr><td><code>main</code></td><td>主要的</td><td>程序入口</td></tr>
+    <tr><td><code>return</code></td><td>返回</td><td>交还结果 / 汇报收工</td></tr>
+    <tr><td><code>const</code></td><td>constant</td><td>常量，不许改</td></tr>
+    <tr><td><code>bool</code></td><td>Boolean</td><td>布尔（真/假）类型</td></tr>
+    <tr><td><code>switch / case / default</code></td><td>开关 / 情况 / 默认</td><td>按值分流的岔路口</td></tr>
+  </table>
+  <div class="note"><b>方法论：</b>以后遇到新关键字（static、struct、while…），先问三个问题——它<b>是什么词性</b>（类型？运算符？语句？）、<b>出现在哪</b>（取值岗还是判断岗）、<b>有没有副作用</b>（会不会改变量）。这套问法能撑到期末。</div>
+
+  <!-- ================= 4. if ================= -->
+  <h2>4. if：走到岔路口</h2>
+
+  <h3>4-1 最简写法</h3>
+  <article class="example-card" id="cls-ex-21">
+    <div class="ex-head">
+      <h3 class="ex-title">示例20：if 最简骨架</h3>
+      <div class="ex-meta"><span class="tag">知识点：if</span><span class="tag green">必背</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int score = 75;
+    if (score &gt;= 60) {                  // 括号里是判断表达式：true 才进门
+        cout &lt;&lt; "及格，可以去看电影了" &lt;&lt; endl;
+    }
+    cout &lt;&lt; "不管及不及格，这行都会执行" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">及格，可以去看电影了
+不管及不及格，这行都会执行</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>要点</h4>
+      <ul>
+        <li>结构：<code>if (条件) { 正文 }</code>。条件为 true 才执行花括号里的内容，false 直接跳过整块。</li>
+        <li>花括号内每行都要缩进——等宽字体 + 缩进 = 层级（0-1 的回报时刻）。</li>
+        <li>只有一句时可以省花括号，但<b>课堂要求：永远写花括号</b>——省出来的那行迟早变成悬空 else 事故（见<a href="chapters/ch03-control-flow.html#ch03-ex-01">第3章 示例1：else 跟谁配对</a>）。</li>
+      </ul>
+    </div>
+  </article>
+
+  <h3>4-2 if...else 与 if...else if...else</h3>
+  <article class="example-card" id="cls-ex-22">
+    <div class="ex-head">
+      <h3 class="ex-title">示例21：分数评级：排队检查</h3>
+      <div class="ex-meta"><span class="tag">知识点：else if</span><span class="tag amber">高频考点</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int score = 85;
+    if (score &gt;= 90) {              // 从高往低排队检查
+        cout &lt;&lt; "优秀" &lt;&lt; endl;
+    } else if (score &gt;= 80) {       // 上面不成立才轮到这
+        cout &lt;&lt; "良好" &lt;&lt; endl;
+    } else if (score &gt;= 60) {
+        cout &lt;&lt; "及格" &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "不及格" &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">良好</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>课堂讲解词</h4>
+      <ul>
+        <li>85 从队头开始检查：<code>&gt;= 90</code> 不成立 → 顺到 <code>&gt;= 80</code> 成立 → 输出「良好」，<b>后面整条队伍全部跳过</b>。</li>
+        <li><b>顺序即逻辑</b>：这些条件是「范围」，必须从高到低（或从低到高）单向排队。<b>课堂追问</b>：如果把 <code>&gt;= 80</code> 放到队头，95 分会被输出成什么？——「良好」。这就是乱序的下场。</li>
+        <li><code>else</code> 是队尾的兜底：前面全不成立时执行，不写条件。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>动手与延伸</h4>
+      <ul>
+        <li>同款排序练习：把<a href="chapters/ch03-control-flow.html#ch03-ex-10">第3章的 Parsons 练习</a>拖一遍；悬空 else 的配对规则见<a href="chapters/ch03-control-flow.html#ch03-ex-01">第3章 示例1</a>。</li>
+      </ul>
+    </div>
+  </article>
+
+  <h3>4-3 判断的过程：谁被跳过，谁在偷偷变化</h3>
+  <p>if 链条是<b>单行道</b>：某个条件成立、走进它的分支后，<b>后面的 else if / else 连条件带正文一行都不会执行</b>。两条考试爱考的推论：① 条件里的 <code>++</code>/<code>--</code> 在<b>被检查到时</b>就执行了（前置后置决定比较用的值）；② <b>被跳过的分支里的 <code>a++</code> 根本不会发生</b>——变量纹丝不动。</p>
+
+  <article class="example-card" id="cls-ex-23">
+    <div class="ex-head">
+      <h3 class="ex-title">示例22：跳过的分支不动账（逐步执行）</h3>
+      <div class="ex-meta"><span class="tag">知识点：if 判断过程</span><span class="tag amber">必考</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a = 6;
+    if (++a &gt; 6) {              // 条件里的 ++a 先执行：a 变 7；7 &gt; 6 成立
+        cout &lt;&lt; "X" &lt;&lt; endl;
+    } else if (a++ &gt; 7) {       // 这个分支被跳过：里面的 a++ 根本不执行！
+        cout &lt;&lt; "Y" &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "Z" &lt;&lt; endl;
+    }
+    cout &lt;&lt; "a = " &lt;&lt; a &lt;&lt; endl;    // a = 7，不是 8
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">X
+a = 7</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>考察点拆解</h4>
+      <ul>
+        <li><b>考察点一（++ 在前还是在后）</b>：<code>++a</code> 先加后比 → 用 7 比 6，成立走 X；若写成 <code>a++ &gt; 6</code>，交旧值 6，6 &gt; 6 不成立——走向完全不同。</li>
+        <li><b>考察点二（被跳过的分支）</b>：走进 X 之后，第 8 行的 <code>a++</code> <b>没有执行</b>，a 停在 7。选「a = 8」的同学就是把跳过的分支也记了账。</li>
+        <li><b>通用解法</b>：拿笔按行抄变量值（就像逐步执行那样），分支没走到就划掉那行。</li>
+      </ul>
+    </div>
+    <div class="warn"><b>姊妹题</b>：<code>int x = 5; if (x++ &gt; 5) ... else ...</code>——旧值 5 &gt; 5 不成立走 else，但 x 已经变 6：输出走 else、变量照样涨。逻辑与副作用分开记！</div>
+    <script type="application/json" class="ex-steps">{ "steps": [
+      { "line": 5, "vars": { "a": "6" }, "out": "", "note": "a = 6" },
+      { "line": 6, "vars": { "a": "7" }, "out": "", "note": "检查第一个条件：++a 先执行 → a 变 7；拿新值 7 > 6 → 成立" },
+      { "line": 7, "vars": { "a": "7" }, "out": "X", "note": "走进第一个分支，输出 X" },
+      { "line": 8, "vars": { "a": "7" }, "out": "", "note": "else if / else 全部跳过：第 8 行的 a++ 没有执行，a 纹丝不动" },
+      { "line": 13, "vars": { "a": "7" }, "out": "a = 7", "note": "a 最终是 7：整个程序只在第 6 行加过一次" },
+      { "line": 14, "vars": { "a": "7" }, "out": "", "note": "收工" }
+    ] }</script>
+  </article>
+
+  <!-- ================= 5. switch ================= -->
+  <h2>5. switch：按号入座</h2>
+
+  <h3>5-1 基本用法</h3>
+  <article class="example-card" id="cls-ex-24">
+    <div class="ex-head">
+      <h3 class="ex-title">示例23：switch 按值分流</h3>
+      <div class="ex-meta"><span class="tag">知识点：switch</span><span class="tag green">必背</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int day = 3;
+    switch (day) {                 // 括号里：一个「整值」表达式
+        case 1: cout &lt;&lt; "周一" &lt;&lt; endl; break;
+        case 2: cout &lt;&lt; "周二" &lt;&lt; endl; break;
+        case 3: cout &lt;&lt; "周三" &lt;&lt; endl; break;   // day == 3，从这扇门进
+        default: cout &lt;&lt; "没有这个日子" &lt;&lt; endl; // 都不匹配时的兜底
+    }
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">周三</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>要点</h4>
+      <ul>
+        <li>switch 括号里放一个<b>值为整数类</b>的表达式（int、char 等），拿它的值挨个和 <code>case</code> 标签对号：相等就从那扇门进。</li>
+        <li><code>case</code> 后面必须是<b>常量</b>（字面量或 const），不能放变量；<code>default</code> 是「以上全不匹配」的兜底，位置随意但习惯放最后。</li>
+        <li>进哪扇门不是「只执行那一行」——是「从那扇门开始往下走，直到撞见 break」。这就是下一小节的主角。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>延伸</h4>
+      <ul>
+        <li>case 空标签分组（一个 break 管多门）的完整示例见<a href="chapters/ch03-control-flow.html#ch03-ex-03">第3章 示例3</a>。</li>
+      </ul>
+    </div>
+  </article>
+
+  <h3>5-2 和 if 的区别 &nbsp;·&nbsp; 5-3 break 的用法</h3>
+  <table class="data-table">
+    <tr><th></th><th>switch</th><th>if / else if</th></tr>
+    <tr><td><b>能判什么</b></td><td>只做「<b>整值等值</b>」匹配（int、char…）</td><td>任意条件：区间、组合、bool 表达式都行</td></tr>
+    <tr><td><b>匹配方式</b></td><td>跳到相等的那扇 case 门</td><td>从上往下逐个试</td></tr>
+    <tr><td><b>忘记 break</b></td><td><b>贯穿</b>到下一个 case（fallthrough）</td><td>无此概念</td></tr>
+    <tr><td><b>适合场景</b></td><td>固定选项的菜单、等级、按键</td><td>范围判断（如分数段）</td></tr>
+  </table>
+
+  <article class="example-card" id="cls-ex-25">
+    <div class="ex-head">
+      <h3 class="ex-title">示例24：忘写 break = 一路贯穿</h3>
+      <div class="ex-meta"><span class="tag">知识点：break / fallthrough</span><span class="tag amber">高频考点</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int level = 2;
+    switch (level) {
+        case 1: cout &lt;&lt; "青铜 ";
+        case 2: cout &lt;&lt; "白银 ";              // 从这里进场
+        case 3: cout &lt;&lt; "黄金" &lt;&lt; endl; break; // 一路贯穿到这，被 break 拦下
+        case 4: cout &lt;&lt; "铂金" &lt;&lt; endl; break; // break 之后才轮得到它
+    }
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">白银 黄金</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>课堂讲解词</h4>
+      <ul>
+        <li>level 是 2 → 从 <code>case 2</code> 进场，输出「白银」；<b>没有 break</b>，继续往下走 → 输出「黄金」；撞见 break，出 switch。</li>
+        <li><code>case 1</code> 在进场点<b>之前</b>，所以「青铜」永远不会输出——switch 不是「只进匹配的那行」，而是「从匹配处开始往下跑」。</li>
+        <li><b>故意贯穿</b>也是合法技巧：让多个 case 共用一段代码（比如 case 1、2、3 都算「工作日」）——那正是<a href="chapters/ch03-control-flow.html#ch03-ex-03">第3章 示例3</a>的空标签分组。</li>
+        <li><b>考场口诀</b>：忘了 break 是事故，写了 break 是控制；事故要么补 break，要么故意用。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>延伸</h4>
+      <ul>
+        <li>贯穿陷阱专页见<a href="exam-pitfalls.html#pf-switch-nobreak">易错点：switch 忘 break</a>。</li>
+      </ul>
+    </div>
+  </article>
+
+  <h3>5-4 case 1 和 case '1'：一个引出 ASCII 码的细节</h3>
+  <p>别看只差一对引号，它们是<b>两个不同的值</b>：<code>1</code> 是整数一；<code>'1'</code> 是「长得像 1 的那个字符」。而字符在内存里存的是<b>编号</b>——这套编号表叫 <b>ASCII 码</b>：<code>'0'</code> 是 48、<code>'1'</code> 是 49、<code>'A'</code> 是 65、<code>'a'</code> 是 97。所以拿字符 <code>'1'</code> 去配 <code>case 1</code>，等于拿 49 去配 1——永远配不上。</p>
+
+  <article class="example-card" id="cls-ex-26">
+    <div class="ex-head">
+      <h3 class="ex-title">示例25：case 1 永远等不到 '1'</h3>
+      <div class="ex-meta"><span class="tag">知识点：char / ASCII</span><span class="tag amber">高频考点</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    char c = '1';               // 字符 '1'，不是数字 1
+    switch (c) {
+        case 1:                 // 找的是「编号 1」的控制字符
+            cout &lt;&lt; "命中整数 1" &lt;&lt; endl;
+            break;
+        case '1':               // '1' 的真实编号是 49
+            cout &lt;&lt; "命中字符 '1'" &lt;&lt; endl;
+            break;
+    }
+    cout &lt;&lt; "'1' 的编号是 " &lt;&lt; (int)c &lt;&lt; endl;   // 把 char 强转成 int 看编号
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">命中字符 '1'
+'1' 的编号是 49</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>要点</h4>
+      <ul>
+        <li>char 参与算术 / 比较时，用的就是它的 <b>ASCII 编号</b>：<code>'1' + 1</code> 是 50，<code>'9' - '0'</code> 是 9（字符数字转真数字的祖传技巧）。</li>
+        <li><b>三段必背区间</b>：<code>'0'~'9'</code> → 48~57；<code>'A'~'Z'</code> → 65~90；<code>'a'~'z'</code> → 97~122。推论：小写字母比对应大写字母大 32；数字字符连续排列。</li>
+        <li><b>第14行</b>：<code>(int)c</code> 把 char 强转成 int，让 cout 打出编号而不是字符本身。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>5-4-1 char 与 sizeof(char)</h4>
+      <ul>
+        <li><code>char</code> 恒为 <b>1 字节</b>——<code>sizeof(char)</code> 的结果是 1，这是标准规定的「尺子原点」；<code>sizeof(c)</code> 同样是 1（量的是它的类型）。</li>
+        <li>char 用<b>单引号</b>装<b>单个</b>字符；双引号是字符串（char 数组），那是第 6 章的事。</li>
+        <li>进制、字符字面量与转义符的汇总见<a href="chapters/ch01-variables.html#ch01-ex-08">第1章 示例8</a>；字符数组与 '\0' 见<a href="chapters/ch06-arrays-strings.html#ch06-c3">第6章 第3节</a>（自测清单锚点）。</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ================= 6. for ================= -->
+  <h2>6. for：一张「ABCD」月台票</h2>
+  <p>for 语句天生就四个空位，我们直接给它们起名 <b>A、B、C、D</b>：</p>
+  <pre class="ex-code"><code class="cpp">for ( &lt;A&gt; ;  &lt;B&gt; ;  &lt;C&gt; )
+{
+    &lt;D&gt;
+}</code></pre>
+  <p>执行逻辑（背这张时刻表）：</p>
+  <table class="data-table">
+    <tr><th>顺序</th><th>空位</th><th>这一步在干什么</th></tr>
+    <tr><td>① 开场（仅一次）</td><td><b>A</b></td><td>起手活：通常定义循环变量（<code>int i = 0</code>）。<b>整场循环里 A 只执行一次</b>，之后再不看它一眼</td></tr>
+    <tr><td>② 检票</td><td><b>B</b></td><td>查门票：B 为 true 放行进门，为 false 整场结束。注意 <b>B 不一定长得像「判断」</b>——任何表达式都行（它有值，值能当真假）</td></tr>
+    <tr><td>③ 正文</td><td><b>D</b></td><td>每轮真正要干的活</td></tr>
+    <tr><td>④ 回场</td><td><b>C</b></td><td>每轮正文结束后的推进动作（通常是 <code>++i</code>），干完回到 ② 再检票</td></tr>
+    <tr><td>循环段</td><td>—</td><td>② → ③ → ④ → ② → ③ → ④ …… 直到某次 ② 的 B 为 false</td></tr>
+  </table>
+  <p><b>A 的作用</b>是「给循环准备一个变量」，它完全可以省略——变量在外面定义好就行（分号还得留着）。<b>B 的作用</b>是「决定要不要再来一轮」，它不必真写比较：比如 <code>i--</code> 本身有计算、有取值——旧值当真假用，同时 i 自己减 1（3-2 的「表达式有过程有结果」在此发力）。<b>C 和 D 的关系</b>：每轮都各执行一次，只是顺序固定 <b>D 先 C 后</b>——D 干正文，C 负责送下一轮；特殊情况下还能把 C 的活并进 B 或 D，让 C 空着。</p>
+  <div class="note"><b>对照 while 记忆</b>：for 就是 while 的打包写法——<code>A; while (B) { D; C; }</code>。while / do-while / for 三种循环的选型对比见<a href="chapters/ch03-control-flow.html#ch03-ex-04">第3章 示例4：三种循环</a>。</div>
+
+  <article class="example-card" id="cls-ex-27">
+    <div class="ex-head">
+      <h3 class="ex-title">示例26：A 可以省，分号不能省</h3>
+      <div class="ex-meta"><span class="tag">知识点：for 结构</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int i = 0;              // A 的活儿在外面干完了
+    for (; i &lt; 3; ++i) {    // A 的位置空着也可以——但两个分号必须留下
+        cout &lt;&lt; i &lt;&lt; " ";
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">0 1 2 </code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>要点</h4>
+      <ul>
+        <li>A 空着、B 和 C 照常上班：检票 <code>i &lt; 3</code>，回场 <code>++i</code>，输出 0 1 2。</li>
+        <li><b>B、C 同理可以省</b>：B 省略 = 永远放行（死循环，需在 D 里用 break 逃生）；C 省略 = D 里自己推进。三个全省就是 <code>for (;;)</code> ——惯用的「故意死循环」写法。</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="example-card" id="cls-ex-28">
+    <div class="ex-head">
+      <h3 class="ex-title">示例27：B 也可以不是「比较」——i-- 检票员（逐步执行）</h3>
+      <div class="ex-meta"><span class="tag">知识点：for / 表达式取值</span><span class="tag amber">高频考点</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int i = 3;
+    for (; i--; ) {          // B 是 i--：交旧值当判断，随后 i 自己减 1
+        cout &lt;&lt; i &lt;&lt; " ";    // D：打印的是减完之后的 i
+    }
+    cout &lt;&lt; endl;
+    cout &lt;&lt; "循环结束后 i = " &lt;&lt; i &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">2 1 0 
+循环结束后 i = -1</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>课堂讲解词</h4>
+      <ul>
+        <li>检票员 <code>i--</code> 每次检票干两件事：<b>交旧值当真假</b>，<b>自己减 1</b>。交出 3 → 真（i 变 2）、交出 2 → 真（i 变 1）、交出 1 → 真（i 变 0）、交出 0 → <b>假</b>，循环结束。每个数后面跟一个空格。</li>
+        <li>所以 D 打印的是「减完之后」的 2 1 0；最后一次「交 0」仍把 i 减成了 −1——判断用的值和 i 的最终值要分开算。</li>
+        <li>再强调一遍 3-2：<b>表达式本身有计算、有取值</b>——<code>i--</code> 又当判断又当推进，一身二职，这正是它像「天书」的原因。</li>
+      </ul>
+    </div>
+    <div class="warn"><b>考点</b>：本例是「表达式当条件」的极端示范，考试会给 <code>for (; i--; )</code> 问输出——拿时刻表 ①②③④ 逐步走，别心算。</div>
+    <script type="application/json" class="ex-steps">{ "steps": [
+      { "line": 5, "vars": { "i": "3" }, "out": "", "note": "开场：i = 3（这次 A 在外面干完了）" },
+      { "line": 6, "vars": { "i": "2" }, "out": "", "note": "第 1 次检票：i-- 交出旧值 3 → 真；交完 i 变 2" },
+      { "line": 7, "vars": { "i": "2" }, "out": "", "note": "D：打印 2（还没换行）" },
+      { "line": 6, "vars": { "i": "1" }, "out": "", "note": "第 2 次检票：交出 2 → 真；i 变 1" },
+      { "line": 7, "vars": { "i": "1" }, "out": "", "note": "D：再打印 1 → 屏幕上已有「2 1」" },
+      { "line": 6, "vars": { "i": "0" }, "out": "", "note": "第 3 次检票：交出 1 → 真；i 变 0" },
+      { "line": 7, "vars": { "i": "0" }, "out": "", "note": "D：再打印 0 → 屏幕上是「2 1 0」" },
+      { "line": 6, "vars": { "i": "-1" }, "out": "", "note": "第 4 次检票：交出 0 → 假！循环结束——注意 i 却已经变成 -1" },
+      { "line": 9, "vars": { "i": "-1" }, "out": "2 1 0 ", "note": "endl 落地，整行输出完成" },
+      { "line": 10, "vars": { "i": "-1" }, "out": "循环结束后 i = -1", "note": "最后一次自增发生在判断里：i 留在了 -1" }
+    ] }</script>
+  </article>
+
+  <!-- ================= 7. 九九乘法表 ================= -->
+  <h2>7. 课堂实战：九九乘法口诀表</h2>
+  <p>把 for 的 ABCD 套两层，就是期末前最经典的综合题。<b>外层管行（i），内层管列（j）</b>；想让表格呈下三角，就让内层的 j 只走到 <code>i</code>——第几行就打几个算式。</p>
+
+  <article class="example-card" id="cls-ex-29">
+    <div class="ex-head">
+      <h3 class="ex-title">示例28：9×9 乘法口诀表（逐步执行）</h3>
+      <div class="ex-meta"><span class="tag">知识点：嵌套 for</span><span class="tag amber">必考</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    for (int i = 1; i &lt;= 9; ++i) {        // 外层 A：行号，从 1 数到 9
+        for (int j = 1; j &lt;= i; ++j) {    // 内层：列号只走到 i → 打出下三角
+            cout &lt;&lt; j &lt;&lt; "×" &lt;&lt; i &lt;&lt; "=" &lt;&lt; j * i &lt;&lt; "\t";
+        }
+        cout &lt;&lt; endl;                     // 一行打完，换行
+    }
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">1×1=1
+1×2=2	2×2=4
+1×3=3	2×3=6	3×3=9
+1×4=4	2×4=8	3×4=12	4×4=16
+1×5=5	2×5=10	3×5=15	4×5=20	5×5=25
+1×6=6	2×6=12	3×6=18	4×6=24	5×6=30	6×6=36
+1×7=7	2×7=14	3×7=21	4×7=28	5×7=35	6×7=42	7×7=49
+1×8=8	2×8=16	3×8=24	4×8=32	5×8=40	6×8=48	7×8=56	8×8=64
+1×9=9	2×9=18	3×9=27	4×9=36	5×9=45	6×9=54	7×9=63	8×9=72	9×9=81</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>课堂讲解词</h4>
+      <ul>
+        <li><b>外层 A 只来一次</b>（i = 1），之后是「检票 B → 正文 D（内层整场 + endl）→ 回场 C（++i）」的循环段。</li>
+        <li><b>内层每次进场均重开</b>：每进一次第 i 行，j 都重新从 1 出生——两层循环的变量互不串场。</li>
+        <li><b>j &lt;= i 是下三角的灵魂</b>：第 1 行 1 个算式、第 9 行 9 个。想打全表？把条件改成 <code>j &lt;= 9</code>。</li>
+        <li><code>\t</code> 让每列落在制表位上（1-2 的伏笔回收）；乘号直接写 <code>×</code> 字符没问题——它是字符串内容。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>变式与延伸</h4>
+      <ul>
+        <li>右上三角：内层从 <code>j = i</code> 起步，或先打印若干空格再输出。</li>
+        <li>章节同款示例与逐行解释见<a href="chapters/ch03-control-flow.html#ch03-ex-08">第3章 示例8：嵌套循环打印下三角乘法表</a>。</li>
+      </ul>
+    </div>
+    <script type="application/json" class="ex-steps">{ "steps": [
+      { "line": 5, "vars": { "i": "1" }, "out": "", "note": "外层 A：i = 1；B：1 <= 9 成立 → 进入第 1 行" },
+      { "line": 6, "vars": { "i": "1", "j": "1" }, "out": "", "note": "内层 A：j = 1；B：j <= i（1 <= 1）成立" },
+      { "line": 7, "vars": { "i": "1", "j": "1" }, "out": "", "note": "打印 1×1=1，再打一个 \\t 跳到下一列位" },
+      { "line": 6, "vars": { "i": "1", "j": "2" }, "out": "", "note": "内层 C：++j → 2；B：2 <= 1 不成立 → 内层结束" },
+      { "line": 9, "vars": { "i": "1" }, "out": "1×1=1", "note": "第 1 行收工，endl 换行" },
+      { "line": 5, "vars": { "i": "2" }, "out": "", "note": "外层 C：++i → 2；B：2 <= 9 成立 → 第 2 行" },
+      { "line": 6, "vars": { "i": "2", "j": "1" }, "out": "", "note": "内层重新出生：j 又从 1 开始（每次进内层都是新的一场）" },
+      { "line": 7, "vars": { "i": "2", "j": "1" }, "out": "", "note": "打印 1×2=2" },
+      { "line": 6, "vars": { "i": "2", "j": "2" }, "out": "", "note": "++j → 2；2 <= 2 成立 → 再来" },
+      { "line": 7, "vars": { "i": "2", "j": "2" }, "out": "", "note": "打印 2×2=4" },
+      { "line": 6, "vars": { "i": "2", "j": "3" }, "out": "", "note": "++j → 3；3 <= 2 不成立 → 内层结束" },
+      { "line": 9, "vars": { "i": "2" }, "out": "1×2=2\t2×2=4", "note": "第 2 行完成——每行算式个数 = 行号，这就是下三角" },
+      { "line": 9, "vars": { "i": "3" }, "out": "1×3=3\t2×3=6\t3×3=9", "note": "第 3 行（快进）：3 个算式" },
+      { "line": 9, "vars": { "i": "4" }, "out": "1×4=4\t2×4=8\t3×4=12\t4×4=16", "note": "第 4 行：4 个算式" },
+      { "line": 9, "vars": { "i": "5" }, "out": "1×5=5\t2×5=10\t3×5=15\t4×5=20\t5×5=25", "note": "第 5 行：5 个算式" },
+      { "line": 9, "vars": { "i": "6" }, "out": "1×6=6\t2×6=12\t3×6=18\t4×6=24\t5×6=30\t6×6=36", "note": "第 6 行" },
+      { "line": 9, "vars": { "i": "7" }, "out": "1×7=7\t2×7=14\t3×7=21\t4×7=28\t5×7=35\t6×7=42\t7×7=49", "note": "第 7 行" },
+      { "line": 9, "vars": { "i": "8" }, "out": "1×8=8\t2×8=16\t3×8=24\t4×8=32\t5×8=40\t6×8=48\t7×8=56\t8×8=64", "note": "第 8 行" },
+      { "line": 5, "vars": { "i": "9" }, "out": "", "note": "最后一行：i = 9，内层要打 9 个算式" },
+      { "line": 9, "vars": { "i": "9" }, "out": "1×9=9\t2×9=18\t3×9=27\t4×9=36\t5×9=45\t6×9=54\t7×9=63\t8×9=72\t9×9=81", "note": "第 9 行完成，整张口诀表出炉" },
+      { "line": 5, "vars": { "i": "10" }, "out": "", "note": "C：++i → 10；B：10 <= 9 不成立 → 外层循环结束" },
+      { "line": 11, "vars": {}, "out": "", "note": "return 0; 程序正常收工（循环变量 i 的地盘到花括号为止）" }
+    ] }</script>
+  </article>
+
+  <!-- ================= 8. 数组 ================= -->
+  <h2>8. 数组：一排编了号的格子</h2>
+
+  <h3>8-1 定义和访问：从 0 开始</h3>
+  <article class="example-card" id="cls-ex-30">
+    <div class="ex-head">
+      <h3 class="ex-title">示例29：数组的定义与下标访问</h3>
+      <div class="ex-meta"><span class="tag">知识点：数组</span><span class="tag green">必背</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a[5] = {10, 20, 30, 40, 50};   // 5 个连续的格子，一次造好
+    cout &lt;&lt; a[0] &lt;&lt; " " &lt;&lt; a[4] &lt;&lt; endl;   // 第 1 个和第 5 个：下标 0 ~ 4
+    a[2] = 99;                  // 下标 2 是第 3 个格子，直接改
+    cout &lt;&lt; a[2] &lt;&lt; endl;
+    // cout &lt;&lt; a[5];            // ❌ 越界！下标最大只到 4
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">10 50
+99</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>课堂讲解词</h4>
+      <ul>
+        <li><b>定义</b>：<code>类型 名字[容量]</code>——<code>int a[5]</code> 一次造 5 个 int 格子，编号（下标）从 <b>0</b> 到 <b>4</b>。</li>
+        <li><b>「第 n 个」的下标是 n−1</b>：第 1 个是 <code>a[0]</code>，第 5 个是 <code>a[4]</code>。为什么从 0 开始？下标其实是「离第一个格子的偏移量」——第一个格子离自己 0 格。</li>
+        <li><b>读和写都靠下标</b>：<code>a[2]</code> 放在 cout 右边是读，放在 <code>=</code> 左边是写——同一扇门，进出由位置决定（3-2 又出现了）。</li>
+        <li>初始化规矩：给几个补几个，<b>少给的全自动补 0</b>（<code>int a[5] = {1, 2};</code> 后三个是 0）。</li>
+      </ul>
+    </div>
+    <div class="ub-warning"><b>越界（如 a[5]）是未定义行为</b>：编译器不报错、运行时不拦截，什么都可能发生——见<a href="exam-pitfalls.html#pf-arraybound">易错点：数组越界</a>与<a href="chapters/ch06-arrays-strings.html#ch06-ex-02">第6章 示例2：越界访问</a>。</div>
+    <div class="ex-variants">
+      <h4>延伸</h4>
+      <ul>
+        <li>数组三种初始化写法与 <code>sizeof(a)/sizeof(a[0])</code> 求元素个数的技巧，见<a href="chapters/ch06-arrays-strings.html#ch06-ex-01">第6章 示例1</a>。</li>
+      </ul>
+    </div>
+  </article>
+
+  <h3>8-2 遍历数组输出</h3>
+  <article class="example-card" id="cls-ex-31">
+    <div class="ex-head">
+      <h3 class="ex-title">示例30：用 for 把数组从头念到尾（逐步执行）</h3>
+      <div class="ex-meta"><span class="tag">知识点：遍历</span><span class="tag amber">必考</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a[5] = {3, 1, 4, 1, 5};
+    for (int i = 0; i &lt; 5; ++i) {   // 下标的合法范围正好是 0 ~ 4
+        cout &lt;&lt; a[i] &lt;&lt; " ";
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">3 1 4 1 5 </code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>课堂讲解词</h4>
+      <ul>
+        <li><b>遍历公式</b>：<code>for (int i = 0; i &lt; N; ++i)</code>（N 是容量）——i 从 0 走到 N−1，正好把每个下标过一遍。</li>
+        <li>为什么是 <code>i &lt; 5</code> 不是 <code>i &lt;= 5</code>？<code>i = 5</code> 那轮会访问 <code>a[5]</code>——正好一脚踩进越界区。</li>
+        <li>变量表里的柱状图就是数组本尊：每一步看 <code>i</code> 指到哪根柱子，读的就是那个格子。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>延伸</h4>
+      <ul>
+        <li>range-for 语法（<code>for (int x : a)</code>）是更省心的遍历，见<a href="chapters/ch03-control-flow.html#ch03-ex-05">第3章 示例5</a>——期中之后讲。</li>
+      </ul>
+    </div>
+    <script type="application/json" class="ex-steps">{ "steps": [
+      { "line": 5, "vars": { "a[]": "3 1 4 1 5" }, "out": "", "note": "数组出生：5 个格子从 a[0] 到 a[4] 一次就位" },
+      { "line": 6, "vars": { "i": "0", "a[]": "3 1 4 1 5" }, "out": "", "note": "A：i = 0；B：0 < 5 成立 → 进门" },
+      { "line": 7, "vars": { "i": "0", "a[]": "3 1 4 1 5" }, "out": "", "note": "D：打印 a[0]，也就是 3（还没换行）" },
+      { "line": 6, "vars": { "i": "1", "a[]": "3 1 4 1 5" }, "out": "", "note": "C：++i → 1；B：1 < 5 → 再来" },
+      { "line": 7, "vars": { "i": "1", "a[]": "3 1 4 1 5" }, "out": "", "note": "打印 a[1] = 1" },
+      { "line": 6, "vars": { "i": "2", "a[]": "3 1 4 1 5" }, "out": "", "note": "C：++i → 2；B：2 < 5 → 再来" },
+      { "line": 7, "vars": { "i": "2", "a[]": "3 1 4 1 5" }, "out": "", "note": "打印 a[2] = 4" },
+      { "line": 6, "vars": { "i": "3", "a[]": "3 1 4 1 5" }, "out": "", "note": "C：++i → 3；B：3 < 5 → 再来" },
+      { "line": 7, "vars": { "i": "3", "a[]": "3 1 4 1 5" }, "out": "", "note": "打印 a[3] = 1" },
+      { "line": 6, "vars": { "i": "4", "a[]": "3 1 4 1 5" }, "out": "", "note": "C：++i → 4；B：4 < 5 → 最后一轮" },
+      { "line": 7, "vars": { "i": "4", "a[]": "3 1 4 1 5" }, "out": "", "note": "打印 a[4] = 5" },
+      { "line": 6, "vars": { "i": "5", "a[]": "3 1 4 1 5" }, "out": "", "note": "C：++i → 5；B：5 < 5 不成立 → 循环结束（i 停在 5，正好是越界的第一格）" },
+      { "line": 9, "vars": { "i": "5", "a[]": "3 1 4 1 5" }, "out": "3 1 4 1 5 ", "note": "endl 落地，整行输出" }
+    ] }</script>
+  </article>
+
+  <h3>8-3 欲知后事如何，且听下回分解</h3>
+  <div class="note">今天的一维数组只是「一排格子」。下学期的路还长着呢：<b>二维数组</b>是「一张表格」（<code>int a[3][4]</code>，先行后列），<b>三维数组</b>是「一摞表格」——照这个规律推下去，语法上甚至可以写<b>十八维数组</b>，只是格子抽象到没人真的写。数组再进一步是<b>指针</b>：1 级指针、2 级指针……理论上 18 级指针同理可得；还有名字最坑的一对兄弟——<b>指针数组</b>（一排格子装的全是指针）与<b>数组指针</b>（一个指针指向整个数组）。欲知后事如何，请听<a href="chapters/ch05-pointers-references.html">第5章 指针与引用</a>与<a href="chapters/ch06-arrays-strings.html#ch06-ex-03">第6章 示例3：二维数组</a>下回分解。</div>
+
+  <!-- ================= 随堂测验 ================= -->
+  <section class="quiz" data-source="cls-20261115">
+    <script type="application/json" class="quiz-data">{ "title": "随堂测验：期中复习（生科院+0991）",
+      "questions": [
+        { "type": "mcq", "q": "<code>cout &lt;&lt; \"a\" &lt;&lt; endl &lt;&lt; \"b\";</code> 的输出是？",
+          "options": ["a b（同一行，中间空格）", "ab（同一行紧挨着）", "a 换行后输出 b", "aendlb"], "answer": 2,
+          "explain": "endl 就是换行：先输出 a，endl 换行，再输出 b。endl 与后面的内容之间不会自动加任何东西。" },
+        { "type": "mcq", "q": "<code>cout &lt;&lt; \"C:\\\\temp\\\\a.txt\";</code> 输出的是？",
+          "options": ["C:\\\\temp\\\\a.txt（两个反斜杠）", "C:\\temp\\a.txt（一个反斜杠）", "C:tempa.txt", "编译错误"], "answer": 1,
+          "explain": "\\\\ 是转义字符「一个反斜杠」：源码里写两个，输出只有一个。这也是打印 Windows 路径的固定写法。" },
+        { "type": "mcq", "q": "<code>unsigned u = 0; u = u - 1; cout &lt;&lt; u;</code> 输出？",
+          "options": ["-1", "0", "4294967295", "2147483647"], "answer": 2,
+          "explain": "unsigned 没有负数区：0 再减 1 按定义回绕到最大值 4294967295（2^32 − 1）。注意对比：int 溢出才是未定义行为。" },
+        { "type": "mcq", "q": "<code>int a = 5; bool tf = 1 &lt; a &lt; 10;</code> 结果与过程是？",
+          "options": ["tf 为 true；先算 1<a 得 1，再算 1<10", "tf 为 true；编译器自动理解成 a 介于两者之间", "tf 为 false；因为过程错误会自动纠正", "编译错误"], "answer": 0,
+          "explain": "连续比较从左往右拆：1 < a → true（当 1），1 < 10 → true。a = 5 时结果碰巧对；换成 a = 0 就会现原形（输出 true 却是错的）。正确写法：1 < a && a < 10。" },
+        { "type": "mcq", "q": "<code>int a = 5; bool tf1 = a++ == 5;</code> 执行完这一句，a 和 tf1 分别是？",
+          "options": ["a=5，tf1=true", "a=6，tf1=true", "a=6，tf1=false", "a=5，tf1=false"], "answer": 1,
+          "explain": "后置 a++ 先交旧值 5 参与比较（5==5 成立 → true），交完自己变 6。交值和改账是两件事，都发生了。" },
+        { "type": "mcq", "q": "同上场景改成 <code>bool tf2 = ++a == 5;</code>（a 初始为 5），结果是？",
+          "options": ["a=5，tf2=true", "a=6，tf2=true", "a=6，tf2=false", "a=5，tf2=false"], "answer": 2,
+          "explain": "前置 ++a 先加：a 变 6，再拿新值 6 去比较，6==5 不成立 → false。口诀：前置交新值，后置交旧值；无论哪种，a 本身都会变。" },
+        { "type": "mcq", "q": "<code>switch (day)</code>（day = 2）只有两个分支：<code>case 2: cout &lt;&lt; \"二 \";</code>（忘写 break）与 <code>case 3: cout &lt;&lt; \"三 \"; break;</code>。输出是？",
+          "options": ["只输出 二", "二 三", "三 二", "编译错误"], "answer": 1,
+          "explain": "case 2 进场后没有 break，一路贯穿执行 case 3 的内容，直到撞见 break 才出去——「白银 黄金」同款事故。" },
+        { "type": "mcq", "q": "<code>char c = '1'; switch (c) {...}</code> 能匹配上 c 的分支是？",
+          "options": ["case 1:", "case '1':", "两者都能", "两者都不能"], "answer": 1,
+          "explain": "字符 '1' 在内存里的编号是 49（ASCII），整数 1 是另一个值。case 1 找的是编号 1 的控制字符，永远等不到 '1'。" },
+        { "type": "tf", "q": "在 <code>for (int i = 0; i &lt; 3; ++i)</code> 中，<code>int i = 0</code> 这一整个循环里只会执行一次。",
+          "answer": false,
+          "explain": "A 位只执行一次；之后反复循环的是「检票 B → 正文 D → 回场 C」。这是 ABCD 时刻表的第一条。" },
+        { "type": "mcq", "q": "<code>for (int i = 3; i--; ) cout &lt;&lt; i &lt;&lt; \" \";</code> 输出？",
+          "options": ["3 2 1", "2 1 0", "2 1 0 之后的死循环", "3 2 1 0"], "answer": 1,
+          "explain": "i-- 每次交旧值当判断：交 3（真，i→2）、交 2（真，i→1）、交 1（真，i→0）、交 0（假，i→−1）。打印的是减完后的 i，所以是 2 1 0。" },
+        { "type": "mfill", "q": "补全九九乘法口诀表的内层循环（三个空按顺序对应）：",
+          "code": "for (int i = 1; i <= 9; ++i) {\n    for (int j = 1; j <= ____; ++j) {\n        cout << j << \"×\" << i << \"=\" << ____ << \"\\t\";\n    }\n    cout << ____;\n}",
+          "blanks": [
+            { "answer": ["i"] },
+            { "answer": ["j * i", "j*i"] },
+            { "answer": ["endl", "\"\\n\""] }
+          ],
+          "explain": "内层边界 j <= i 打出下三角；每个算式的值是 j*i；行尾用 endl（或 \"\\n\"）换行。外层管行、内层管列，两层互不串场。" },
+        { "type": "mcq", "q": "<code>int a[5];</code> 的合法下标范围是？",
+          "options": ["0 ~ 5", "1 ~ 5", "0 ~ 4", "1 ~ 4"], "answer": 2,
+          "explain": "容量 5 的数组下标从 0 数到 4；「第 n 个」的下标是 n−1。a[5] 是越界访问——不报错，但是未定义行为。" }
+      ] }</script>
+  </section>
+
+  <!-- ================= 小结 ================= -->
+  <h2>课堂小结</h2>
+  <div class="keypoint">一条主线贯穿全课：<b>框架</b>是房子（会搭就行）→ <code>cout/cin</code> 是门窗（&lt;&lt; 送出、&gt;&gt; 收进）→ <b>变量</b>是家具（类型、命名、初始化、<code>=</code> 从右往左、范围与 unsigned 回绕）→ <b>句子·词组·单词</b>是语法观（表达式有过程有结果，身份看位置）→ <code>if/switch</code> 是岔路（条件里的 ++ 与被跳过的分支是最爱考的两道暗门）→ <code>for</code> 是 ABCD 时刻表（A 只一次，B 检票，D 正文，C 回场）→ <b>九九表</b>是把时刻表跑两遍 → <b>数组</b>是编号从 0 开始的一排格子。考前把这页的每段代码都「逐步执行」一遍，错题都逃不出这几张底牌。</div>
+
+  <p>本页归属：<a href="classroom.html">← 返回蔡蔡的小课堂（往期课堂列表）</a> &nbsp;·&nbsp; 下一期课堂结束后在此更新。</p>
+
+  </main>
+
+<script src="assets/js/highlight.js"></script>
+<script src="assets/js/toc.js"></script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/quiz.js"></script>
+<script src="assets/js/interactive.js"></script>
+<script src="assets/js/teacher.js"></script>
+<script src="assets/js/mastery.js"></script>
+<script src="assets/js/present.js"></script>
+<script src="assets/js/glossary-data.js"></script>
+<script src="assets/js/glossary.js"></script>
+<script src="assets/js/page-toc.js"></script>
+</body>
+</html>

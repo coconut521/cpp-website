@@ -846,6 +846,19 @@ html[data-theme="light"] .v2-specimen-wall .error-msg { background: #1a1210; bor
 .v2-race-badge.is-ok { color: var(--v2-ok); }
 .v2-race-badge.is-warn { color: var(--v2-warn); }
 
+/* 课堂回顾：听课存档 */
+.v2-lecture-log { display: grid; gap: 1px; background: var(--v2-rule); border: 1px solid var(--v2-rule); }
+.v2-lecture-log .cls-session { background: var(--v2-surface); border: none; border-radius: 0; padding: 20px 22px 18px; }
+.v2-lecture-log .cls-session:hover { transform: none; background: var(--v2-purple-soft); box-shadow: none; }
+.v2-lecture-log .cls-session-date { background: transparent; border: 1px solid var(--v2-rule-strong); color: var(--v2-purple); font-family: var(--v2-mono); font-weight: 400; }
+.v2-lecture-log .cls-session h3 { font-size: 1.15rem; letter-spacing: -.01em; }
+.v2-lecture-log .cls-session-go { color: var(--v2-purple); }
+.v2-lecture-log .cls-soon { background: transparent; color: var(--v2-muted); }
+.v2-special-main .cls-session-grid { margin: 6px 0 10px; }
+.v2-special-main .cls-session-grid .tag { border: 1px solid var(--v2-rule); background: transparent; }
+.v2-special-main .cls-session-grid .tag.amber { color: var(--v2-warn); }
+.v2-special-main .cls-session-grid .tag.green { color: var(--v2-ok); }
+
 /* 旧专题页标题/筛选微调 */
 .v2-special-main header { margin-bottom: 12px; }
 .v2-special-main .card { background: var(--v2-surface); border: 1px solid var(--v2-rule); box-shadow: none; border-radius: 4px; }
@@ -1047,6 +1060,8 @@ body.present .v2-cover { border-top: none; }
   .v2-bar-col i { background: #333 !important; }
   .v2-bars { height: 140px; }
   .v2-specimen-wall, .v2-card-box, .v2-minefield { display: block; }
+  .v2-lecture-log { display: block; }
+  .v2-lecture-log .cls-session { border: 1px solid #bbb; margin: 0 0 12px; page-break-inside: avoid; break-inside: avoid-page; }
   .v2-specimen-wall .error-item, .v2-card-box .sheet, .v2-minefield .pitfall-item { margin: 0 0 16px; page-break-inside: avoid; break-inside: avoid-page; }
   .v2-specimen-wall .err-body { display: block !important; }
   .v2-card-box .sheet { border: 1px solid #bbb; }

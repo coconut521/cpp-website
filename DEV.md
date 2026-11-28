@@ -143,6 +143,7 @@ v2 pages reuse the original chapter/special content and load a v2 layer after th
 | v2 listings | `v2-core.js` wraps each `pre.ex-code` with a header, toolbar and terminal; `interactive.js` inserts the stepper/run box after the listing, not inside it |
 | v2 explainers | `v2-lab.js` clones the highlighted code and drives frames from `V2_CONFIG`; default frame is the first step; print moves to the last step |
 | v2 special pages | Specimen wall, card box, minefield, case board and race track are added by `v2-core.js` using existing data renderers |
+| Classroom sessions | `classroom.html` is the session hub (lecture log). Each review lives in `classroom-YYYYMMDD.html` at the root, built like a chapter page (example cards, `ex-steps`, parsons, quiz with `data-source="cls-YYYYMMDD"`). The v2 layer gives the hub the LECTURE LOG metaphor (`v2-config.js specials.classroom`) and review pages the LECTURE REVIEW head plus `CLS` listings; stamps use `期` / `例` units |
 | Site updates | `site-updates-data.js` powers the "Recent updates" list on both homes; keep the classic and v2 copies identical |
 | v2 test banner | Classic `nav.js` inserts a dismissible banner; stored in `cppcourse.v2banner`; hidden in print/presentation |
 
@@ -219,6 +220,14 @@ Chapter pages also need the seven classic scripts and `theme-init.js` in `<head>
 2. Run `node v2/tools/inject-v2.mjs` to add the v2 CSS/scripts.
 3. Add margin notes and an explainer to `v2/assets/js/v2-config.js`.
 4. Run `node v2/tools/validate-v2.mjs` and `node tools/validate.js`.
+
+### 6.2b Add a classroom session
+
+1. Create `classroom-YYYYMMDD.html` at the root, modeled on `classroom-20261115.html`.
+2. Add one `a.cls-session` card (with `id="cls-YYYYMMDD"`) to the `#session-list` grid in `classroom.html`.
+3. Copy both files into `v2/` and re-add the v2 tags (v2.css link + `v2-config/core/lab` scripts); optionally add a `specials."classroom-YYYYMMDD"` entry in `v2-config.js` for a custom kicker/lead.
+4. Optionally add a search corpus entry on the classic `index.html`.
+5. Run `node tools/validate.js` and `node v2/tools/validate-v2.mjs`.
 
 ### 6.3 Sync rules
 

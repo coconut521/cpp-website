@@ -549,7 +549,9 @@
       cheatsheets: { kicker: "CARD BOX", title: "速查卡盒", lead: "把常用表做成可抽取的索引卡：搜索、翻卡、打印带走。" },
       sorting: { kicker: "SORT RACE", title: "排序赛道", lead: "七种排序在同一条赛道上比复杂度、稳定性和交换次数。" },
       "exam-pitfalls": { kicker: "MINEFIELD", title: "易错雷区", lead: "20 个经典陷阱埋在这里。先看错误代码，再展开正确写法与考场问法。" },
-      bughunt: { kicker: "CASE BOARD", title: "找错案件板", lead: "每段代码是一份案卷，只有一行是真正的凶手。" }
+      bughunt: { kicker: "CASE BOARD", title: "找错案件板", lead: "每段代码是一份案卷，只有一行是真正的凶手。" },
+      classroom: { kicker: "LECTURE LOG", title: "蔡蔡的小课堂", lead: "每一次课都是一份听课存档：按班级与日期归档，点开一期，把当堂代码重新单步走一遍。" },
+      "classroom-20261115": { kicker: "LECTURE REVIEW", title: "期中复习专题 · 生科院+0991", lead: "2026-11-15 的复习课主线：框架 → cout/cin → 变量 → 句子·词组·单词 → if → switch → for → 九九乘法表 → 数组。" }
     }
   };
 })();

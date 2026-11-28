@@ -45,7 +45,7 @@
 
   <section class="hero">
     <h1>大学 C++ 离线助教</h1>
-    <p>12 章 C++ 语法讲义：变量、指针、类、模板、STL、现代 C++。每章配示例、逐步执行、找错练习和自测题，另附错误对照、速查表、易错点与排序算法专题。全部内容本地化，双击即用。</p>
+    <p>12 章 C++ 语法讲义：变量、指针、类、模板、STL、现代 C++。每章配示例、逐步执行、找错练习和自测题，另附错误对照、速查表、易错点、排序算法专题与蔡蔡的小课堂。全部内容本地化，双击即用。</p>
     <div class="hero-btns">
       <a class="btn btn-solid" href="#toc">章节目录</a>
       <a class="btn" href="errors.html">错误博物馆</a>
@@ -217,6 +217,11 @@
     (window.SORTING_DATA || []).forEach(function (d) {
       corpus.push({ kind: "排序", title: d.title, text: (d.title + " " + d.desc + " " + (d.keywords || []).join(" ")).toLowerCase(), href: "sorting.html#" + d.id });
     });
+    (window.SPECIAL_PAGES || []).forEach(function (s) {
+      if (!s.file) return;
+      corpus.push({ kind: "专题", title: s.title, text: (s.title + " " + s.desc).toLowerCase(), href: s.file });
+    });
+    corpus.push({ kind: "课堂", title: "期中复习专题（生科院+0991）", text: "期中复习 蔡蔡的小课堂 生科院 0991 2026-11-15 cout cin 变量 if switch for 乘法表 数组".toLowerCase(), href: "classroom-20261115.html" });
     (window.BUGHUNT_DATA || []).forEach(function (d) {
       var ct = "";
       (window.COURSE_TOC || []).forEach(function (c) { if (c.id === d.ch) ct = c.title; });

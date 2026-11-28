@@ -802,6 +802,7 @@ html[data-theme="dark"] .hero { background: linear-gradient(135deg, #56094b 0%, 
 .sc-amber { background: linear-gradient(135deg, #d97706, #b45309); }
 .sc-purple { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
 .sc-blue { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+.sc-teal { background: linear-gradient(135deg, #0d9488, #0f766e); }
 
 .search-results { margin-top: 10px; display: grid; gap: 6px; }
 .search-results .sr-item {
