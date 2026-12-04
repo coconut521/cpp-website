@@ -11,6 +11,8 @@
   /* 本页专用：宽表在窄屏改为容器内横向滚动（避免页面级横向溢出） */
   .tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .tbl-scroll .data-table { min-width: 430px; }
+  /* 9-3「四个坑」：首列标签不折行（否则「② 规模没缩小」会掉下一个单字） */
+  .pitfalls-table td:first-child { white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -20,7 +22,7 @@
 
   <header>
     <h1>上机考试专题（伯苓学院）课堂讲义</h1>
-    <p class="muted"><span class="tag amber">备课用</span> 2026 年 12 月 5 日的上机考试专题课：<b>OJ 判题规则 → 输入输出模板 → 前置知识梳理 → n×m 乘法口诀表 → 冒泡/选择/插入排序 → 排序演示工作台 → 拔尖作业（逆序对）</b>。所有示例按 OJ 口径书写，重点程序配「逐步执行」。</p>
+    <p class="muted"><span class="tag amber">备课用</span> 2026 年 12 月 5 日的上机考试专题课：<b>OJ 判题规则 → 输入输出模板 → 前置知识梳理 → n×m 乘法口诀表 → 冒泡/选择/插入排序 → 排序演示工作台 → 递归知识点与三例 → 拔尖作业（逆序对）</b>。所有示例按 OJ 口径书写，重点程序配「逐步执行」。</p>
   </header>
 
   <!-- ================= 课堂信息 ================= -->
@@ -31,7 +33,7 @@
       <tr><th>听课班级</th><td>伯苓学院</td></tr>
       <tr><th>课型</th><td>上机考试专题</td></tr>
       <tr><th>状态</th><td><b>备课稿</b>——讲义、示例与作业答案已就绪；上完课按实况回填本页</td></tr>
-      <tr><th>主线</th><td>OJ 与判题 → 变量 → 输入输出与多组输入 → if / for → 函数与三种参数传递 → 数组与指针 → n×m 乘法口诀表 → 排序三部曲 → 排序演示工作台 → 拔尖作业：逆序对</td></tr>
+      <tr><th>主线</th><td>OJ 与判题 → 变量 → 输入输出与多组输入 → if / for → 函数与三种参数传递 → 数组与指针 → n×m 乘法口诀表 → 排序三部曲 → 排序演示工作台 → 递归：三要素与调用栈 → 递归三例（阶乘 / 汉诺塔 / 全排列）→ 拔尖作业：逆序对</td></tr>
       <tr><th>使用方式</th><td>右上角「🖥 投屏」进入逐屏播放模式（Esc 退出），非投屏时页面左缘有「目录」悬浮按钮；每段示例代码带「复制 / 下载 .cpp / 预期输出 / 逐步执行」</td></tr>
     </table>
   </section>
@@ -46,6 +48,7 @@
       <li>说明数组传参的<b>指针退化</b>本质，会写 <code>void f(int a[], int n)</code> 并知道为什么必须多传一个 <code>n</code>。</li>
       <li>独立写出 <b>n×m 乘法口诀表</b>与<b>冒泡 / 选择 / 插入</b>三种 O(n²) 排序的完整 OJ 程序。</li>
       <li>在<b>排序演示工作台</b>上手动执行排序并标注下标与已就位区间。</li>
+      <li>说清<b>递归三要素</b>与调用栈的「递」「归」，避开四个常见坑；独立写出<b>阶乘、汉诺塔、全排列</b>三个由易到难的递归程序。</li>
       <li>完成拔尖作业「逆序对统计」：给出暴力、冒泡计数、归并计数三层解法及复杂度论证。</li>
     </ul>
     <p class="small muted">涉及章节：<a href="chapters/ch01-variables.html">第1章 变量</a> · <a href="chapters/ch02-operators.html">第2章 运算符</a> · <a href="chapters/ch03-control-flow.html">第3章 控制流</a> · <a href="chapters/ch04-functions.html">第4章 函数</a> · <a href="chapters/ch05-pointers-references.html">第5章 指针与引用</a> · <a href="chapters/ch06-arrays-strings.html">第6章 数组与字符串</a>（每个知识点都链回原章节）。</p>
@@ -825,7 +828,7 @@ int main() {
   </table>
   </div>
   <div class="keypoint"><b>三部曲口诀：</b>冒泡<b>沉底</b>（尾部就位）、选择<b>就位</b>（头部就位）、插入<b>有序</b>（前缀扩张）。手算题按这个口诀逐轮推演，永远不会乱。</div>
-  <div class="note"><b>给第 9 节埋个伏笔：</b>冒泡的每一次交换，恰好消灭一个「逆序对」（前大后小的二元组）——所以<b>冒泡的交换总次数 = 逆序对总数</b>。这个联系马上会在拔尖作业里变现。</div>
+  <div class="note"><b>给第 11 节埋个伏笔：</b>冒泡的每一次交换，恰好消灭一个「逆序对」（前大后小的二元组）——所以<b>冒泡的交换总次数 = 逆序对总数</b>。这个联系马上会在拔尖作业里变现。</div>
 
   <!-- ================= 8. 排序演示工作台 ================= -->
   <h2>8. 课堂演示：排序工作台</h2>
@@ -834,8 +837,303 @@ int main() {
   <div class="note"><b>演示脚本（每个算法约 2 分钟）：</b>① <b>冒泡</b>：从 a[0] 起相邻比较，逆序就拖卡片交换；每轮结束用<b>提示框</b>框住尾部已就位的区间，口述「这一轮谁沉底了」。② <b>选择</b>：先用<b>箭头</b>标 <code>min</code> 在未排序区扫一遍（只挪箭头不动卡片！），找到最小后一次性交换到区间开头——亲手体会「延迟交换」。③ <b>插入</b>：提示框先框住 a[0] 作「有序前缀」，每轮把下一张卡片用<b>插入平移</b>（拖到两张卡边缘）放进前缀，直观感受「挖坑右移」。做错没关系，<b>重置</b>一键重来；双击卡片还能换一组数据演示。</div>
   <p class="small muted">这个工作台与<a href="sorting.html#sort-sandbox">排序算法专题 · 第 5 节</a>是同一套面板（那边放在七种排序的讲解之间）；页面上的标注（框、箭头）只存在于当次打开，刷新即清空。</p>
 
-  <!-- ================= 9. 拔尖作业 ================= -->
-  <h2>9. 拔尖作业：逆序对统计</h2>
+  <!-- ================= 9. 递归知识点 ================= -->
+  <h2 id="recursion">9. 递归知识点：三要素、调用栈与四个坑</h2>
+  <p>排序专题里的快排和归并、下一节拔尖作业的第三层解法，用的都是同一个「怪招」——<b>函数在自己的函数体里调用自己</b>，这就是<b>递归</b>。它不是新语法，只是第 4 节「函数」的一种用法；难的也不是写，而是<b>想</b>：要从「一步步告诉计算机怎么做」，切换到「<b>把大问题交给更小的同一个问题</b>」。本节先用一张表讲清递归三要素和调用栈，第 10 节再由易到难走三个例子。</p>
+
+  <h3>9-1 递归三要素：动笔前先回答三个问题</h3>
+  <div class="tbl-scroll">
+  <table class="data-table">
+    <tr><th style="width:130px">要素</th><th>动笔前先问自己</th><th>以「求 n 的阶乘」为例</th></tr>
+    <tr><td><b>① 递归出口</b><br><span class="small muted">又叫基准情形</span></td><td>问题<b>最小</b>的时候是什么样？那种情形直接给出答案，不再调用自己</td><td>n ≤ 1 时，阶乘就是 1</td></tr>
+    <tr><td><b>② 缩小规模</b></td><td>每次调用自己，问题必须<b>变小</b>、离出口<b>更近</b></td><td>求 <code>fact(n)</code> 先去求 <code>fact(n - 1)</code>：n 每层减 1</td></tr>
+    <tr><td><b>③ 递归关系</b></td><td><b>假设</b>小问题的答案已经算对了，怎么用它拼出本层的答案？</td><td>n! = n × (n−1)!，即 <code>n * fact(n - 1)</code></td></tr>
+  </table>
+  </div>
+  <div class="keypoint"><b>写递归的诀窍——「相信递归」：</b>写 <code>fact(n)</code> 这一层时，<b>不要</b>在脑子里展开 <code>fact(4) → fact(3) → fact(2) → …</code>。只要保证两件事——出口写得对、每层把问题变小并正确使用小答案——递归就是对的；「一层层展开」的工作，交给计算机的调用栈去做好了。</div>
+
+  <h3>9-2 递归是怎么跑的：调用栈与「递」「归」</h3>
+  <p>函数每被调用一次，计算机就在<b>调用栈</b>上放一个「栈帧」，存放这一层的形参和局部变量。递归不过是<b>同一个函数叠了很多层栈帧</b>。下面是 <code>fact(4)</code> 的完整过程：往下走叫「<b>递</b>」，碰到出口后一层层往回走叫「<b>归</b>」。</p>
+  <pre><code class="plain">main 调用 fact(4)
+└─ fact(4)：先要 fact(3) 的结果，自己等着
+   └─ fact(3)：先要 fact(2) 的结果，自己等着
+      └─ fact(2)：先要 fact(1) 的结果，自己等着
+         └─ fact(1)：命中出口，直接返回 1
+      fact(2) 拿到 1，算出 2 * 1 = 2，返回
+   fact(3) 拿到 2，算出 3 * 2 = 6，返回
+fact(4) 拿到 6，算出 4 * 6 = 24，返回 main</code></pre>
+  <ul>
+    <li><b>每层的变量是独立的：</b>形参 <code>n</code> 是<b>传值</b>进来的，每一层都有自己的一份 <code>n</code>（第 4 节传值的复习）。</li>
+    <li><b>数组是例外：</b>数组传参传的是地址（第 5 节），所以<b>所有递归层看到的是同一个数组</b>——示例 20 的全排列全靠这一点。</li>
+    <li><b>返回值是「归」的时候往回带的：</b>最顶层先返回，答案一层层传回 <code>main</code>。没有返回值的 <code>void</code> 递归（如示例 19）则靠打印或修改数组来体现效果。</li>
+  </ul>
+
+  <h3>9-3 代价与四个坑</h3>
+  <p>递归赢在<b>思路直</b>：只要问题能写成「同型的更小问题 + 最小情形」，代码就短。代价是<b>每层都要开一个栈帧</b>。上机考试里递归丢分，几乎都出在这四个坑里：</p>
+  <div class="tbl-scroll">
+  <table class="data-table pitfalls-table">
+    <tr><th style="width:110px">坑</th><th style="width:190px">现象</th><th>根因</th><th>对策</th></tr>
+    <tr><td><b>① 忘写出口</b></td><td>程序崩溃，OJ 报 RE</td><td>每一层都在等下一层返回，栈帧越堆越多，最终<b>栈溢出</b></td><td>先写出口再写别的；确认出口能被<b>所有</b>最小输入命中</td></tr>
+    <tr><td><b>② 规模没缩小</b></td><td>同上，无限递归</td><td>递归时传的参数和本层一样大（写成 <code>fact(n)</code> 而不是 <code>fact(n - 1)</code>）</td><td>检查每次递归调用的参数是否离出口更近</td></tr>
+    <tr><td><b>③ 递归太深</b></td><td>小数据能过，大数据 RE</td><td>递归深度上万到百万层时，可能耗尽栈空间（每层一个栈帧，栈空间通常只有几 MB）</td><td>累加、遍历这类「一条线」的问题改用循环；递归留给树、分治、回溯</td></tr>
+    <tr><td><b>④ 重复计算</b></td><td>小数据能过，大数据 TLE</td><td>同一个子问题被算了很多遍——斐波那契 <code>fib(n) = fib(n - 1) + fib(n - 2)</code> 是典型</td><td>改成循环递推，或把算过的答案存起来（记忆化）</td></tr>
+  </table>
+  </div>
+  <p class="small muted">坑 ④ 的完整对比（同一个斐波那契，递归版与循环版）见<a href="chapters/ch04-functions.html#ch04-ex-12">第4章 示例12：正确但低效的递归</a>。</p>
+
+  <!-- ================= 10. 递归三例 ================= -->
+  <h2 id="recursion-examples">10. 递归三例：由易到难</h2>
+  <p>三个例子都按 OJ 口径书写：读入 n，打印答案。课堂建议：每个例子先让学生用三要素口头回答三个问题（出口是什么？怎么缩小？怎么拼出答案？），再看代码，最后点「逐步执行」盯着右侧的<b>调用栈</b>走一遍——递归的「递」和「归」，看一次栈就全懂了。</p>
+
+  <h3>10-1 示例18（易）：阶乘——第一次看清「递」与「归」</h3>
+  <article class="example-card" id="cls2-ex-18">
+    <div class="ex-head">
+      <h3 class="ex-title">示例18：用递归求 n 的阶乘</h3>
+      <div class="ex-meta"><span class="tag">知识点：递归 / 调用栈</span><span class="tag green">难度：易 · 必会</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+long long fact(int n) {               // 传值：每一层调用都有自己的一份 n
+    if (n &lt;= 1) return 1;             // ① 递归出口：最小情形直接给答案
+    long long sub = fact(n - 1);      // ② 递：把更小的问题交给"下一个自己"
+    return n * sub;                   // ③ 归：小答案回来之后再乘
+}
+
+int main() {
+    int n;                            // 0 ≤ n ≤ 20
+    cin &gt;&gt; n;
+    cout &lt;&lt; fact(n) &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 交互示例（输入 4）</div>
+      <pre><code class="output-text">24</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>对着三要素读代码</h4>
+      <ul>
+        <li><b>第4行</b>：返回类型用 <code>long long</code>，因为阶乘涨得极快；参数 <code>int n</code> 是<b>传值</b>的，所以每层调用各有各的 <code>n</code>。</li>
+        <li><b>第5行（出口）</b>：写成 <code>n &lt;= 1</code> 而不是 <code>n == 1</code>，是为了让 <code>fact(0)</code> 也能命中（规定 0! = 1）。若只写 <code>n == 1</code>，调用 <code>fact(0)</code> 会一路减到负数，再也回不来。</li>
+        <li><b>第6行（递）</b>：执行到 <code>fact(n - 1)</code> 时，本层<b>暂停</b>，控制权交给新的一层；等它返回了，结果才存进 <code>sub</code>。把乘法拆成「先存 <code>sub</code> 再乘」两行，是为了让你在下面的逐步执行里看清「等」和「回来」是两个不同的时刻。</li>
+        <li><b>第7行（归）</b>：走到这一行时，<code>fact(n - 1)</code> 的答案已经在 <code>sub</code> 里了；乘上自己的 <code>n</code>，就是本层的答案。</li>
+      </ul>
+    </div>
+    <div class="ub-warning"><b>别用 int 存阶乘：</b>12! = 479001600 还在 int 范围内，13! 就超了——有符号整数溢出是<b>未定义行为</b>（见<a href="exam-pitfalls.html#pf-overflow">易错点：整数溢出</a>）；换成 <code>long long</code> 也只撑到 20!。所以本题约定 0 ≤ n ≤ 20。</div>
+    <div class="ex-variants">
+      <h4>考点与延伸</h4>
+      <ul>
+        <li><b>常考变体：</b>把阶乘换成「求 1 + 2 + … + n」——出口 <code>sum(0) = 0</code>，关系 <code>sum(n) = n + sum(n - 1)</code>，三要素完全同构。最大公约数 <code>gcd(a, b) = gcd(b, a % b)</code>、出口 <code>a % b == 0</code>，也是同一个套路。</li>
+        <li><b>循环写法更省空间：</b><code>long long r = 1; for (int i = 2; i &lt;= n; ++i) r *= i;</code>。递归版的价值在于把「三要素」练成手感。</li>
+        <li>同一段调用栈过程的原章节版：<a href="chapters/ch04-functions.html#ch04-ex-11">第4章 示例11：阶乘——递归调用栈全过程</a>。</li>
+      </ul>
+    </div>
+    <script type="application/json" class="ex-steps">{ "steps": [
+      { "line": 12, "vars": { "n": "4" }, "stack": ["main"], "out": "", "note": "读入 n = 4" },
+      { "line": 13, "vars": { "n": "4" }, "stack": ["main"], "out": "", "note": "调用 fact(4)：main 停在这一行等着，等 fact(4) 把答案送回来" },
+      { "line": 5, "vars": { "n": "4" }, "stack": ["main", "fact(4)  n=4"], "out": "", "note": "第 1 层 fact(4)：压入一个新栈帧。n = 4，4 <= 1 不成立 → 不走出口" },
+      { "line": 6, "vars": { "n": "4" }, "stack": ["main", "fact(4)  n=4"], "out": "", "note": "要算 fact(3) 才能乘：本行先「卡住」，把控制权交给下一层" },
+      { "line": 5, "vars": { "n": "3" }, "stack": ["main", "fact(4)  n=4", "fact(3)  n=3"], "out": "", "note": "第 2 层 fact(3)：又压入一个栈帧——这里的 n 是新的一份，值是 3；上一层那个 n = 4 原封不动" },
+      { "line": 6, "vars": { "n": "3" }, "stack": ["main", "fact(4)  n=4", "fact(3)  n=3"], "out": "", "note": "同样卡在第 6 行，继续往下递：fact(2)" },
+      { "line": 5, "vars": { "n": "2" }, "stack": ["main", "fact(4)  n=4", "fact(3)  n=3", "fact(2)  n=2"], "out": "", "note": "第 3 层 fact(2)：n = 2，还不满足出口，继续 fact(1)" },
+      { "line": 6, "vars": { "n": "2" }, "stack": ["main", "fact(4)  n=4", "fact(3)  n=3", "fact(2)  n=2"], "out": "", "note": "调用 fact(1)" },
+      { "line": 5, "vars": { "n": "1" }, "stack": ["main", "fact(4)  n=4", "fact(3)  n=3", "fact(2)  n=2", "fact(1)  n=1"], "out": "", "note": "第 4 层 fact(1)：n = 1，n <= 1 成立 → 命中出口！递到头了" },
+      { "line": 6, "vars": { "n": "2", "sub": "1" }, "stack": ["main", "fact(4)  n=4", "fact(3)  n=3", "fact(2)  n=2"], "out": "", "note": "fact(1) 返回 1 并出栈。「归」的第一步：回到第 3 层，卡住的第 6 行终于算完，sub = 1" },
+      { "line": 7, "vars": { "n": "2", "sub": "1" }, "stack": ["main", "fact(4)  n=4", "fact(3)  n=3", "fact(2)  n=2"], "out": "", "note": "第 3 层算出 2 * 1 = 2，返回并出栈" },
+      { "line": 6, "vars": { "n": "3", "sub": "2" }, "stack": ["main", "fact(4)  n=4", "fact(3)  n=3"], "out": "", "note": "回到第 2 层：sub = 2" },
+      { "line": 7, "vars": { "n": "3", "sub": "2" }, "stack": ["main", "fact(4)  n=4", "fact(3)  n=3"], "out": "", "note": "第 2 层算出 3 * 2 = 6，返回并出栈" },
+      { "line": 6, "vars": { "n": "4", "sub": "6" }, "stack": ["main", "fact(4)  n=4"], "out": "", "note": "回到第 1 层：sub = 6" },
+      { "line": 7, "vars": { "n": "4", "sub": "6" }, "stack": ["main", "fact(4)  n=4"], "out": "", "note": "第 1 层算出 4 * 6 = 24，返回并出栈" },
+      { "line": 13, "vars": { "n": "4" }, "stack": ["main"], "out": "24", "note": "fact(4) 把 24 送回 main：递归结束，输出 24" }
+    ] }</script>
+  </article>
+
+  <h3>10-2 示例19（中）：汉诺塔——学会「相信递归」</h3>
+  <article class="example-card" id="cls2-ex-19">
+    <div class="ex-head">
+      <h3 class="ex-title">示例19：汉诺塔——打印每一步移动</h3>
+      <div class="ex-meta"><span class="tag">知识点：双路递归 / void 递归</span><span class="tag amber">难度：中 · 经典</span></div>
+    </div>
+    <p><b>题目：</b>有三根柱子 A、B、C。A 柱上套着 n 个大小不同的圆盘，大的在下、小的在上。每次只能搬一个盘，且任何时候大盘不能压在小盘上面。把 n 个盘全部搬到 C 柱：每行输出一步移动（格式 <code>A-&gt;C</code>），最后一行输出最少步数（1 ≤ n ≤ 15）。</p>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+void hanoi(int n, char from, char via, char to) {   // 把 n 个盘从 from 搬到 to，可以借助 via
+    if (n == 0) return;                             // ① 递归出口：0 个盘，不用搬
+    hanoi(n - 1, from, to, via);                    // ② 上面 n-1 个盘：from → via（借助 to）
+    cout &lt;&lt; from &lt;&lt; "-&gt;" &lt;&lt; to &lt;&lt; endl;             // ③ 最大的那个盘：from → to，只搬这一步
+    hanoi(n - 1, via, from, to);                    // ④ 那n-1 个盘：via → to（借助 from）
+}
+
+int moves(int n) {                                  // n 个盘至少要搬多少次？
+    if (n == 0) return 0;                           // 出口：0 个盘，0 次
+    return 2 * moves(n - 1) + 1;                    // 两段 n-1 个盘，加上中间的 1 次
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    hanoi(n, 'A', 'B', 'C');
+    cout &lt;&lt; "最少 " &lt;&lt; moves(n) &lt;&lt; " 步" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 交互示例（输入 3）</div>
+      <pre><code class="output-text">A-&gt;C
+A-&gt;B
+C-&gt;B
+A-&gt;C
+B-&gt;A
+B-&gt;C
+A-&gt;C
+最少 7 步</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>思路与逐行解释</h4>
+      <ul>
+        <li><b>思路（只用三要素）：</b>别去想「第一步该搬哪个盘」。只问：要把 n 个盘从 from 搬到 to，等价于三件事——② 先把上面 n−1 个盘从 from 挪到 via（把最大的盘让出来）→ ③ 最大的盘从 from 直接搬到 to → ④ 再把那 n−1 个盘从 via 搬到 to。出口是 n == 0（没有盘，什么都不做），规模每层少一个盘。</li>
+        <li><b>第6、8行（实参顺序）：</b>调用时实参按<b>位置</b>对应形参——<code>hanoi(n - 1, from, to, via)</code> 的意思是「目标换成 via，原来的 to 这次当中转柱」。这是本题最容易写错的地方；在逐步执行里对比相邻两层的 via / to，看它们是怎么换位的。</li>
+        <li><b>第7行夹在两个递归调用之间：</b>它必须等第一个 <code>hanoi</code> 完全结束（n−1 个盘都到了 via）才执行；第二个 <code>hanoi</code> 又必须等它执行完。三行的先后顺序一步都不能换。</li>
+        <li><b>void 递归没有返回值：</b>出口那行的 <code>return;</code> 只是「提前结束本层」；hanoi 的效果体现在屏幕上，靠的不是返回值。</li>
+        <li><b>moves 在「数」一个从没走过的过程：</b>它没有搬任何盘，只用了递归关系 <code>moves(n) = 2 × moves(n - 1) + 1</code>：1 → 3 → 7 → 15 …，正是 2<sup>n</sup> − 1。n = 15 时是 32767 步。</li>
+      </ul>
+    </div>
+    <div class="keypoint"><b>「相信递归」在这里是必须的：</b>n = 15 时有 32767 步，没人数得清。但写 <code>hanoi(15, …)</code> 时你只需要相信一件事——<code>hanoi(14, …)</code> 会把 14 个盘正确地搬到指定的地方。只要在这个假设下三步是对的，整个递归就是对的。</div>
+    <div class="ex-variants">
+      <h4>考点与延伸</h4>
+      <ul>
+        <li><b>常考问法：</b>只问最少步数（答 2<sup>n</sup> − 1），或者问 n = 3、4 时的移动序列——用逐步执行里的方法手推即可。</li>
+        <li><b>实参口诀：</b>「目标柱」永远在第 4 个参数的位置；上面 n−1 个盘先去「中转柱」。</li>
+      </ul>
+    </div>
+    <script type="application/json" class="ex-steps">{ "steps": [
+      { "line": 18, "vars": { "n": "3" }, "stack": ["main"], "out": "", "note": "读入 n = 3：A 柱上 3 个盘，目标是全部搬到 C 柱" },
+      { "line": 19, "vars": { "n": "3" }, "stack": ["main"], "out": "", "note": "调用 hanoi(3, 'A', 'B', 'C')：把 3 个盘从 A 搬到 C，可以借助 B" },
+      { "line": 5, "vars": { "n": "3", "from": "A", "via": "B", "to": "C" }, "stack": ["main", "hanoi(3, A, B, C)"], "out": "", "note": "第 1 层：n = 3，不是 0 → 不走出口" },
+      { "line": 6, "vars": { "n": "3", "from": "A", "via": "B", "to": "C" }, "stack": ["main", "hanoi(3, A, B, C)"], "out": "", "note": "② 先把上面 2 个盘从 A 挪到 B——调用 hanoi(2, A, C, B)。对照实参顺序 from, to, via：原来的 to（C）这次当中转柱。本层在第 6 行等待" },
+      { "line": 5, "vars": { "n": "2", "from": "A", "via": "C", "to": "B" }, "stack": ["main", "hanoi(3, A, B, C)", "hanoi(2, A, C, B)"], "out": "", "note": "第 2 层：四个形参全是新的——上一层的 via = B、to = C，这一层变成 via = C、to = B" },
+      { "line": 6, "vars": { "n": "2", "from": "A", "via": "C", "to": "B" }, "stack": ["main", "hanoi(3, A, B, C)", "hanoi(2, A, C, B)"], "out": "", "note": "② 先把上面 1 个盘从 A 挪到 C——调用 hanoi(1, A, B, C)" },
+      { "line": 5, "vars": { "n": "1", "from": "A", "via": "B", "to": "C" }, "stack": ["main", "hanoi(3, A, B, C)", "hanoi(2, A, C, B)", "hanoi(1, A, B, C)"], "out": "", "note": "第 3 层：n = 1，不是 0" },
+      { "line": 6, "vars": { "n": "1", "from": "A", "via": "B", "to": "C" }, "stack": ["main", "hanoi(3, A, B, C)", "hanoi(2, A, C, B)", "hanoi(1, A, B, C)"], "out": "", "note": "② 先把上面 0 个盘「挪开」——调用 hanoi(0, A, C, B)" },
+      { "line": 5, "vars": { "n": "0", "from": "A", "via": "C", "to": "B" }, "stack": ["main", "hanoi(3, A, B, C)", "hanoi(2, A, C, B)", "hanoi(1, A, B, C)", "hanoi(0, A, C, B)"], "out": "", "note": "第 4 层：n == 0 → 命中出口！什么也不搬，立刻返回" },
+      { "line": 7, "vars": { "n": "1", "from": "A", "via": "B", "to": "C" }, "stack": ["main", "hanoi(3, A, B, C)", "hanoi(2, A, C, B)", "hanoi(1, A, B, C)"], "out": "A->C", "note": "回到第 3 层 hanoi(1, A, B, C)：② 完成（其实什么都没搬），执行 ③——把 1 号盘从 A 搬到 C" },
+      { "line": 8, "vars": { "n": "1", "from": "A", "via": "B", "to": "C" }, "stack": ["main", "hanoi(3, A, B, C)", "hanoi(2, A, C, B)", "hanoi(1, A, B, C)"], "out": "", "note": "④ 把上面 0 个盘从 B 搬到 C——hanoi(0, B, A, C) 同样立刻返回，第 3 层结束" },
+      { "line": 7, "vars": { "n": "2", "from": "A", "via": "C", "to": "B" }, "stack": ["main", "hanoi(3, A, B, C)", "hanoi(2, A, C, B)"], "out": "A->B", "note": "回到第 2 层 hanoi(2, A, C, B)：上面 1 个盘已经到了 C，执行 ③——把 2 号盘从 A 搬到 B" },
+      { "line": 8, "vars": { "n": "2", "from": "A", "via": "C", "to": "B" }, "stack": ["main", "hanoi(3, A, B, C)", "hanoi(2, A, C, B)"], "out": "", "note": "④ 把留在 C 的那 1 个盘搬到 B——调用 hanoi(1, C, A, B)" },
+      { "line": 7, "vars": { "n": "1", "from": "C", "via": "A", "to": "B" }, "stack": ["main", "hanoi(3, A, B, C)", "hanoi(2, A, C, B)", "hanoi(1, C, A, B)"], "out": "C->B", "note": "第 3 层 hanoi(1, C, A, B)：② 是 0 个盘不用管，直接执行 ③——把 1 号盘从 C 搬到 B。上面 2 个盘都到 B 了" },
+      { "line": 7, "vars": { "n": "3", "from": "A", "via": "B", "to": "C" }, "stack": ["main", "hanoi(3, A, B, C)"], "out": "A->C", "note": "回到第 1 层：② 全部完成，执行 ③——把最大的 3 号盘从 A 搬到 C。整个过程中 3 号盘只搬这一次" },
+      { "line": 8, "vars": { "n": "3", "from": "A", "via": "B", "to": "C" }, "stack": ["main", "hanoi(3, A, B, C)"], "out": "", "note": "④ 把 B 上的 2 个盘搬到 C——调用 hanoi(2, B, A, C)，做法和上面完全同型" },
+      { "line": 20, "vars": { "n": "3" }, "stack": ["main"], "out": "B->A\nB->C\nA->C\n最少 7 步", "note": "（快进）最后 3 步：B->A、B->C、A->C。moves(3) = 2 × 3 + 1 = 7，递归全部结束" }
+    ] }</script>
+  </article>
+
+  <h3>10-3 示例20（难）：全排列——递归 + 回溯</h3>
+  <article class="example-card" id="cls2-ex-20">
+    <div class="ex-head">
+      <h3 class="ex-title">示例20：按字典序输出 1～n 的全排列</h3>
+      <div class="ex-meta"><span class="tag">知识点：递归 / 回溯 / 数组传参</span><span class="tag red">难度：难 · 拔尖</span></div>
+    </div>
+    <p><b>题目：</b>输入 n（1 ≤ n ≤ 8），按字典序输出 1～n 的所有全排列，每个排列占一行，数之间用一个空格隔开。例如 n = 3 时共 3! = 6 行。</p>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+void permute(int path[], bool used[], int k, int n) {   // 任务：决定第 k 个位置放谁
+    if (k == n) {                    // ① 递归出口：n 个位置都填好了，一个排列完成
+        for (int i = 0; i &lt; n; ++i) {
+            cout &lt;&lt; path[i];
+            if (i &lt; n - 1) cout &lt;&lt; " ";
+        }
+        cout &lt;&lt; endl;
+        return;
+    }
+    for (int x = 1; x &lt;= n; ++x) {   // 从小到大尝试每个数 → 输出自然是字典序
+        if (used[x]) continue;       // 用过的数不能再放
+        path[k] = x;                 // ② 做选择：第 k 个位置放 x
+        used[x] = true;
+        permute(path, used, k + 1, n);   // ③ 递归：剩下的位置交给下一层
+        used[x] = false;             // ④ 撤销选择：把 x 还回去（回溯）
+    }
+}
+
+int main() {
+    int path[10] = {0};              // path[k]：第 k 个位置（下标从 0 起）放的数
+    bool used[10] = {false};         // used[x]：数 x 是否已经在排列里
+    int n;
+    cin &gt;&gt; n;
+    permute(path, used, 0, n);
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 交互示例（输入 3）</div>
+      <pre><code class="output-text">1 2 3
+1 3 2
+2 1 3
+2 3 1
+3 1 2
+3 2 1</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>思路与逐行解释</h4>
+      <ul>
+        <li><b>思路（三要素）：</b>把「输出所有排列」看成「依次决定第 0、1、…、n−1 个位置各放谁」。<code>permute(k)</code> 只做一件事：把第 k 个位置填上，剩下的位置交给 <code>permute(k + 1)</code>。出口：<code>k == n</code>（位置填满了）；规模：待填的位置每层少一个；关系：第 k 位逐一尝试每个<b>还没用过</b>的数 x。</li>
+        <li><b>做选择 → 递归 → 撤销选择（第 15～18 行）：</b>这三步是「回溯」的标准节奏。递归返回时，以当前前缀开头、x 放在第 k 位的排列都已经输出完了；必须 <code>used[x] = false</code> 把 x 还回去，后面的位置才能再用 x。漏掉第 18 行，输出里每个数只可能出现一次。</li>
+        <li><b>字典序从哪来：</b>每一层都从 1 到 n 从小到大尝试，所以小的数优先排在前面。</li>
+        <li><b>参数的两种命运：</b><code>k</code>、<code>n</code> 是传值的——每层各有自己的 k；<code>path</code>、<code>used</code> 是数组——传进去的是地址（第 5 节），<b>所有层改的是同一个数组</b>。所以上一层做的选择，下一层看得见；这正是回溯能工作的前提。</li>
+        <li><b>输出格式：</b>行末不留空格的写法和示例 8 相同。</li>
+      </ul>
+    </div>
+    <div class="note"><b>为什么 n ≤ 8：</b>排列有 n! 个，每个要打印 n 个数。n = 8 是 40320 行；n = 10 就是 362 万行，输出本身就是瓶颈。注意递归深度只有 n 层——全排列慢在「宽度」（每层的循环），不慢在深度。</div>
+    <div class="ex-variants">
+      <h4>考点与延伸</h4>
+      <ul>
+        <li><b>另一种写法（交换法）更短：</b>把后面的每个数依次换到第 k 位，递归，再换回去——但输出<b>不是字典序</b>；题目若要求字典序，用本例的「选数法」。</li>
+        <li>「做选择 → 递归 → 撤销选择」是所有「枚举全部方案」类题目的通用套路：子集、组合、N 皇后都是它。</li>
+        <li><b>只想数排列的个数？</b>写一个求值型递归（示例 19 的 moves 那样）：<code>count(k) = (n - k) * count(k + 1)</code>，出口 <code>count(n) = 1</code>。</li>
+        <li>很大的数组开在全局更稳妥（见示例 16 的 <code>tmp</code>）；本题数组很小，定义在 main 里再传参，正好能看清每层共享了什么。</li>
+      </ul>
+    </div>
+    <script type="application/json" class="ex-steps">{ "steps": [
+      { "line": 26, "vars": { "n": "3" }, "stack": ["main"], "out": "", "note": "读入 n = 3：要输出 1、2、3 的全部 6 种排法" },
+      { "line": 27, "vars": { "n": "3", "path[]": "0 0 0", "used[1]": "false", "used[2]": "false", "used[3]": "false" }, "stack": ["main"], "out": "", "note": "调用 permute(0)：从第 0 个位置开始填。path 和 used 是数组，传进去的是地址——所有递归层改的是同一个数组" },
+      { "line": 5, "vars": { "n": "3", "k": "0", "path[]": "0 0 0", "used[1]": "false", "used[2]": "false", "used[3]": "false" }, "stack": ["main", "permute(0)  k=0"], "out": "", "note": "第 1 层：k = 0，不等于 n，还没填满 → 不走出口" },
+      { "line": 14, "vars": { "n": "3", "k": "0", "x": "1", "path[]": "0 0 0", "used[1]": "false", "used[2]": "false", "used[3]": "false" }, "stack": ["main", "permute(0)  k=0"], "out": "", "note": "x = 1：没用过 → 不跳过" },
+      { "line": 16, "vars": { "n": "3", "k": "0", "x": "1", "path[]": "1 0 0", "used[1]": "true", "used[2]": "false", "used[3]": "false" }, "stack": ["main", "permute(0)  k=0"], "out": "", "note": "做选择：第 0 个位置放 1，并标记 used[1] = true" },
+      { "line": 17, "vars": { "n": "3", "k": "0", "x": "1", "path[]": "1 0 0", "used[1]": "true", "used[2]": "false", "used[3]": "false" }, "stack": ["main", "permute(0)  k=0"], "out": "", "note": "递归：剩下的位置交给下一层" },
+      { "line": 5, "vars": { "n": "3", "k": "1", "x": "1", "path[]": "1 0 0", "used[1]": "true", "used[2]": "false", "used[3]": "false" }, "stack": ["main", "permute(0)  k=0", "permute(1)  k=1"], "out": "", "note": "第 2 层：k = 1。k 是传值的，这一层的 k 是新变量；path、used 还是那两个数组，所以 path[0] = 1 这个选择在这一层仍然有效" },
+      { "line": 14, "vars": { "n": "3", "k": "1", "x": "1", "path[]": "1 0 0", "used[1]": "true", "used[2]": "false", "used[3]": "false" }, "stack": ["main", "permute(0)  k=0", "permute(1)  k=1"], "out": "", "note": "x = 1：used[1] 为 true → continue，跳过这个 x" },
+      { "line": 16, "vars": { "n": "3", "k": "1", "x": "2", "path[]": "1 2 0", "used[1]": "true", "used[2]": "true", "used[3]": "false" }, "stack": ["main", "permute(0)  k=0", "permute(1)  k=1"], "out": "", "note": "x = 1 被跳过；x = 2 没用过 → 第 1 个位置放 2" },
+      { "line": 17, "vars": { "n": "3", "k": "1", "x": "2", "path[]": "1 2 0", "used[1]": "true", "used[2]": "true", "used[3]": "false" }, "stack": ["main", "permute(0)  k=0", "permute(1)  k=1"], "out": "", "note": "递归：填第 2 个位置" },
+      { "line": 5, "vars": { "n": "3", "k": "2", "x": "2", "path[]": "1 2 0", "used[1]": "true", "used[2]": "true", "used[3]": "false" }, "stack": ["main", "permute(0)  k=0", "permute(1)  k=1", "permute(2)  k=2"], "out": "", "note": "第 3 层：k = 2" },
+      { "line": 16, "vars": { "n": "3", "k": "2", "x": "3", "path[]": "1 2 3", "used[1]": "true", "used[2]": "true", "used[3]": "true" }, "stack": ["main", "permute(0)  k=0", "permute(1)  k=1", "permute(2)  k=2"], "out": "", "note": "x = 1、2 都用过被跳过；x = 3 没用过 → 第 2 个位置放 3" },
+      { "line": 17, "vars": { "n": "3", "k": "2", "x": "3", "path[]": "1 2 3", "used[1]": "true", "used[2]": "true", "used[3]": "true" }, "stack": ["main", "permute(0)  k=0", "permute(1)  k=1", "permute(2)  k=2"], "out": "", "note": "递归：permute(3)" },
+      { "line": 5, "vars": { "n": "3", "k": "3", "x": "3", "path[]": "1 2 3", "used[1]": "true", "used[2]": "true", "used[3]": "true" }, "stack": ["main", "permute(0)  k=0", "permute(1)  k=1", "permute(2)  k=2", "permute(3)  k=3"], "out": "", "note": "第 4 层：k == n == 3 → 命中出口，3 个位置都填满了" },
+      { "line": 10, "vars": { "n": "3", "k": "3", "x": "3", "path[]": "1 2 3", "used[1]": "true", "used[2]": "true", "used[3]": "true" }, "stack": ["main", "permute(0)  k=0", "permute(1)  k=1", "permute(2)  k=2", "permute(3)  k=3"], "out": "1 2 3", "note": "打印第一个排列：1 2 3" },
+      { "line": 18, "vars": { "n": "3", "k": "2", "x": "3", "path[]": "1 2 3", "used[1]": "true", "used[2]": "true", "used[3]": "false" }, "stack": ["main", "permute(0)  k=0", "permute(1)  k=1", "permute(2)  k=2"], "out": "", "note": "回到第 3 层：used[3] = false —— 撤销选择，把 3 还回去。path[2] 里的旧值 3 先留着，下一轮选择会直接覆盖它" },
+      { "line": 18, "vars": { "n": "3", "k": "1", "x": "2", "path[]": "1 2 3", "used[1]": "true", "used[2]": "false", "used[3]": "false" }, "stack": ["main", "permute(0)  k=0", "permute(1)  k=1"], "out": "", "note": "第 3 层的 x 试完了（4 > n，循环结束），这一层返回；回到第 2 层执行第 18 行：used[2] = false" },
+      { "line": 16, "vars": { "n": "3", "k": "1", "x": "3", "path[]": "1 3 3", "used[1]": "true", "used[2]": "false", "used[3]": "true" }, "stack": ["main", "permute(0)  k=0", "permute(1)  k=1"], "out": "", "note": "第 2 层继续试 x = 3：没用过 → 第 1 个位置放 3，覆盖了原来的 2" },
+      { "line": 17, "vars": { "n": "3", "k": "1", "x": "3", "path[]": "1 3 3", "used[1]": "true", "used[2]": "false", "used[3]": "true" }, "stack": ["main", "permute(0)  k=0", "permute(1)  k=1"], "out": "", "note": "递归：填第 2 个位置——此时 1、3 已用，只剩 2" },
+      { "line": 10, "vars": { "n": "3", "k": "3", "x": "2", "path[]": "1 3 2", "used[1]": "true", "used[2]": "true", "used[3]": "true" }, "stack": ["main", "permute(0)  k=0", "permute(1)  k=1", "permute(2)  k=2", "permute(3)  k=3"], "out": "1 3 2", "note": "（中间两层的选择略过）第二个排列：1 3 2" },
+      { "line": 28, "vars": { "n": "3", "path[]": "1 3 2" }, "stack": ["main"], "out": "2 1 3\n2 3 1\n3 1 2\n3 2 1", "note": "（快进）第 0 位换成 2、再换成 3，各出 2 个排列。共 3! = 6 行，正好是字典序" }
+    ] }</script>
+  </article>
+
+  <h3>10-4 三例对照：递归题的读法</h3>
+  <div class="tbl-scroll">
+  <table class="data-table">
+    <tr><th style="width:150px"></th><th>示例18 阶乘（易）</th><th>示例19 汉诺塔（中）</th><th>示例20 全排列（难）</th></tr>
+    <tr><td><b>出口</b></td><td>n &lt;= 1</td><td>n == 0</td><td>k == n</td></tr>
+    <tr><td><b>规模怎么缩小</b></td><td>n 减 1</td><td>n 减 1</td><td>k 加 1（待填位置少一个）</td></tr>
+    <tr><td><b>每层递归几次</b></td><td>1 次</td><td>2 次</td><td>循环里：最多 n 次</td></tr>
+    <tr><td><b>有返回值吗</b></td><td>有（long long）</td><td>无（void，靠输出）</td><td>无（靠修改共享的数组）</td></tr>
+    <tr><td><b>本例的新东西</b></td><td>「递」与「归」；每层独立的 n</td><td>相信递归；实参按位置对应</td><td>回溯：做选择 / 撤销选择</td></tr>
+  </table>
+  </div>
+
+  <!-- ================= 11. 拔尖作业 ================= -->
+  <h2>11. 拔尖作业：逆序对统计</h2>
   <p>上面三部曲是「保底题」——所有人必须写熟。这道作业是给学有余力的同学的<b>拔尖题</b>：它把排序从「把数组排好」升级成「用排序的思想去计数」，三层解法一层比一层深。下周五前提交到课堂群，<b>写出任意一层并通过样例即合格</b>；写出归并计数层的同学课上加餐。</p>
 
   <section class="card">
@@ -849,7 +1147,7 @@ int main() {
     <p class="small muted">提示：n ≤ 1000 时 O(n²) 完全够用；想冲附加分就接着往下看第三层。考点：变量、数组、函数、循环、排序思想——全在这道题里汇合。</p>
   </section>
 
-  <h3>9-1 第一层：暴力枚举（基准解法，O(n²)）</h3>
+  <h3>11-1 第一层：暴力枚举（基准解法，O(n²)）</h3>
   <article class="example-card" id="cls2-ex-15">
     <div class="ex-head">
       <h3 class="ex-title">示例14：暴力枚举所有二元组</h3>
@@ -862,7 +1160,7 @@ int main() {
     int a[1005];
     int n;
     cin &gt;&gt; n;
-    long long cnt = 0;               // 计数直接用 long long（见 9-3 的教训）
+    long long cnt = 0;               // 计数直接用 long long（见 11-3 的教训）
     for (int i = 0; i &lt; n; ++i) cin &gt;&gt; a[i];
     for (int i = 0; i &lt; n; ++i) {
         for (int j = i + 1; j &lt; n; ++j) {   // 保证 i < j，只查右边的
@@ -894,7 +1192,7 @@ int main() {
     </div>
   </article>
 
-  <h3>9-2 第二层：冒泡计数（把第 7 节的伏笔变现）</h3>
+  <h3>11-2 第二层：冒泡计数（把第 7 节的伏笔变现）</h3>
   <article class="example-card" id="cls2-ex-16">
     <div class="ex-head">
       <h3 class="ex-title">示例15：冒泡排序的交换次数 = 逆序对数</h3>
@@ -950,8 +1248,8 @@ int main() {
     </div>
   </article>
 
-  <h3>9-3 第三层（拔尖）：归并排序计数（O(n log n)）</h3>
-  <p>数据范围若升到 <b>n ≤ 10⁵</b>，两层 O(n²) 解法都会 TLE——这才是本题真正「拔尖」的地方：用<b>归并排序</b>在排序顺手完成计数，整体 O(n log n)。核心观察只有一句话：<b>合并两个有序段时，若右段的某个数先于左段剩余的数被取走，说明它比左段剩下的全部都小——它一口气贡献了「左段剩余个数」个逆序对。</b></p>
+  <h3>11-3 第三层（拔尖）：归并排序计数（O(n log n)）</h3>
+  <p>数据范围若升到 <b>n ≤ 10⁵</b>，两层 O(n²) 解法都会 TLE——这才是本题真正「拔尖」的地方：用<b>归并排序</b>（一个递归函数，<a href="#recursion">第 9 节</a>的三要素在这里派上用场）在排序顺手完成计数，整体 O(n log n)。核心观察只有一句话：<b>合并两个有序段时，若右段的某个数先于左段剩余的数被取走，说明它比左段剩下的全部都小——它一口气贡献了「左段剩余个数」个逆序对。</b></p>
 
   <article class="example-card" id="cls2-ex-17">
     <div class="ex-head">
@@ -1014,7 +1312,7 @@ int main() {
     <div class="ex-variants">
       <h4>考点与延伸</h4>
       <ul>
-        <li>递归与分治的完整铺垫见<a href="chapters/ch04-functions.html#ch04-ex-11">第4章 示例11：递归调用栈</a>；归并排序本体见<a href="sorting.html">排序专题 · 归并</a>。</li>
+        <li>递归的基础（三要素、调用栈、四个坑）见本页<a href="#recursion">第 9 节</a>，调用栈的原章节版见<a href="chapters/ch04-functions.html#ch04-ex-11">第4章 示例11：递归调用栈</a>；归并排序本体见<a href="sorting.html">排序专题 · 归并</a>。</li>
         <li>这道题就是经典 OJ 题「逆序对」的雏形；做过它，以后遇到「统计数组有多乱」类问题都会想起归并。</li>
       </ul>
     </div>
@@ -1030,11 +1328,11 @@ int main() {
     ] }</script>
   </article>
 
-  <h3>9-4 提交前的自查清单</h3>
+  <h3>11-4 提交前的自查清单</h3>
   <div class="keypoint"><b>OJ 提交前 6 问：</b>① 输出有没有多余的提示语或行末尾巴？② 数据范围看清了吗——<b>该用 long long 了吗</b>？③ n = 1、全相同、最大规模这三种边界试过了吗？④ 是「多组输入」还是「只有一组」？⑤ 数组按题目上限开了吗、下标有没有 <code>= n</code> 越界？⑥ 提交前把<b>样例</b>在脑子里跑一遍了吗？——样例过了才提交，WA 两次就回头重读题面。</div>
   <div class="note"><b>作业评分口径：</b>三层解法任选一层提交，通过样例即合格；两层 O(n²) 都值满分——第三层是<b>附加挑战</b>，不强制。写完别忘了在课堂上对照示例16 的逐步执行自查一遍计数逻辑。</div>
 
-  <!-- ================= 10. 随堂测验 ================= -->
+  <!-- ================= 12. 随堂测验 ================= -->
   <section class="quiz" data-source="cls-20261205">
     <script type="application/json" class="quiz-data">{ "title": "随堂测验：上机考试专题（伯苓学院）",
       "questions": [
@@ -1077,13 +1375,28 @@ int main() {
           "explain": "左段有序且 a[i..mid] 全部 ≥ a[i] &gt; a[j]，它们与 a[j] 各成一对：mid - i + 1 个。相等取左段保证不重不漏。" },
         { "type": "mcq", "q": "n = 10⁵ 的倒序数组约有 5×10⁹ 个逆序对，用 int 变量计数会发生什么？",
           "options": ["刚好够用", "溢出——未定义行为，答案不可信，必须 long long", "编译错误", "OJ 会自动换成 long long"], "answer": 1,
-          "explain": "int 上限约 21 亿，5×10⁹ 远超它；溢出是未定义行为。看清数据范围、该上 long long 就上，是上机考试的基本功。" }
+          "explain": "int 上限约 21 亿，5×10⁹ 远超它；溢出是未定义行为。看清数据范围、该上 long long 就上，是上机考试的基本功。" },
+        { "type": "mcq", "q": "下面这个函数想计算 n 的阶乘：<code>int fact(int n) { return n * fact(n - 1); }</code>，调用 <code>fact(4)</code> 会怎样？",
+          "options": ["返回 24", "返回 0", "编译错误", "没有递归出口，无限递归直到栈溢出"], "answer": 3,
+          "explain": "n 会一路减到负数，没有任何情形能让递归停下：每一层都在等下一层返回，栈帧越堆越多，最终栈溢出（OJ 报 RE）。递归的第一要素就是出口。" },
+        { "type": "tf", "q": "递归执行时，每一层调用都有自己的形参和局部变量（传值的参数），互不干扰。",
+          "answer": true,
+          "explain": "每次调用压入一个新栈帧，形参是传值复制出来的新变量——示例18 中每层都有自己的 n。数组参数是例外：传的是地址，所有层共享同一个数组。" },
+        { "type": "mcq", "q": "n = 4 个盘子的汉诺塔，最少需要移动多少次？",
+          "options": ["7 次", "8 次", "15 次", "16 次"], "answer": 2,
+          "explain": "moves(n) = 2 × moves(n−1) + 1：1 → 3 → 7 → 15，通项是 2ⁿ − 1。" },
+        { "type": "mcq", "q": "全排列的递归中，<code>permute(path, used, k + 1, n)</code> 返回之后执行 <code>used[x] = false;</code>，目的是？",
+          "options": ["撤销选择，让 x 可以出现在其他位置", "把 x 从 path 数组里删掉", "释放内存，防止泄漏", "没有作用，可以删掉"], "answer": 0,
+          "explain": "回溯的「撤销选择」：以当前前缀打头、x 放在第 k 位的排列都输出完了，必须把 x 还回去，后面的位置才能再用 x。漏掉这一行，输出里每个数只可能出现一次。" },
+        { "type": "mcq", "q": "用递归 <code>sum(n) = n + sum(n - 1)</code>（出口 <code>sum(0) = 0</code>）求 1 + 2 + … + 1000000，最可能的结果是？",
+          "options": ["正确输出 500000500000", "递归深度达到一百万层，栈溢出（RE）", "编译不通过", "结果一定是负数"], "answer": 1,
+          "explain": "递归深度等于 n，一百万层栈帧很可能耗尽栈空间。这种「一条线」的累加用 for 循环即可（而且 500000500000 超出 int，还得用 long long）——递归留给树、分治、回溯。" }
       ] }</script>
   </section>
 
-  <!-- ================= 11. 课堂小结 ================= -->
+  <!-- ================= 13. 课堂小结 ================= -->
   <h2>课堂小结</h2>
-  <div class="keypoint">一条主线贯穿全课：<b>OJ 只认输出</b>（模板 + 无提示语 + 行末无尾巴）→ <b>三种多组输入</b>（固定组数 / while(t--) / EOF）→ <b>变量与数组是地基</b>（a[i] 的本质是 *(a+i)，数组传参即指针）→ <b>swap 三版看懂参数传递</b>（传值复印、传指针带地址、传引用起别名）→ <b>n×m 乘法表</b>（外层管行、内层管列，两个 9 换成 n、m 就是变通）→ <b>排序三部曲</b>（冒泡沉底、选择就位、插入有序）→ <b>工作台手动演</b>（框住已就位、箭头标下标）→ <b>拔尖作业：逆序对三层</b>（暴力 O(n²) 保底、冒泡计数变现伏笔、归并计数 O(n log n) 冲刺，long long 是隐藏坑）。考前把这页的每段代码都「逐步执行」一遍，再上工作台亲手排一次——上机考试的分数就藏在手熟里。</div>
+  <div class="keypoint">一条主线贯穿全课：<b>OJ 只认输出</b>（模板 + 无提示语 + 行末无尾巴）→ <b>三种多组输入</b>（固定组数 / while(t--) / EOF）→ <b>变量与数组是地基</b>（a[i] 的本质是 *(a+i)，数组传参即指针）→ <b>swap 三版看懂参数传递</b>（传值复印、传指针带地址、传引用起别名）→ <b>n×m 乘法表</b>（外层管行、内层管列，两个 9 换成 n、m 就是变通）→ <b>排序三部曲</b>（冒泡沉底、选择就位、插入有序）→ <b>工作台手动演</b>（框住已就位、箭头标下标）→ <b>递归三要素</b>（出口、缩小规模、递归关系；相信小答案，展开交给调用栈）→ <b>递归三例</b>（阶乘看递与归、汉诺塔练相信递归、全排列学回溯）→ <b>拔尖作业：逆序对三层</b>（暴力 O(n²) 保底、冒泡计数变现伏笔、归并计数 O(n log n) 冲刺，long long 是隐藏坑）。考前把这页的每段代码都「逐步执行」一遍，再上工作台亲手排一次——上机考试的分数就藏在手熟里。</div>
 
   <p>本页归属：<a href="classroom.html">← 返回蔡蔡的小课堂（往期课堂列表）</a> &nbsp;·&nbsp; 深入排序请继续：<a href="sorting.html">排序算法专题</a>。</p>
 

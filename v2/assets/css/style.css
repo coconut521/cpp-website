@@ -495,7 +495,8 @@ body.exam-open { overflow: hidden; }
 }
 .stepper-note:empty { display: none; }
 .stepper pre code { border: none; border-radius: 0; }
-.stepper-grid { display: grid; grid-template-columns: 1.6fr 1fr; }
+/* 网格里只有变量表（有调用栈时再加一列）：高亮打在上方原始代码块上，这里不留空的代码列 */
+.stepper-grid { display: grid; grid-template-columns: 1fr; }
 .stepper-vars { padding: 10px 14px; background: var(--surface); overflow-x: auto; }
 .stepper-vars h5, .stepper-console h5 { margin: 0 0 6px; font-size: .82rem; color: var(--text-muted); text-transform: none; }
 .stepper-vars table { border-collapse: collapse; width: 100%; font-family: var(--font-mono); font-size: .85rem; }
@@ -513,8 +514,8 @@ body.exam-open { overflow: hidden; }
   font-size: .8rem; padding: 2px 4px; border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font-family: inherit;
 }
-.stepper.has-stack .stepper-grid { grid-template-columns: 1.5fr .9fr .9fr; }
-.stepper-stack { padding: 10px 14px; background: var(--surface); border-top: 1px solid var(--border); overflow-x: auto; }
+.stepper.has-stack .stepper-grid { grid-template-columns: 1fr 1fr; }
+.stepper-stack { padding: 10px 14px; background: var(--surface); border-left: 1px solid var(--border); overflow-x: auto; }
 .stepper-stack h5 { margin: 0 0 6px; font-size: .82rem; color: var(--text-muted); text-transform: none; }
 .stk-frame {
   font-family: var(--font-mono); font-size: .82rem;
@@ -898,7 +899,7 @@ body.teacher-show-answers .quiz-teacher-answer { display: block; }
 /* ---------- 响应式 ---------- */
 @media (max-width: 860px) {
   .stepper-grid, .stepper.has-stack .stepper-grid { grid-template-columns: 1fr; }
-  .stepper-stack { border-top: 1px solid var(--border); }
+  .stepper-stack { border-left: none; border-top: 1px solid var(--border); }
   .compare { grid-template-columns: 1fr; }
   .container { padding: 14px 12px 40px; }
   .hero { padding: 24px 20px; }

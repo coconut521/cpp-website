@@ -79,6 +79,7 @@
     "\\bvector\\b|\\bmap\\b|\\bset\\b|\\bpair\\b|\\bstd::string\\b|\\bstring\\s+\\w+|\\bchar\\s*\\*|" +
     "\\bcin\\b|\\bprintf\\b|\\bscanf\\b|\\bgetline\\b|\\bstoi\\b|\\bto_string\\b|" +
     "\\bnew\\b|\\bdelete\\b|\\btry\\b|\\bthrow\\b|\\bcatch\\b|\\bswitch\\b|\\bwhile\\s*\\(\\s*true\\s*\\)\\s*;|" +
+    "\\b(?:int|long|short|double|float|bool)\\s*\\*|[(,]\\s*&\\s*[A-Za-z_]|\\b(?:constexpr|noexcept|boolalpha|fabs|ofstream|strcpy|CHAR_BIT)\\b|" +
     "->|\\bpush_back\\b|\\blambda\\b|\\[&\\]|\\[=\\]",
     "i"
   );

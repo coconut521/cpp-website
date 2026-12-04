@@ -7,6 +7,10 @@
 <script src="assets/js/theme-init.js"></script>
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/v2.css">
+<style>
+  /* 本页专用：七列对比总表在窄屏改为容器内横向滚动（避免页面级横向溢出） */
+  .tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+</style>
 </head>
 <body>
 <main class="container">
@@ -510,6 +514,7 @@ int main() {
 
   <!-- ================= 10. 对比总表 ================= -->
   <h2 id="sort-compare">10. 七种排序对比总表</h2>
+  <div class="tbl-scroll">
   <table class="data-table">
     <tr><th>算法</th><th>最好</th><th>平均</th><th>最坏</th><th>空间</th><th>稳定性</th><th>一句话要点</th></tr>
     <tr><td>冒泡</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td><b>稳定</b></td><td>相邻交换，大数沉底；每轮末尾多一个就位</td></tr>
@@ -520,6 +525,7 @@ int main() {
     <tr><td>归并</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td><b>O(n)</b></td><td><b>稳定</b></td><td>分治 + 合并有序段；稳定但费空间</td></tr>
     <tr><td>堆排</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(1)</td><td>不稳定</td><td>建堆 + 逐个取顶；最坏有保证</td></tr>
   </table>
+  </div>
   <div class="keypoint"><b>怎么记稳定性：</b>“<b>插冒归</b>稳定，选希堆快不稳”。两个高频追问：① 快排最坏什么时候出现？<b>已有序/逆序 + 固定取端点基准</b>；② 归并为什么不常用于内部排序？<b>O(n) 临时空间</b> + 搬运次数多。</div>
   <div class="note"><b>工程视角：</b>C++ 标准库的 <code>std::sort</code> 是<b>内省排序</b>——快排为主、递归过深转堆排（保住最坏情形）、小区间转插入排序（吃基本有序的便宜），三者取长补短。能用标准库就用标准库；手写这七种是为了考试与理解原理。</div>
 

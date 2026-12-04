@@ -150,6 +150,9 @@
     if (typeof code !== "string" || code.length === 0 || code.length > 20000) return false;
     if (!/int\s+main\s*\(/.test(code)) return false;
     if (/\bclass\b|\bstruct\b|\btemplate\b|\bvector\b|\bstd::string\b|\bstring\s+\w+|\bcin\b|\bprintf\b|\bnew\b|\bdelete\b|\btry\b|\bthrow\b|\bswitch\b|->|for\s*\([^;]*:[^;]*\)/.test(code)) return false;
+    // Pointer syntax and a few names are outside the interpreter subset: the
+    // runner would stop with a parse error, so do not offer the button at all.
+    if (/\b(?:int|long|short|double|float|bool|char)\s*\*|[(,]\s*&\s*[A-Za-z_]|\b(?:constexpr|noexcept|boolalpha|fabs|ofstream|strcpy|CHAR_BIT)\b/.test(code)) return false;
     return true;
   }
 
@@ -252,7 +255,6 @@
       '<div class="stepper-note"></div>' +
       '<div class="stepper-grid">' +
       '<div class="stepper-bars" hidden><canvas></canvas></div>' +
-      '<div class="stepper-code"></div>' +
       '<div class="stepper-vars"><h5>变量表（当前步快照）</h5><div class="vars-body"></div></div>' +
       (hasStack ? '<div class="stepper-stack"><h5>调用栈（底 → 顶）</h5><div class="stk-body"></div></div>' : "") +
       '<div class="stepper-console"><h5>控制台输出</h5><pre class="console-out">（尚无输出）</pre></div>' +
@@ -451,10 +453,12 @@
     }
 
     box.addEventListener("click", function (ev) {
-      var act = ev.target.getAttribute && ev.target.getAttribute("data-act");
+      /* v2 按钮内含图标和文字 span：从最近的 data-act 元素取动作，点在子节点上同样生效 */
+      var actEl = ev.target.closest ? ev.target.closest("[data-act]") : ev.target;
+      var act = actEl && actEl.getAttribute && actEl.getAttribute("data-act");
       if (!act) return;
       if (act === "next") {
-        if (pos >= steps.length - 1) { flash(ev.target, "已到末尾"); return; }
+        if (pos >= steps.length - 1) { flash(actEl, "已到末尾"); return; }
         go(1);
       } else if (act === "prev") {
         stopPlay();
@@ -465,7 +469,9 @@
         consoleLines = []; go(0, -1);
       } else if (act === "end") {
         stopPlay();
-        for (var i = pos + 1; i < steps.length; i++) { if (steps[i].out) consoleLines.push(steps[i].out); }
+        if (pos >= steps.length - 1) { flash(actEl, "已在末尾"); return; }
+        /* 末步的输出由 go() 压入，这里只补中间步，否则末行会重复 */
+        for (var i = pos + 1; i < steps.length - 1; i++) { if (steps[i].out) consoleLines.push(steps[i].out); }
         go(0, steps.length - 1);
       } else if (act === "play") {
         setPlaying(!playing);
@@ -488,8 +494,10 @@
     window.addEventListener("resize", onResize);
 
     function flash(btn, txt) {
-      var old = btn.textContent; btn.textContent = txt;
-      setTimeout(function () { btn.textContent = old; }, 900);
+      if (btn.getAttribute("data-flashing") === "1") return;   // 900ms 内连点：别把提示语当成原内容存下来
+      btn.setAttribute("data-flashing", "1");
+      var old = btn.innerHTML; btn.innerHTML = "<span>" + txt + "</span>";   // 按 HTML 保存，恢复时图标不丢
+      setTimeout(function () { btn.innerHTML = old; btn.removeAttribute("data-flashing"); }, 900);
     }
 
     render();

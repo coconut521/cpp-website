@@ -167,6 +167,8 @@ img { max-width: 100%; }
 .btn:hover { border-color: var(--v2-purple); color: var(--v2-purple); }
 .btn-primary { background: var(--v2-purple); border-color: var(--v2-purple); color: #fff; }
 .btn-primary:hover { background: var(--v2-purple-2); color: #fff; }
+/* V2_ICONS 的 svg 只带 viewBox：示例卡按钮与步进器控制行里必须给显式尺寸，否则塌成 0×0（纯图标的关闭按钮会消失） */
+.ex-btns .btn svg, .stepper .btn svg { width: 15px; height: 15px; flex: none; }
 .icon-btn { border: 1px solid transparent; background: transparent; color: var(--v2-muted); border-radius: var(--v2-radius-sm); }
 .icon-btn:hover { background: var(--v2-surface-2); color: var(--v2-purple); border-color: transparent; }
 .tag {
