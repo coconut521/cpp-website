@@ -909,3 +909,115 @@ body.teacher-show-answers .quiz-teacher-answer { display: block; }
   html { font-size: 15px; }
   pre code { font-size: .8rem; }
 }
+
+/* ---------- 排序演示工作台（sorting-sandbox.js） ----------
+   手动拖拽演示排序：卡片=数组元素，可交换/插入平移；
+   提示框=可拖拽缩放的标注框，几何覆盖即高亮；箭头=吸附下标的指示器。
+   全部几何尺寸用 rem 存储，随根字号缩放（投屏/字号档位自动适配）。 */
+.ssb-root {
+  --ssb-slot: clamp(2.9rem, 13.5vw, 4.6rem);
+  margin: 10px 0;
+}
+.ssb-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.ssb-tip { font-size: .85rem; color: var(--text-muted); flex: 1 1 auto; min-width: 120px; }
+.ssb-tip.ssb-show { color: var(--accent); font-weight: 600; }
+.ssb-board {
+  position: relative;
+  background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 10px 14px 14px;
+  user-select: text;
+}
+.ssb-board, .ssb-card, .ssb-box, .ssb-arrow, .ssb-grip {
+  -webkit-user-select: none; user-select: none; touch-action: none;
+}
+.ssb-ruler { position: relative; height: 4.8rem; }
+.ssb-slots { display: flex; justify-content: center; gap: .45rem; position: relative; }
+.ssb-slot { width: var(--ssb-slot); display: flex; flex-direction: column; align-items: center; position: relative; border-radius: var(--radius-sm); }
+.ssb-card {
+  width: var(--ssb-slot); height: 3.2rem;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--surface); border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm); box-shadow: var(--shadow);
+  font-family: var(--font-mono); font-size: 1.35rem; font-weight: 700;
+  cursor: grab;
+  transition: background .12s ease, border-color .12s ease, box-shadow .12s ease;
+}
+.ssb-card:active { cursor: grabbing; }
+.ssb-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.ssb-card.ssb-lift {
+  cursor: grabbing; opacity: .94; z-index: 30; position: relative;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .25);
+}
+.ssb-card.ssb-framed {
+  background: var(--warn-soft); border-color: var(--warn);
+  box-shadow: 0 0 0 3px var(--warn-soft);
+}
+.ssb-card .ssb-edit {
+  width: 92%; border: none; background: transparent; color: inherit;
+  font: inherit; text-align: center; outline: none;
+}
+.ssb-slot-cap { font-family: var(--font-mono); font-size: .74rem; color: var(--text-muted); margin-top: 4px; }
+/* 落点预览：交换 = 虚线框；插入 = 左/右侧竖条 */
+.ssb-drop-swap::after {
+  content: ""; position: absolute; inset: -2px; border: 2px dashed var(--primary);
+  border-radius: var(--radius-sm); pointer-events: none;
+}
+.ssb-drop-ins-l::before, .ssb-drop-ins-r::before {
+  content: ""; position: absolute; top: -6px; bottom: -2px; width: 3px;
+  background: var(--accent); border-radius: 2px; pointer-events: none;
+}
+.ssb-drop-ins-l::before { left: -7px; }
+.ssb-drop-ins-r::before { right: -7px; }
+/* 提示框：虚线框 + 可编辑标签 + 删除 + 缩放手柄 */
+.ssb-box { position: absolute; border: 2px dashed var(--warn); border-radius: var(--radius-sm); cursor: move; z-index: 20; }
+.ssb-box::before { content: ""; position: absolute; inset: 0; background: var(--warn-soft); opacity: .30; border-radius: inherit; pointer-events: none; }
+.ssb-box.ssb-active { border-color: var(--danger); }
+.ssb-box-label {
+  position: absolute; top: -.8rem; left: .55rem; max-width: 9ch;
+  border: 1px solid var(--border-strong); border-radius: 999px;
+  background: var(--surface); color: var(--text);
+  font-family: inherit; font-size: .78rem; padding: 0 .45rem; height: 1.4rem;
+}
+.ssb-box-label:focus { outline: 2px solid var(--warn); outline-offset: 1px; }
+.ssb-grip {
+  position: absolute; right: 2px; bottom: 2px; width: 11px; height: 11px;
+  cursor: nwse-resize;
+  border-right: 3px solid var(--text-muted); border-bottom: 3px solid var(--text-muted);
+  border-bottom-right-radius: 4px; opacity: .8;
+}
+.ssb-grip:hover { border-color: var(--warn); opacity: 1; }
+/* 指示箭头：吸附下标、标签可编辑 */
+.ssb-arrow {
+  position: absolute; top: .25rem; width: 2.2rem;
+  display: flex; flex-direction: column; align-items: center;
+  cursor: ew-resize; z-index: 15;
+}
+.ssb-arrow svg { width: 1.15rem; height: 1.85rem; stroke: var(--primary); fill: var(--primary); stroke-width: 2.4; }
+.ssb-arrow.ssb-active svg { stroke: var(--danger); fill: var(--danger); }
+.ssb-arrow-label {
+  width: 3.4ch; text-align: center; font-family: var(--font-mono); font-weight: 700;
+  font-size: .82rem; padding: .05rem 0; margin-top: .05rem;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--text);
+}
+.ssb-arrow-label:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+.ssb-x {
+  position: absolute; top: -.75rem; right: -.8rem;
+  width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-muted);
+  font-size: .78rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  padding: 0;
+}
+.ssb-x:hover { color: var(--danger); border-color: var(--danger); }
+.ssb-arrow .ssb-x { top: -.55rem; right: -1.15rem; }
+.ssb-hint { margin-top: 10px; font-size: .82rem; color: var(--text-muted); line-height: 1.7; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ssb-root, .ssb-root * { transition: none !important; }
+}
+@media print {
+  .ssb-toolbar, .ssb-hint { display: none !important; }
+  .ssb-board { border: 1px solid #999; background: #fff; }
+  .ssb-card, .ssb-box, .ssb-arrow { break-inside: avoid; }
+}

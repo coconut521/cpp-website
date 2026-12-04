@@ -48,6 +48,7 @@ assets/
   js/cheatsheets-data.js       Cheat-sheet data
   js/pitfalls-data.js          Exam-pitfall data
   js/site-updates-data.js      Site feature/UI update feed
+  js/sorting-sandbox.js        Manual sorting demo board (cards, boxes, arrows)
   js/cpp-run.js                Online-run entry (window.CppRun)
   js/cpprun-wasm-embed.js      Base64-embedded WASM fallback (generated)
   wasm/cpprun.wasm             Teaching-subset C++ interpreter
@@ -134,6 +135,7 @@ v2 pages reuse the original chapter/special content and load a v2 layer after th
 | Classic page TOC | `page-toc.js` collects `h2` headings and shows a left-edge tab on wide screens; hidden on v2 chapter/special pages |
 | Stepper | `interactive.js` supports line highlight, variable table, console, auto-play/speed, call stack (`step.stack`) and bars (`vars["a[]"]`, `cmp`, `pivot`) |
 | Parsons | `.widget-parsons` + `script.parsons-data`; two-column pool/target; drag or arrow buttons; first wrong line is reported |
+| Sorting sandbox | `.widget-sortsandbox` + optional `script.sandbox-data` (`{ "values": [...] }`); drag cards to swap or insert-shift, double-click edits values, draggable/resizable boxes highlight covered cards, arrows snap to slots; geometry stored in rem units so it tracks root font-size (presentation mode). Lives on `sorting.html#sort-sandbox` and in the 2026-12-05 lecture page |
 | Multi-blank quiz | `mfill` questions: `code` with `____` holes plus `blanks[]`; validator checks the count |
 | Pointer diagram | `.widget-ptrviz` + `script.ptrviz-data`; field name must be `frames`, not `steps`; `"null"` draws a null badge; `freed` draws a dangling red dashed arrow |
 | Exam builder | Teacher panel uses `QUIZBANK_DATA`, `PITFALLS_DATA[].quiz` and `BUGHUNT_DATA`; data scripts are injected on demand; print CSS prints only the overlay |

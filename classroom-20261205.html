@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>上机考试专题（伯苓学院·备课稿）| 蔡蔡的小课堂</title>
+<script src="assets/js/theme-init.js"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  /* 本页专用：宽表在窄屏改为容器内横向滚动（避免页面级横向溢出） */
+  .tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tbl-scroll .data-table { min-width: 430px; }
+</style>
+</head>
+<body>
+<main class="container">
+
+  <p class="crumbs"><a href="index.html">首页</a> / <a href="classroom.html">蔡蔡的小课堂</a> / 上机考试专题（2026-12-05）</p>
+
+  <header>
+    <h1>上机考试专题（伯苓学院）课堂讲义</h1>
+    <p class="muted"><span class="tag amber">备课用</span> 2026 年 12 月 5 日的上机考试专题课：<b>OJ 判题规则 → 输入输出模板 → 前置知识梳理 → n×m 乘法口诀表 → 冒泡/选择/插入排序 → 排序演示工作台 → 拔尖作业（逆序对）</b>。所有示例按 OJ 口径书写，重点程序配「逐步执行」。</p>
+  </header>
+
+  <!-- ================= 课堂信息 ================= -->
+  <section class="card" id="cls-info">
+    <h2 style="margin-top:0">课堂信息</h2>
+    <table class="data-table">
+      <tr><th style="width:110px">日期</th><td>2026-12-05（周五）</td></tr>
+      <tr><th>听课班级</th><td>伯苓学院</td></tr>
+      <tr><th>课型</th><td>上机考试专题</td></tr>
+      <tr><th>状态</th><td><b>备课稿</b>——讲义、示例与作业答案已就绪；上完课按实况回填本页</td></tr>
+      <tr><th>主线</th><td>OJ 与判题 → 变量 → 输入输出与多组输入 → if / for → 函数与三种参数传递 → 数组与指针 → n×m 乘法口诀表 → 排序三部曲 → 排序演示工作台 → 拔尖作业：逆序对</td></tr>
+      <tr><th>使用方式</th><td>右上角「🖥 投屏」进入逐屏播放模式（Esc 退出），非投屏时页面左缘有「目录」悬浮按钮；每段示例代码带「复制 / 下载 .cpp / 预期输出 / 逐步执行」</td></tr>
+    </table>
+  </section>
+
+  <!-- ================= 学习目标 ================= -->
+  <section class="card">
+    <h2 style="margin-top:0">这节课结束后，你应该能</h2>
+    <ul>
+      <li>说清 OJ 的判题黑话（AC / WA / TLE / CE / RE / PE）与「<b>只认输出、格式敏感、样例是下限</b>」三个特点。</li>
+      <li>默写 OJ 通用模板，熟练使用<b>三种多组输入</b>写法（固定组数 / <code>while (t--)</code> / EOF）。</li>
+      <li>解释 <code>swap</code> 为什么必须<b>传指针或传引用</b>，说清传值、传指针、传引用的区别。</li>
+      <li>说明数组传参的<b>指针退化</b>本质，会写 <code>void f(int a[], int n)</code> 并知道为什么必须多传一个 <code>n</code>。</li>
+      <li>独立写出 <b>n×m 乘法口诀表</b>与<b>冒泡 / 选择 / 插入</b>三种 O(n²) 排序的完整 OJ 程序。</li>
+      <li>在<b>排序演示工作台</b>上手动执行排序并标注下标与已就位区间。</li>
+      <li>完成拔尖作业「逆序对统计」：给出暴力、冒泡计数、归并计数三层解法及复杂度论证。</li>
+    </ul>
+    <p class="small muted">涉及章节：<a href="chapters/ch01-variables.html">第1章 变量</a> · <a href="chapters/ch02-operators.html">第2章 运算符</a> · <a href="chapters/ch03-control-flow.html">第3章 控制流</a> · <a href="chapters/ch04-functions.html">第4章 函数</a> · <a href="chapters/ch05-pointers-references.html">第5章 指针与引用</a> · <a href="chapters/ch06-arrays-strings.html">第6章 数组与字符串</a>（每个知识点都链回原章节）。</p>
+  </section>
+
+  <!-- ================= 0. OJ 与判题 ================= -->
+  <h2>0. 开场：上机考试判什么</h2>
+  <p>上机考试 = 在 OJ（Online Judge，在线评测系统）风格的判题器上写程序：<b>你的程序读题目给的输入、打印答案，判题器把你的输出和标准答案逐字符比对</b>。对就是对，错就是错——它不看你写的多努力，只看打印出来的那几行。先背下这张黑话表：</p>
+  <div class="tbl-scroll">
+  <table class="data-table">
+    <tr><th>黑话</th><th>全称</th><th>含义</th><th>最常见的原因</th></tr>
+    <tr><td><b>AC</b></td><td>Accepted</td><td>通过 ✅</td><td>——</td></tr>
+    <tr><td><b>WA</b></td><td>Wrong Answer</td><td>答案错 ❌</td><td>输出多了提示语 / 逻辑错 / 少考虑边界</td></tr>
+    <tr><td><b>TLE</b></td><td>Time Limit Exceeded</td><td>超时 ⏱</td><td>算法复杂度太高 / 死循环 / 忘了退出条件</td></tr>
+    <tr><td><b>CE</b></td><td>Compile Error</td><td>编译错</td><td>少分号、少花括号（见<a href="errors.html">错误博物馆</a>）</td></tr>
+    <tr><td><b>RE</b></td><td>Runtime Error</td><td>运行错</td><td>数组越界、除以 0、栈溢出（递归太深）</td></tr>
+    <tr><td><b>MLE</b></td><td>Memory Limit Exceeded</td><td>超内存</td><td>数组开得太大</td></tr>
+    <tr><td><b>PE</b></td><td>Presentation Error</td><td>格式错</td><td>行末多余空格、少换行（宽松 OJ 会并入 WA）</td></tr>
+  </table>
+  </div>
+  <div class="note"><b>上机考试三个特点：</b>① <b>只认结果</b>——判题器不读你的代码，只读输出；② <b>格式敏感</b>——多一个「请输入」提示语、行末多一个空格，都可能 WA；③ <b>样例是下限</b>——过样例只能证明最基础的情形对，数据范围里的边界（n=1、全相同、最大值）才是拉开分数的地方。</div>
+
+  <article class="example-card" id="cls2-ex-01">
+    <div class="ex-head">
+      <h3 class="ex-title">示例1：OJ 通用模板——判题只认输出</h3>
+      <div class="ex-meta"><span class="tag">知识点：OJ 模板</span><span class="tag green">必背</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // OJ 模式：只输出答案本身，不输出任何「请输入……」提示语
+    int a, b;
+    cin &gt;&gt; a &gt;&gt; b;
+    cout &lt;&lt; a + b &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 交互示例（输入 3 5）</div>
+      <pre><code class="output-text">8</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>和平时练习最大的差别</h4>
+      <ul>
+        <li><b>不要打印提示语</b>：平时我们习惯 <code>cout &lt;&lt; "请输入两个数："</code>，在 OJ 上这一行会让判题器直接 WA——标准答案里没有它。</li>
+        <li><b>答案之外一个字符都别多</b>：换行、空格按题目要求来；题目没说就按「每个答案占一行」处理。</li>
+        <li>框架四件套的完整讲解见<a href="chapters/ch01-variables.html#ch01-ex-01">第1章 示例1</a>。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>考点与延伸</h4>
+      <ul>
+        <li>「读两个数输出和」是最简单的 OJ 题型，考的是<b>模板熟练度</b>——30 秒内默写完成才算过关。</li>
+        <li>输出格式的常用花样（宽度、小数位）见<a href="cheatsheets.html#cs-cout-format">速查表 · cout 输出格式</a>。</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ================= 1. 变量 ================= -->
+  <h2>1. 前置梳理（一）：变量是程序的盒子</h2>
+  <p>排序、乘法表、逆序对，全部站在变量这块地基上。变量 = <b>内存里的一块空间 + 一个名字 + 一个当前值</b>，类型决定空间多大、能装什么值。快速复习核心四件事：</p>
+  <table class="data-table">
+    <tr><th>动作</th><th>写法</th><th>要点</th></tr>
+    <tr><td>定义 + 初始化</td><td><code>int age = 18;</code></td><td>出生即给值；不给值的变量是「预订未装货」，读它可能出乱子</td></tr>
+    <tr><td>赋值</td><td><code>age = 19;</code></td><td><code>=</code> 是<b>从右往左的传送</b>，不是相等（<code>==</code> 才是比较）</td></tr>
+    <tr><td>常量</td><td><code>const double PI = 3.14;</code></td><td>初始化后不许再改；约定全大写</td></tr>
+    <tr><td>命名</td><td><code>studentCnt</code></td><td>字母/数字/下划线，不能数字开头，不能用关键字，区分大小写</td></tr>
+  </table>
+
+  <article class="example-card" id="cls2-ex-02">
+    <div class="ex-head">
+      <h3 class="ex-title">示例2：变量复习——定义、初始化与赋值方向</h3>
+      <div class="ex-meta"><span class="tag">知识点：变量 / const</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int age = 18;                // 出生即给值：初始化
+    double score = 92.5;
+    char grade = 'A';
+    bool pass = true;
+    const double PI = 3.14159;   // const：初始化后不许再改
+    age = age + 1;               // = 从右往左：先算右边，再抄给左边
+    cout &lt;&lt; age &lt;&lt; " " &lt;&lt; score &lt;&lt; " " &lt;&lt; grade &lt;&lt; " "
+         &lt;&lt; pass &lt;&lt; " " &lt;&lt; PI &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">19 92.5 A 1 3.14159</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>逐行解释</h4>
+      <ul>
+        <li><b>第5~9行</b>：一行一个变量，类型在前、名字在后、初值随手给上。五种初始化写法的完整对比见<a href="chapters/ch01-variables.html#ch01-ex-02">第1章 示例2</a>。</li>
+        <li><b>第10行</b>：<code>age + 1</code> 先取盒子里的当前值算出 19，再由 <code>=</code> 抄回 <code>age</code>——「从右往左」。</li>
+        <li><b>输出里的 1</b>：<code>bool</code> 打印出来是 <code>1</code>（true 的数值形式），不是字符串 "true"。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>考点与延伸</h4>
+      <ul>
+        <li>连续等号 <code>a = b = 5</code> 为什么从右往左、<code>int x = y = 5;</code> 为什么编译不过——见<a href="chapters/ch02-operators.html#ch02-ex-08">第2章 示例8：赋值右结合</a>。</li>
+        <li>取值范围、unsigned 回绕与 int 溢出的区别，期中复习专题已细讲：<a href="classroom-20261115.html">课堂回顾 · 期中复习</a>。</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ================= 2. 输入输出 ================= -->
+  <h2>2. 前置梳理（二）：输入输出与多组输入</h2>
+
+  <h3>2-1 cin / cout：程序的两扇门</h3>
+  <p><code>cout</code> 用 <code>&lt;&lt;</code> 把内容<b>送出</b>屏幕，<code>cin</code> 用 <code>&gt;&gt;</code> 把键盘输入<b>收进</b>变量——箭头方向就是数据流向。OJ 上最重要的习惯：<b>先想清楚程序要读什么、打印什么，再动手写</b>。</p>
+
+  <article class="example-card" id="cls2-ex-03">
+    <div class="ex-head">
+      <h3 class="ex-title">示例3：读 n 个数，求和与平均值</h3>
+      <div class="ex-meta"><span class="tag">知识点：cin 循环读入 / 类型转换</span><span class="tag amber">高频题型</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;                    // 先读个数
+    int sum = 0;                 // 累加器清零
+    for (int i = 0; i &lt; n; ++i) {
+        int x;
+        cin &gt;&gt; x;                // 再循环读 n 个数
+        sum += x;
+    }
+    cout &lt;&lt; "sum = " &lt;&lt; sum &lt;&lt; endl;
+    cout &lt;&lt; "avg = " &lt;&lt; (double)sum / n &lt;&lt; endl;   // 先转 double 再除
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 交互示例（输入 3 / 85 90 78）</div>
+      <pre><code class="output-text">sum = 253
+avg = 84.3333</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>逐行解释</h4>
+      <ul>
+        <li><b>第7行</b>：累加器必须<b>先清零</b>——不初始化的变量里是垃圾值，加出来的结果无法预测。</li>
+        <li><b>第9~11行</b>：「先读个数 n，再循环读 n 个」是 OJ 输入的第一固定套路。</li>
+        <li><b>第14行</b>：<code>sum / n</code> 是整数除法（253/3 = 84，小数全砍）；<code>(double)sum / n</code> 先把左边变 double，除法升级成浮点除——<b>平均值的经典写法</b>。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>考点与延伸</h4>
+      <ul>
+        <li>整数除法与取余的完整规则见<a href="chapters/ch02-operators.html">第2章 运算符与表达式</a>。</li>
+        <li>想读「带空格的一整行」要用 <code>getline</code>（期末内容，先知道有这回事）：<a href="chapters/ch06-arrays-strings.html#ch06-ex-12">第6章 示例12</a>。</li>
+      </ul>
+    </div>
+  </article>
+
+  <h3>2-2 多组输入三件套：OJ 生存技能</h3>
+  <p>很多题一组数据不够，题目会给你<b>好几组</b>，每组都要算出答案。题目怎么「说」它有几组？就三种说法，对应三种写法：</p>
+  <table class="data-table">
+    <tr><th>题面说法</th><th>写法</th><th>何时停</th></tr>
+    <tr><td>「第一行是数据组数 T」</td><td><code>cin &gt;&gt; t;</code> 然后 <code>while (t--)</code></td><td>t 减到 0</td></tr>
+    <tr><td>「固定恰好 3 组」</td><td><code>for (int k = 0; k &lt; 3; ++k)</code></td><td>循环次数用完</td></tr>
+    <tr><td>「处理到文件末尾（EOF）」</td><td><code>while (cin &gt;&gt; a &gt;&gt; b)</code></td><td>读不到数据（文件结束）</td></tr>
+  </table>
+  <div class="note"><b>为什么 <code>while (cin &gt;&gt; a &gt;&gt; b)</code> 能当条件？</b><code>cin &gt;&gt; ...</code> 这个表达式本身的值就是 cin 的状态——读成功了是「真」，读到文件末尾或遇到非法输入变「假」，循环自动停。它不需要你判断「还有没有下一组」，判题器喂完数据它就收工。</div>
+
+  <article class="example-card" id="cls2-ex-04">
+    <div class="ex-head">
+      <h3 class="ex-title">示例4：T 组数据的标准处理（while (t--)）</h3>
+      <div class="ex-meta"><span class="tag">知识点：多组输入</span><span class="tag amber">高频题型</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int t;
+    cin &gt;&gt; t;                    // 第一行：组数
+    while (t--) {                // 每轮处理一组，t 减到 0 停
+        int a, b;
+        cin &gt;&gt; a &gt;&gt; b;
+        cout &lt;&lt; a + b &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 交互示例（输入 2 / 3 5 / 10 20）</div>
+      <pre><code class="output-text">8
+30</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>逐行解释</h4>
+      <ul>
+        <li><b>第7行</b>：后置 <code>t--</code> 先交旧值当条件（2 → 真），再自己减 1；t 减到 0 那轮交 0（假），循环恰好跑 T 次。前置后置的完整对比见<a href="chapters/ch02-operators.html">第2章</a>。</li>
+        <li><b>每组输出各占一行</b>：别把两组答案挤在一行——判题器按行比对。</li>
+        <li><b>变量在循环体内定义</b>：<code>a、b</code> 每轮都是新的，不会被上一组残留的值污染。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>另外两种写法（对照记忆）</h4>
+      <ul>
+        <li>固定组数：<code>for (int k = 0; k &lt; 3; ++k) { ... }</code>——题面明确说 3 组时用。</li>
+        <li>EOF 版：<code>while (cin &gt;&gt; a &gt;&gt; b) { ... }</code>——题面说「处理到文件末尾」时用，<b>不要</b>再读一个组数。</li>
+        <li>「不知道循环几次」的更多例子见<a href="chapters/ch03-control-flow.html#ch03-ex-09">第3章 示例9：本金翻倍问题</a>。</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ================= 3. if 与 for ================= -->
+  <h2>3. 前置梳理（三）：if 与 for 的考试形态</h2>
+  <p><code>if</code> 管岔路，<code>for</code> 管重复。上机题里它们几乎总是<b>组合出现</b>：「循环读入 → 条件判断 → 统计/打擂台」。复习 <code>for</code> 用 <b>ABCD 模型</b>：A <code>int i = 0</code> 只执行一次；B <code>i &lt; n</code> 检票；D 循环体；C <code>++i</code> 回场。顺序：A → B → D → C → B → D → C → …</p>
+
+  <article class="example-card" id="cls2-ex-05">
+    <div class="ex-head">
+      <h3 class="ex-title">示例5：读 n 个数求最大值（打擂台）</h3>
+      <div class="ex-meta"><span class="tag">知识点：if + for 组合</span><span class="tag amber">高频题型</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    int best = 0;
+    bool first = true;           // 还没有擂主
+    for (int i = 0; i &lt; n; ++i) {
+        int x;
+        cin &gt;&gt; x;
+        if (first || x &gt; best) { // 第一个数直接当擂主
+            best = x;
+            first = false;
+        }
+    }
+    cout &lt;&lt; best &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 交互示例（输入 5 / -3 7 -9 4 0）</div>
+      <pre><code class="output-text">7</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>逐行解释</h4>
+      <ul>
+        <li><b>打擂台思想</b>：让第一个数先站上擂台，之后每个数和擂主比，赢了就换人——<code>best</code> 始终是「目前见过的最大值」。</li>
+        <li><b>第8、12行</b>：为什么不用 <code>int best = -1;</code> 然后直接比？——数据可能有<b>负数</b>，全是负数时 -1 就成了错误答案。<code>first</code> 标志让第一个数无条件上位，这是<b>对任何输入都稳</b>的写法。</li>
+        <li><b>第12行</b>：短路求值——<code>first</code> 为真时根本不看 <code>x &gt; best</code>，避免读未初始化的 <code>best</code>。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>考点与延伸</h4>
+      <ul>
+        <li>「求和 / 求最大 / 计数」是单循环三大件：sum 累加、max 打擂、cnt++ 计数。</li>
+        <li>循环边界 <code>i &lt; n</code> 与 <code>i &lt;= n</code> 差一就<b>越界</b>（UB）：<a href="exam-pitfalls.html#pf-arraybound">易错点：数组越界</a>。</li>
+        <li>for 的 ABCD 模型完整版见<a href="classroom-20261115.html">期中复习专题 · 第 6 节</a>。</li>
+      </ul>
+    </div>
+    <script type="application/json" class="ex-steps">{ "steps": [
+      { "line": 6, "vars": { "n": "5" }, "out": "", "note": "读入数据个数 n = 5" },
+      { "line": 7, "vars": { "n": "5", "best": "0" }, "out": "", "note": "best 只是占位：还没有真正的擂主" },
+      { "line": 8, "vars": { "n": "5", "best": "0", "first": "true" }, "out": "", "note": "first = true：擂台空着" },
+      { "line": 11, "vars": { "n": "5", "x": "-3", "best": "0", "first": "true" }, "out": "", "note": "第 1 个数 -3 进场" },
+      { "line": 13, "vars": { "n": "5", "best": "-3", "first": "false" }, "out": "", "note": "first 为真 → -3 无条件当擂主" },
+      { "line": 11, "vars": { "n": "5", "x": "7", "best": "-3", "first": "false" }, "out": "", "note": "第 2 个数 7" },
+      { "line": 13, "vars": { "n": "5", "best": "7", "first": "false" }, "out": "", "note": "7 > -3，换人：擂主变 7" },
+      { "line": 11, "vars": { "n": "5", "x": "-9", "best": "7", "first": "false" }, "out": "", "note": "-9、4、0 都打不过 7，best 不再变化" },
+      { "line": 17, "vars": { "n": "5", "best": "7" }, "out": "7", "note": "输出擂主 7" }
+    ] }</script>
+  </article>
+
+  <!-- ================= 4. 函数与参数传递 ================= -->
+  <h2>4. 前置梳理（四）：函数与三种参数传递</h2>
+  <p>排序题几乎都<b>点名要用函数</b>（<code>void bubbleSort(int a[], int n)</code>…）。用函数就绕不开一个问题：<b>函数怎么改到主调函数里的数据？</b>答案取决于参数怎么传。看同一个「交换两个数」任务的三种实现：</p>
+
+  <article class="example-card" id="cls2-ex-06">
+    <div class="ex-head">
+      <h3 class="ex-title">示例6：swap 三版对比——传值 / 传指针 / 传引用</h3>
+      <div class="ex-meta"><span class="tag">知识点：参数传递</span><span class="tag amber">核心考点</span><span class="tag green">必会</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+void swapByValue(int x, int y) {     // 传值：复制副本，改动不出函数
+    int t = x; x = y; y = t;
+}
+
+void swapByPtr(int* px, int* py) {   // 传指针：带的是地址，*px 才是本尊
+    int t = *px; *px = *py; *py = t;
+}
+
+void swapByRef(int&amp; x, int&amp; y) {     // 传引用：别名，直接改本尊
+    int t = x; x = y; y = t;
+}
+
+int main() {
+    int a = 1, b = 2;
+    swapByValue(a, b);
+    cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b &lt;&lt; endl;   // 1 2 —— 没换成！
+    swapByPtr(&amp;a, &amp;b);
+    cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b &lt;&lt; endl;    // 2 1 —— 换成功了
+    swapByRef(a, b);
+    cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b &lt;&lt; endl;    // 1 2 —— 又换回来了
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">1 2
+2 1
+1 2</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>逐行解释</h4>
+      <ul>
+        <li><b>传值（swapByValue）</b>：实参 <code>a、b</code> 被<b>复印</b>成形参 <code>x、y</code>，函数里交换的是两份复印件——函数一返回复印件就销毁，<code>a、b</code> 原封不动。</li>
+        <li><b>传指针（swapByPtr）</b>：把 <code>a、b</code> 的<b>地址</b>（<code>&amp;a、&amp;b</code>）抄给指针 <code>px、py</code>；<code>*px</code> 是顺着地址找到的 a 本尊，写 <code>*px = ...</code> 就是改 main 里的 a。</li>
+        <li><b>传引用（swapByRef）</b>：<code>x、y</code> 是 <code>a、b</code> 的<b>别名</b>——不复印、不存地址，写 <code>x</code> 就是写 <code>a</code>。写法最像传值，效果却是直接改本尊。</li>
+      </ul>
+    </div>
+    <div class="ub-warning"><b>常见的错误记法：</b>「传值改不了、传指针改得了」——遗漏了第三种。考试写排序时推荐<b>传引用</b>（调用处最干净）；要显式表达「这是地址」时用<b>传指针</b>。三个版本的完整原理解析见<a href="chapters/ch04-functions.html#ch04-ex-03">第4章 示例3：三个版本的 swap</a>。</div>
+    <div class="ex-variants">
+      <h4>延伸</h4>
+      <ul>
+        <li>取地址与解引用的入门：<a href="chapters/ch05-pointers-references.html#ch05-ex-01">第5章 示例1</a>；引用是别名不是指针：<a href="chapters/ch05-pointers-references.html#ch05-ex-08">第5章 示例8</a>。</li>
+        <li>用引用/指针从函数带回多个结果：<a href="chapters/ch05-pointers-references.html#ch05-ex-09">第5章 示例9</a>——示例15 的 <code>cnt</code> 参数会用到。</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="example-card" id="cls2-ex-07">
+    <div class="ex-head">
+      <h3 class="ex-title">示例7：指针指向图——swapByPtr 是怎么改到 a 和 b 的</h3>
+      <div class="ex-meta"><span class="tag purple">互动演示</span></div>
+    </div>
+    <p>点「下一步」跟着箭头走一遍传指针的完整过程——每一步只有<b>指针里存的地址</b>或<b>顺着地址做的写入</b>在动，main 里的 a、b 从头到尾没挪窝：</p>
+    <div class="widget-ptrviz"><script type="application/json" class="ptrviz-data">{ "title": "传指针的调用过程：地址进门 → 顺着地址交换 → 返回",
+      "vars": [
+        { "name": "a", "type": "int" },
+        { "name": "b", "type": "int" },
+        { "name": "px", "type": "int*" },
+        { "name": "py", "type": "int*" }
+      ],
+      "frames": [
+        { "ptrs": {}, "note": "调用前：main 里 a = 1、b = 2，还没有任何指针。" },
+        { "ptrs": { "px": "a", "py": "b" }, "note": "调用 swapByPtr(&a, &b)：a、b 的地址被复制进形参 px、py——箭头从函数里的指针指回 main 的变量。复制地址 ≠ 复制变量本身。" },
+        { "ptrs": { "px": "a", "py": "b" }, "note": "int t = *px;：顺着箭头取到 a 的值 1，暂存进 t。" },
+        { "ptrs": { "px": "a", "py": "b" }, "note": "*px = *py;：顺着箭头把 b 的值 2 写进 a——写的是 main 的 a 本尊。" },
+        { "ptrs": { "px": "a", "py": "b" }, "note": "*py = t;：把暂存的 1 写进 b。交换完成：此刻 a = 2、b = 1。" },
+        { "ptrs": {}, "note": "函数返回，形参 px、py 随之销毁（箭头消失）；但 a、b 已经被真正改掉。这就是传指针能「改到外面」的全部秘密。" }
+      ] }</script></div>
+    <div class="ex-explain">
+      <h4>一句话总结</h4>
+      <ul>
+        <li>传值 = 复印内容；传指针 = 复印<b>地址</b>（顺着地址能找到本尊）；传引用 = 直接给本尊起别名。三者中只有前两种需要「带走什么」，引用什么都不带。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>延伸</h4>
+      <ul>
+        <li>更多指针指向图（赋地址、双指针、置空、悬空）见<a href="chapters/ch05-pointers-references.html#ch05-ex-01">第5章 示例1</a>与<a href="chapters/ch05-pointers-references.html#ch05-ex-07">第5章 示例7</a>。</li>
+      </ul>
+    </div>
+  </article>
+
+  <div class="note"><b>数组传参 = 传指针：</b><code>void f(int a[])</code>、<code>void f(int a[100])</code>、<code>void f(int* a)</code> 三种签名<b>完全等价</b>——数组名传进函数时自动退化成「指向首元素的指针」。所以函数内 <code>sizeof(a)</code> 得到的是指针大小不是数组大小（见<a href="chapters/ch04-functions.html#ch04-ex-05">第4章 示例5</a>），<b>必须把长度 n 也传进去</b>（见<a href="chapters/ch05-pointers-references.html#ch05-ex-05">第5章 示例5：传数组必须传长度</a>）。好处是：函数里改 <code>a[i]</code> 就是改 main 里的数组——排序函数全靠这一点。</div>
+
+  <!-- ================= 5. 数组与指针 ================= -->
+  <h2>5. 前置梳理（五）：数组与指针</h2>
+  <p>数组 = <b>一排编了号的格子</b>：定义 <code>int a[5]</code> 一次造 5 个格子，下标从 <b>0</b> 到 <b>4</b>；「第 n 个」的下标是 n−1。数组名 <code>a</code> 本身就是「首格子的地址」——这正是它和指针接头的地方。</p>
+
+  <article class="example-card" id="cls2-ex-08">
+    <div class="ex-head">
+      <h3 class="ex-title">示例8：读 n 个数进数组并原样输出</h3>
+      <div class="ex-meta"><span class="tag">知识点：数组读入 / 遍历</span><span class="tag amber">高频题型</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a[100];                  // 开 100 个格子备用（按题意开够）
+    int n;
+    cin &gt;&gt; n;                    // 实际只用前 n 个
+    for (int i = 0; i &lt; n; ++i) {
+        cin &gt;&gt; a[i];             // 逐个读入
+    }
+    for (int i = 0; i &lt; n; ++i) { // 遍历公式：i 从 0 到 n-1
+        cout &lt;&lt; a[i];
+        if (i &lt; n - 1) cout &lt;&lt; " ";   // 行末不留尾巴
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 交互示例（输入 5 / 3 1 4 1 5）</div>
+      <pre><code class="output-text">3 1 4 1 5</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>逐行解释</h4>
+      <ul>
+        <li><b>第5行</b>：容量开大一点没关系（100 个 int 才 400 字节），<b>开小了越界</b>就麻烦——按题目数据范围的上限开。</li>
+        <li><b>第11~14行</b>：输出每个数后跟一个空格，但<b>最后一个数后面不跟</b>（<code>i &lt; n - 1</code> 才打空格）——这就是「行末不留尾巴」的标准写法，直接避免 PE。</li>
+        <li>数组三种初始化写法见<a href="chapters/ch06-arrays-strings.html#ch06-ex-01">第6章 示例1</a>。</li>
+      </ul>
+    </div>
+    <div class="ub-warning"><b><code>a[n]</code> 是越界访问</b>：下标合法范围是 0 ~ n−1。编译器不报错、运行时不拦截，什么都可能发生——<a href="exam-pitfalls.html#pf-arraybound">易错点：数组越界</a>、<a href="chapters/ch06-arrays-strings.html#ch06-ex-02">第6章 示例2：越界访问</a>。</div>
+  </article>
+
+  <article class="example-card" id="cls2-ex-09">
+    <div class="ex-head">
+      <h3 class="ex-title">示例9：数组名就是指针——a[i] 与 *(a+i)</h3>
+      <div class="ex-meta"><span class="tag">知识点：指针退化</span><span class="tag amber">核心考点</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+void printByPtr(int* p, int n) {     // 写成 int p[] 也完全一样
+    for (int i = 0; i &lt; n; ++i) {
+        cout &lt;&lt; *(p + i);            // *(p+i) 就是 p[i]，也就是主调函数的 a[i]
+        if (i &lt; n - 1) cout &lt;&lt; " ";
+    }
+    cout &lt;&lt; endl;
+}
+
+int main() {
+    int a[4] = {10, 20, 30, 40};
+    int* pa = a;                     // 数组名 = 首元素地址：pa 指向 a[0]
+    cout &lt;&lt; *pa &lt;&lt; " " &lt;&lt; *(pa + 2) &lt;&lt; endl;   // 10 30
+    pa[1] = 99;                      // 指针带下标 = 数组带下标
+    cout &lt;&lt; a[1] &lt;&lt; endl;            // 99：改的就是 a 本尊
+    printByPtr(a, 4);                // a 自动退化成 &amp;a[0] 传进去
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">10 30
+99
+10 99 30 40</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>逐行解释</h4>
+      <ul>
+        <li><b>第11行</b>：<code>int* pa = a;</code>——数组名不是把整个数组抄一遍，而是给出<b>首元素地址</b>。指针算术 <code>pa + 2</code> 按「2 个 int 的宽度」前进，正好落在 a[2] 上：<a href="chapters/ch05-pointers-references.html#ch05-ex-04">第5章 示例4：p+1 与 *(p+i)</a>。</li>
+        <li><b>第12行</b>：<code>pa[1] = 99</code>——指针也能用下标，而且改的是 a 的本尊（下一行输出 99 验证）。</li>
+        <li><b>第13行</b>：<code>printByPtr(a, 4)</code>——数组名退化成 <code>&amp;a[0]</code>，函数里顺着指针写/读的都是 main 的数组。<b>排序函数能排 main 的数组，原理就是这一行。</b></li>
+        <li><b>a[i] 的本质</b>：编译器把 <code>a[i]</code> 翻译成 <code>*(a + i)</code>——「从首地址出发，前进 i 个元素宽，再解引用」。下标从 0 开始的原因也在这里：第一个格子离自己 0 格。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>考点与延伸</h4>
+      <ul>
+        <li>考试爱考：<code>void f(int a[])</code> 内部 <code>sizeof(a)</code> 的值——指针大小（4/8 字节），不是数组总大小。</li>
+        <li>悬空指针、nullptr 等指针安全话题见<a href="chapters/ch05-pointers-references.html">第5章 指针与引用</a>。</li>
+      </ul>
+    </div>
+    <script type="application/json" class="ex-steps">{ "steps": [
+      { "line": 13, "vars": { "a[]": "10 20 30 40" }, "out": "", "note": "数组出生：a[0]..a[3] 一次就位" },
+      { "line": 14, "vars": { "a[]": "10 20 30 40", "pa": "&a[0]" }, "out": "", "note": "数组名给出首元素地址：pa 指向 a[0]" },
+      { "line": 15, "vars": { "a[]": "10 20 30 40", "pa": "&a[0]" }, "out": "10 30", "note": "*pa 是 a[0]=10；pa+2 前进 2 个 int 落在 a[2]，*取到 30" },
+      { "line": 16, "vars": { "a[]": "10 99 30 40", "pa": "&a[0]" }, "out": "", "note": "pa[1] = 99：顺着指针写 a[1]，数组变成 10 99 30 40" },
+      { "line": 17, "vars": { "a[]": "10 99 30 40", "pa": "&a[0]" }, "out": "99", "note": "cout 验证：a[1] 真的变成 99 了" },
+      { "line": 18, "vars": { "a[]": "10 99 30 40", "pa": "&a[0]" }, "out": "10 99 30 40", "note": "printByPtr(a, 4)：a 退化成 &a[0] 传进去，*(p+i) 逐个念出" }
+    ] }</script>
+  </article>
+
+  <!-- ================= 6. n×m 乘法口诀表 ================= -->
+  <h2>6. 嵌套循环引入：n×m 乘法口诀表</h2>
+  <p>期末前的最后一课写过 9×9 的<b>下三角</b>口诀表（<a href="chapters/ch03-control-flow.html#ch03-ex-08">第3章 示例8</a>）。上机考试考的是<b>变通</b>：行数和列数不再是写死的 9，而是<b>从输入读进来的 n 和 m</b>——把两个 9 换成 n、m，下三角改成全表，就成了一道标准 OJ 题。<b>嵌套循环的铁律：外层管行，内层管列；内层整圈跑完，外层才走一步。</b></p>
+
+  <article class="example-card" id="cls2-ex-10">
+    <div class="ex-head">
+      <h3 class="ex-title">示例10：n×m 乘法口诀表（读入 n 和 m）</h3>
+      <div class="ex-meta"><span class="tag">知识点：嵌套循环</span><span class="tag amber">高频考点</span><span class="tag green">必会</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;               // 行数 n、列数 m 都从输入来
+    for (int i = 1; i &lt;= n; ++i) {         // 外层管行：第 i 行
+        for (int j = 1; j &lt;= m; ++j) {     // 内层管列：第 j 列
+            cout &lt;&lt; j &lt;&lt; "*" &lt;&lt; i &lt;&lt; "=" &lt;&lt; j * i;
+            if (j &lt; m) cout &lt;&lt; "\t";       // 列间制表符对齐，行末不打
+        }
+        cout &lt;&lt; endl;                      // 一行结束才换行
+    }
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 交互示例（输入 3 4）</div>
+      <pre><code class="output-text">1*1=1	2*1=2	3*1=3	4*1=4
+1*2=2	2*2=4	3*2=6	4*2=8
+1*3=3	2*3=6	3*3=9	4*3=12</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>逐行解释</h4>
+      <ul>
+        <li><b>第6行</b>：循环从 <code>i = 1</code> 到 <code>i &lt;= n</code>——乘法表数行数从 1 数起，和数组下标从 0 数起不一样，看清题面要求。</li>
+        <li><b>第7~9行</b>：内层每圈打一格「<code>j*i=积</code>」；第 i 行里 i 不变、j 从 1 走到 m——<b>外层换行，内层换列</b>。</li>
+        <li><b>第9行</b>：<code>if (j &lt; m)</code> 控制 <code>\t</code> 只打在<b>列之间</b>，行末不打印多余制表符——PE 防御又见一例。</li>
+        <li><b>第11行</b>：<code>endl</code> 在<b>外层</b>循环里、内层外面——一行打完才换行。放错层级（放进内层）就是每格一行的经典事故。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>课堂追问</h4>
+      <ul>
+        <li>要打熟悉的<b>下三角</b>怎么改？——内层条件换成 <code>j &lt;= i</code>（第 i 行只打 i 列）；n = m = 9 时正好还原九九表。</li>
+        <li>要按列优先输出呢？——交换内外层的分工即可，想清楚「谁管行谁管列」就立于不败之地。</li>
+        <li>嵌套循环的分步讲解见<a href="classroom-20261115.html">期中复习专题 · 第 7 节</a>（含 ABCD 双层时刻表）。</li>
+      </ul>
+    </div>
+    <script type="application/json" class="ex-steps">{ "steps": [
+      { "line": 6, "vars": { "n": "3", "m": "4" }, "out": "", "note": "读入行数 n = 3、列数 m = 4" },
+      { "line": 7, "vars": { "n": "3", "m": "4", "i": "1" }, "out": "", "note": "外层 A：i = 1；B：1 <= 3 成立 → 打第 1 行" },
+      { "line": 8, "vars": { "n": "3", "m": "4", "i": "1", "j": "1" }, "out": "", "note": "内层 A：j = 1；B：1 <= 4 成立" },
+      { "line": 9, "vars": { "n": "3", "m": "4", "i": "1", "j": "1" }, "out": "", "note": "打印 1*1=1（输出还没收尾，先攒着）" },
+      { "line": 10, "vars": { "n": "3", "m": "4", "i": "1", "j": "1" }, "out": "", "note": "j < m 成立 → 打一个 \\t 分隔" },
+      { "line": 8, "vars": { "n": "3", "m": "4", "i": "1", "j": "4" }, "out": "", "note": "（快进）j 走到 4：打完 4*1=4，此时 j == m，不再打 \\t" },
+      { "line": 12, "vars": { "n": "3", "m": "4", "i": "1" }, "out": "1*1=1\t2*1=2\t3*1=3\t4*1=4", "note": "内层整圈跑完，外层 endl 落地：第 1 行完整输出" },
+      { "line": 7, "vars": { "n": "3", "m": "4", "i": "2" }, "out": "", "note": "外层 C：++i → 2；B：2 <= 3 → 第 2 行（内层 j 又从 1 重新出生）" },
+      { "line": 12, "vars": { "n": "3", "m": "4", "i": "2" }, "out": "1*2=2\t2*2=4\t3*2=6\t4*2=8", "note": "第 2 行完成" },
+      { "line": 7, "vars": { "n": "3", "m": "4", "i": "3" }, "out": "", "note": "++i → 3：最后一行" },
+      { "line": 12, "vars": { "n": "3", "m": "4", "i": "3" }, "out": "1*3=3\t2*3=6\t3*3=9\t4*3=12", "note": "第 3 行完成，整张表出炉" },
+      { "line": 7, "vars": { "n": "3", "m": "4", "i": "4" }, "out": "", "note": "++i → 4；4 <= 3 不成立 → 外层结束" },
+      { "line": 14, "vars": { "n": "3", "m": "4" }, "out": "", "note": "return 0; 程序收工" }
+    ] }</script>
+  </article>
+
+  <!-- ================= 7. 排序三部曲 ================= -->
+  <h2>7. 排序三部曲：冒泡、选择、插入</h2>
+  <p>排序是上机考试<b>出场率最高的大题</b>——变量、数组、函数、循环、if 在这一个题里全部亮相，正好把前面的前置梳理全部用上。约定：一律<b>从小到大</b>。三部曲共享同一个主程序骨架（读 n → 读数组 → 排序 → 行末无尾巴地输出），只是「排序函数」的内部各不相同。</p>
+
+  <h3>7-1 冒泡排序：相邻比，大的往后沉</h3>
+  <article class="example-card" id="cls2-ex-11">
+    <div class="ex-head">
+      <h3 class="ex-title">示例11：冒泡排序（完整 OJ 程序）</h3>
+      <div class="ex-meta"><span class="tag">知识点：冒泡 / 嵌套循环 / 传数组</span><span class="tag amber">高频考点</span><span class="tag green">必会</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+void swapRef(int&amp; x, int&amp; y) {       // 传引用版交换（另两版见示例6）
+    int t = x; x = y; y = t;
+}
+
+void bubbleSort(int a[], int n) {    // a[] 本质是指针：改的就是 main 的数组
+    for (int i = 0; i &lt; n - 1; ++i) {         // 最多 n-1 轮
+        bool swapped = false;
+        for (int j = 0; j &lt; n - 1 - i; ++j) { // 尾部已就位的不用再比
+            if (a[j] &gt; a[j + 1]) {
+                swapRef(a[j], a[j + 1]);      // 相邻逆序 → 交换
+                swapped = true;
+            }
+        }
+        if (!swapped) break;                  // 一轮没换 = 已经有序
+    }
+}
+
+int main() {
+    int a[1000];
+    int n;
+    cin &gt;&gt; n;
+    for (int i = 0; i &lt; n; ++i) cin &gt;&gt; a[i];
+    bubbleSort(a, n);                // 数组名自动退化成指针传进去
+    for (int i = 0; i &lt; n; ++i) {
+        cout &lt;&lt; a[i];
+        if (i &lt; n - 1) cout &lt;&lt; " ";
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 交互示例（输入 5 / 5 2 4 1 3）</div>
+      <pre><code class="output-text">1 2 3 4 5</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>逐行解释</h4>
+      <ul>
+        <li><b>思想</b>：从头到尾两两比较相邻元素，逆序就交换——每一轮把当前最大的数「冒泡」沉到末尾。第 i 轮结束后，<b>末尾 i 个元素必然就位</b>。</li>
+        <li><b>第10行</b>：内层边界 <code>j &lt; n - 1 - i</code> 两层意思——<code>-1</code> 保证 <code>a[j+1]</code> 不越界；<code>-i</code> 跳过末尾已就位的 i 个元素。</li>
+        <li><b>第13行</b>：<code>swapRef(a[j], a[j+1])</code>——传引用直接交换数组本尊；换成 <code>swapByPtr(&amp;a[j], &amp;a[j+1])</code> 效果相同（示例6 的两种可行写法都在这落地了）。</li>
+        <li><b>第17行</b>：<code>swapped</code> 标志——某一轮一次都没换说明已有序，提前收工。对已有序的输入只扫一遍，这就是冒泡「最好 O(n)」的来源。</li>
+        <li><b>第26行</b>：<code>bubbleSort(a, n)</code>——数组名退化成指针，函数里交换的就是 main 的数组；<b>传值可做不到这一点</b>（示例6 的教训）。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>考点与延伸</h4>
+      <ul>
+        <li><b>稳定</b>：比较用严格大于，相等的元素不交换。</li>
+        <li>常考：手算「第 k 轮结束后数组是什么样」——记住每轮末尾多一个就位元素，按规则逐轮推。</li>
+        <li>排序专题的完整版本（含希尔/快排/归并/堆排）见<a href="sorting.html">排序算法专题</a>。</li>
+      </ul>
+    </div>
+    <script type="application/json" class="ex-steps">{ "steps": [
+      { "line": 24, "vars": { "n": "5" }, "out": "", "note": "读入 n = 5" },
+      { "line": 25, "vars": { "n": "5", "a[]": "5 2 4 1 3" }, "out": "", "note": "数组读入完成：5 2 4 1 3" },
+      { "line": 26, "vars": { "n": "5", "a[]": "5 2 4 1 3" }, "out": "", "note": "调用 bubbleSort(a, 5)：a 退化成指针进函数" },
+      { "line": 12, "vars": { "i": "0", "j": "0", "a[]": "5 2 4 1 3" }, "cmp": [0, 1], "out": "", "note": "第 1 轮 j=0：5 > 2 成立，交换" },
+      { "line": 13, "vars": { "i": "0", "j": "0", "a[]": "2 5 4 1 3" }, "cmp": [0, 1], "out": "", "note": "交换后：2 5 4 1 3" },
+      { "line": 12, "vars": { "i": "0", "j": "1", "a[]": "2 5 4 1 3" }, "cmp": [1, 2], "out": "", "note": "j=1：5 > 4 成立，交换" },
+      { "line": 13, "vars": { "i": "0", "j": "1", "a[]": "2 4 5 1 3" }, "cmp": [1, 2], "out": "", "note": "2 4 5 1 3" },
+      { "line": 12, "vars": { "i": "0", "j": "2", "a[]": "2 4 5 1 3" }, "cmp": [2, 3], "out": "", "note": "j=2：5 > 1 成立，交换" },
+      { "line": 13, "vars": { "i": "0", "j": "2", "a[]": "2 4 1 5 3" }, "cmp": [2, 3], "out": "", "note": "2 4 1 5 3" },
+      { "line": 12, "vars": { "i": "0", "j": "3", "a[]": "2 4 1 5 3" }, "cmp": [3, 4], "out": "", "note": "j=3：5 > 3 成立，交换——本轮最大值 5 一路沉底" },
+      { "line": 17, "vars": { "i": "0", "a[]": "2 4 1 3 5" }, "out": "", "note": "第 1 轮结束：尾部 1 个元素就位；swapped 为 true，不 break" },
+      { "line": 9, "vars": { "i": "1", "a[]": "2 4 1 3 5" }, "out": "", "note": "第 2 轮（内层只比到 j=2）：4>1、4>3 各换一次 → 2 1 3 4 5" },
+      { "line": 13, "vars": { "i": "1", "a[]": "2 1 3 4 5" }, "cmp": [0, 1], "out": "", "note": "第 2 轮结束：尾部 2 个就位" },
+      { "line": 9, "vars": { "i": "2", "a[]": "2 1 3 4 5" }, "out": "", "note": "第 3 轮：2>1 换一次 → 1 2 3 4 5" },
+      { "line": 17, "vars": { "i": "2", "a[]": "1 2 3 4 5" }, "out": "", "note": "第 4 轮一次交换都没有 → swapped=false，break 提前结束" },
+      { "line": 28, "vars": { "a[]": "1 2 3 4 5" }, "out": "1 2 3 4 5", "note": "回到 main 输出：行末无尾巴空格" }
+    ] }</script>
+  </article>
+
+  <h3>7-2 选择排序：先找最小，延迟交换</h3>
+  <article class="example-card" id="cls2-ex-12">
+    <div class="ex-head">
+      <h3 class="ex-title">示例12：选择排序（完整 OJ 程序）</h3>
+      <div class="ex-meta"><span class="tag">知识点：选择 / 记下标</span><span class="tag amber">高频考点</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+void selectionSort(int a[], int n) {
+    for (int i = 0; i &lt; n - 1; ++i) {
+        int minIdx = i;                       // 先假设 a[i] 就是未排序区的最小
+        for (int j = i + 1; j &lt; n; ++j) {
+            if (a[j] &lt; a[minIdx]) minIdx = j; // 只记下标，不急着换
+        }
+        if (minIdx != i) {                    // 整轮只换这一次
+            int t = a[i]; a[i] = a[minIdx]; a[minIdx] = t;
+        }
+    }
+}
+
+int main() {
+    int a[1000];
+    int n;
+    cin &gt;&gt; n;
+    for (int i = 0; i &lt; n; ++i) cin &gt;&gt; a[i];
+    selectionSort(a, n);
+    for (int i = 0; i &lt; n; ++i) {
+        cout &lt;&lt; a[i];
+        if (i &lt; n - 1) cout &lt;&lt; " ";
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 交互示例（输入 5 / 4 1 3 5 2）</div>
+      <pre><code class="output-text">1 2 3 4 5</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>逐行解释</h4>
+      <ul>
+        <li><b>思想</b>：每一轮从「未排序区间」里<b>选出最小值</b>，与区间开头交换。第 i 轮结束后，<b>前 i 个元素必然就位</b>。</li>
+        <li><b>第6行</b>：<code>minIdx</code> 记的是「目前见过的最小值的<b>下标</b>」，不是值——交换要用下标定位。这是「选择」的全部精髓：<b>延迟交换</b>。</li>
+        <li><b>第7~8行</b>：扫描区间 <code>a[i+1..n-1]</code>，只更新下标；<b>第10~11行</b>整轮结束后才交换一次——交换次数最多 n−1 次，是三个 O(n²) 排序里最少的。</li>
+        <li><b>和冒泡的对照</b>：冒泡「相邻比、随时换」，选择「先记住、最后换」。变量 <code>minIdx</code> 一个新角色，把两者分开。</li>
+      </ul>
+    </div>
+    <div class="ub-warning"><b>选择排序不稳定</b>（常考陷阱）：长距离交换会跨越相等元素。{3<sub>a</sub>, 3<sub>b</sub>, 1} 第 1 轮把 1 换到开头 → {1, 3<sub>b</sub>, 3<sub>a</sub>}，两个 3 的次序反了。稳定性口诀「插冒归稳定，选希堆快不稳」见<a href="sorting.html#sort-compare">排序专题 · 对比总表</a>。</div>
+    <div class="ex-variants">
+      <h4>考点与延伸</h4>
+      <ul>
+        <li>比较次数与输入无关，固定 1+2+…+(n−1) = n(n−1)/2 次——<b>没有最好最坏之分</b>，一律 O(n²)。</li>
+        <li>手算题：给 {4, 1, 3, 5, 2} 问第 1 轮后的数组 → 只有 a[0] 就位，其余顺序未定。</li>
+      </ul>
+    </div>
+    <script type="application/json" class="ex-steps">{ "steps": [
+      { "line": 19, "vars": { "n": "5" }, "out": "", "note": "读入 n = 5" },
+      { "line": 20, "vars": { "n": "5", "a[]": "4 1 3 5 2" }, "out": "", "note": "数组：4 1 3 5 2" },
+      { "line": 21, "vars": { "n": "5", "a[]": "4 1 3 5 2" }, "out": "", "note": "调用 selectionSort(a, 5)" },
+      { "line": 6, "vars": { "i": "0", "minIdx": "0", "a[]": "4 1 3 5 2" }, "out": "", "note": "i=0：先假设开头最小，minIdx = 0" },
+      { "line": 8, "vars": { "i": "0", "minIdx": "1", "a[]": "4 1 3 5 2" }, "cmp": [0, 1], "out": "", "note": "j=1：1 < 4 → minIdx 更新为 1（j=2 的 3、j=3 的 5 都不更小）" },
+      { "line": 8, "vars": { "i": "0", "minIdx": "4", "a[]": "4 1 3 5 2" }, "cmp": [1, 4], "out": "", "note": "j=4：2 < 3 → minIdx 更新为 4" },
+      { "line": 11, "vars": { "i": "0", "a[]": "1 4 3 5 2" }, "out": "", "note": "整轮扫完才换：a[0]↔a[4]，最小值 1 就位" },
+      { "line": 11, "vars": { "i": "1", "a[]": "1 2 3 5 4" }, "out": "", "note": "i=1：a[2..4] 里最小是 2（下标 4），交换 → 1 2 3 5 4" },
+      { "line": 6, "vars": { "i": "2", "minIdx": "2", "a[]": "1 2 3 5 4" }, "out": "", "note": "i=2：剩下的最小就是 a[2]=3 自己，minIdx==i，不交换" },
+      { "line": 11, "vars": { "i": "3", "a[]": "1 2 3 4 5" }, "out": "", "note": "i=3：4 < 5，交换 a[3]↔a[4]——排序完成" },
+      { "line": 26, "vars": { "a[]": "1 2 3 4 5" }, "out": "1 2 3 4 5", "note": "输出结果" }
+    ] }</script>
+  </article>
+
+  <h3>7-3 插入排序：摸牌，挖坑，落座</h3>
+  <article class="example-card" id="cls2-ex-13">
+    <div class="ex-head">
+      <h3 class="ex-title">示例13：插入排序（完整 OJ 程序）</h3>
+      <div class="ex-meta"><span class="tag">知识点：插入 / while</span><span class="tag amber">高频考点</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+void insertionSort(int a[], int n) {
+    for (int i = 1; i &lt; n; ++i) {        // 前缀 a[0..i-1] 已有序
+        int key = a[i];                  // 新摸的牌
+        int j = i - 1;
+        while (j &gt;= 0 &amp;&amp; a[j] &gt; key) {   // 比 key 大的往右挪
+            a[j + 1] = a[j];
+            --j;
+        }
+        a[j + 1] = key;                  // 落座
+    }
+}
+
+int main() {
+    int a[1000];
+    int n;
+    cin &gt;&gt; n;
+    for (int i = 0; i &lt; n; ++i) cin &gt;&gt; a[i];
+    insertionSort(a, n);
+    for (int i = 0; i &lt; n; ++i) {
+        cout &lt;&lt; a[i];
+        if (i &lt; n - 1) cout &lt;&lt; " ";
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 交互示例（输入 5 / 3 5 1 4 2）</div>
+      <pre><code class="output-text">1 2 3 4 5</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>逐行解释</h4>
+      <ul>
+        <li><b>思想</b>：像整理手里的扑克牌——每次摸一张新牌（<code>key</code>），从右往左把比它大的牌<b>依次右移</b>，把它插进正确位置。始终保证<b>前缀 a[0..i-1] 有序</b>。</li>
+        <li><b>第6行</b>：先把 <code>a[i]</code> 存进 <code>key</code>——右移是<b>覆盖赋值</b>（<code>a[j+1] = a[j]</code>），不先存 key 就会被覆盖丢掉。这里同时省掉了交换：挪动比交换少一半写入。</li>
+        <li><b>第8行</b>：while 条件 <code>j &gt;= 0 &amp;&amp; a[j] &gt; key</code>——<b>两个条件的顺序不能反</b>：先判 <code>a[j]</code> 再判 <code>j &gt;= 0</code> 会先越界（短路求值救了写对顺序的人）。</li>
+        <li><b>第12行</b>：循环停下时 j 停在「第一个不大于 key 的位置」，key 落座 <code>j + 1</code>。j 可能一路减到 −1（比谁都小，插到开头）——所以条件里必须有 <code>j &gt;= 0</code>。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>考点与延伸</h4>
+      <ul>
+        <li><b>稳定</b>：右移条件是严格大于，相等的牌不越过。</li>
+        <li><b>基本有序时飞快</b>：内层 while 几乎不挪元素，最好 O(n)——希尔排序就是从这里加速它的（<a href="sorting.html">排序专题 · 希尔</a>）。</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="example-card" id="cls2-ex-14">
+    <div class="ex-head">
+      <h3 class="ex-title">练习：把插入排序的内层循环拼回正确顺序</h3>
+      <div class="ex-meta"><span class="tag purple">互动练习</span></div>
+    </div>
+    <p>下面 7 行是插入排序的内层核心（i 那一轮），顺序被打乱了。拖动（或用 ↑↓ 按钮）还原成「存 key → 定起点 → 边比边挪 → 落座」的正确结构：</p>
+    <div class="widget-parsons"><script type="application/json" class="parsons-data">{ "title": "拼回插入排序的内层",
+      "items": [
+      "int key = a[i];",
+      "int j = i - 1;",
+      "while (j >= 0 && a[j] > key) {",
+      "a[j + 1] = a[j];",
+      "--j;",
+      "}",
+      "a[j + 1] = key;"
+      ], "hint": "先存 key（右移会覆盖 a[i] 原值）；j 从 i-1 往左扫；比 key 大的右移一格；停下后 j+1 就是 key 的座位。",
+    "explain": "先存 key 是因为 a[j+1]=a[j] 是覆盖赋值，会把 a[i] 的原值冲掉；while 两个条件的顺序不能反（先判 a[j] 会越界）；循环结束时 a[j] <= key，key 落在 j+1。对照示例13逐行核对。" }</script></div>
+  </article>
+
+  <h3>7-4 三部曲对比：一张表定乾坤</h3>
+  <div class="tbl-scroll">
+  <table class="data-table">
+    <tr><th>算法</th><th>一轮之后的确定结论</th><th>稳定性</th><th>最好情形</th><th>关键动作</th></tr>
+    <tr><td>冒泡</td><td>尾部多 1 个就位</td><td>稳定</td><td>O(n)（已有序，提前退出）</td><td>相邻比较 + 随时交换</td></tr>
+    <tr><td>选择</td><td>头部多 1 个就位</td><td><b>不稳定</b></td><td>O(n²)（比较次数固定）</td><td>记下标 + 延迟交换</td></tr>
+    <tr><td>插入</td><td>前缀有序区 +1</td><td>稳定</td><td>O(n)（基本有序）</td><td>挖坑右移 + 落座</td></tr>
+  </table>
+  </div>
+  <div class="keypoint"><b>三部曲口诀：</b>冒泡<b>沉底</b>（尾部就位）、选择<b>就位</b>（头部就位）、插入<b>有序</b>（前缀扩张）。手算题按这个口诀逐轮推演，永远不会乱。</div>
+  <div class="note"><b>给第 9 节埋个伏笔：</b>冒泡的每一次交换，恰好消灭一个「逆序对」（前大后小的二元组）——所以<b>冒泡的交换总次数 = 逆序对总数</b>。这个联系马上会在拔尖作业里变现。</div>
+
+  <!-- ================= 8. 排序演示工作台 ================= -->
+  <h2>8. 课堂演示：排序工作台</h2>
+  <p>纸上得来终觉浅——下面这块面板就是第 7 节三个算法的<b>手工执行现场</b>：6 张卡片是一个长度为 6 的数组。投影时打开右上角「🖥 投屏」，请同学口述算法步骤、另一位同学上台操作，全班盯着屏幕判断每一步对不对。</p>
+  <div class="widget-sortsandbox"><script type="application/json" class="sandbox-data">{ "values": [7, 2, 9, 4, 1, 6] }</script></div>
+  <div class="note"><b>演示脚本（每个算法约 2 分钟）：</b>① <b>冒泡</b>：从 a[0] 起相邻比较，逆序就拖卡片交换；每轮结束用<b>提示框</b>框住尾部已就位的区间，口述「这一轮谁沉底了」。② <b>选择</b>：先用<b>箭头</b>标 <code>min</code> 在未排序区扫一遍（只挪箭头不动卡片！），找到最小后一次性交换到区间开头——亲手体会「延迟交换」。③ <b>插入</b>：提示框先框住 a[0] 作「有序前缀」，每轮把下一张卡片用<b>插入平移</b>（拖到两张卡边缘）放进前缀，直观感受「挖坑右移」。做错没关系，<b>重置</b>一键重来；双击卡片还能换一组数据演示。</div>
+  <p class="small muted">这个工作台与<a href="sorting.html#sort-sandbox">排序算法专题 · 第 5 节</a>是同一套面板（那边放在七种排序的讲解之间）；页面上的标注（框、箭头）只存在于当次打开，刷新即清空。</p>
+
+  <!-- ================= 9. 拔尖作业 ================= -->
+  <h2>9. 拔尖作业：逆序对统计</h2>
+  <p>上面三部曲是「保底题」——所有人必须写熟。这道作业是给学有余力的同学的<b>拔尖题</b>：它把排序从「把数组排好」升级成「用排序的思想去计数」，三层解法一层比一层深。下周五前提交到课堂群，<b>写出任意一层并通过样例即合格</b>；写出归并计数层的同学课上加餐。</p>
+
+  <section class="card">
+    <h2 style="margin-top:0">题目：数一数有多少个「逆序对」</h2>
+    <p>对数组 a，若下标满足 <b>i &lt; j 且 a[i] &gt; a[j]</b>，就称 (i, j) 是一个<b>逆序对</b>。直觉：它衡量数组「有多乱」——排好序的数组逆序对为 0，倒序数组逆序对最多。</p>
+    <table class="data-table">
+      <tr><th style="width:90px">输入</th><td>第一行一个整数 n（1 ≤ n ≤ 1000）；第二行 n 个整数，绝对值不超过 10<sup>9</sup>。</td></tr>
+      <tr><th>输出</th><td>一个整数：逆序对的个数。</td></tr>
+      <tr><th>样例</th><td>输入 <code>5</code> 与 <code>3 1 4 1 5</code> → 输出 <code>3</code>。三对分别是 (1,2)、(1,4)、(3,4)——即 3&gt;1、3&gt;1、4&gt;1（下标从 1 数起便于口述）。</td></tr>
+    </table>
+    <p class="small muted">提示：n ≤ 1000 时 O(n²) 完全够用；想冲附加分就接着往下看第三层。考点：变量、数组、函数、循环、排序思想——全在这道题里汇合。</p>
+  </section>
+
+  <h3>9-1 第一层：暴力枚举（基准解法，O(n²)）</h3>
+  <article class="example-card" id="cls2-ex-15">
+    <div class="ex-head">
+      <h3 class="ex-title">示例14：暴力枚举所有二元组</h3>
+      <div class="ex-meta"><span class="tag">知识点：双重循环</span><span class="tag green">合格线</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a[1005];
+    int n;
+    cin &gt;&gt; n;
+    long long cnt = 0;               // 计数直接用 long long（见 9-3 的教训）
+    for (int i = 0; i &lt; n; ++i) cin &gt;&gt; a[i];
+    for (int i = 0; i &lt; n; ++i) {
+        for (int j = i + 1; j &lt; n; ++j) {   // 保证 i < j，只查右边的
+            if (a[i] &gt; a[j]) cnt++;  // 逐对检查：前大后小
+        }
+    }
+    cout &lt;&lt; cnt &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 交互示例（输入 5 / 3 1 4 1 5）</div>
+      <pre><code class="output-text">3</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>思路与复杂度</h4>
+      <ul>
+        <li>所有 (i, j) 组合共 n(n−1)/2 个——外层 i 定住，内层 j 只扫 i 右边（<code>j = i + 1</code> 起步，天然满足 i &lt; j，不重不漏）。</li>
+        <li><b>n = 1000 → 约 5×10⁵ 次比较</b>，毫秒级完成，本题数据范围下稳过。这是「先拿分」的基准解法：<b>正确、简单、够快，就交它。</b></li>
+        <li>内层从 <code>i + 1</code> 起而不是 0 起——从 0 起会把每一对查两遍（(i,j) 和 (j,i)），计数翻倍。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>考点与延伸</h4>
+      <ul>
+        <li>「枚举所有二元组」是 OJ 常见套路（找两数之和、最长平台……同款框架）。</li>
+        <li>n 到 10⁵ 时这套循环是 5×10⁹ 次——判题器直接 TLE。怎么加速？先看第二层。</li>
+      </ul>
+    </div>
+  </article>
+
+  <h3>9-2 第二层：冒泡计数（把第 7 节的伏笔变现）</h3>
+  <article class="example-card" id="cls2-ex-16">
+    <div class="ex-head">
+      <h3 class="ex-title">示例15：冒泡排序的交换次数 = 逆序对数</h3>
+      <div class="ex-meta"><span class="tag">知识点：排序思想 / 引用参数</span><span class="tag amber">作业推荐写法</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+void bubbleCount(int a[], int n, long long&amp; cnt) {  // cnt 按引用带回
+    for (int i = 0; i &lt; n - 1; ++i) {
+        bool swapped = false;
+        for (int j = 0; j &lt; n - 1 - i; ++j) {
+            if (a[j] &gt; a[j + 1]) {
+                int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t;
+                cnt++;               // 每交换一次 = 恰好消灭一个逆序对
+                swapped = true;
+            }
+        }
+        if (!swapped) break;
+    }
+}
+
+int main() {
+    int a[1005];
+    int n;
+    cin &gt;&gt; n;
+    long long cnt = 0;
+    for (int i = 0; i &lt; n; ++i) cin &gt;&gt; a[i];
+    bubbleCount(a, n, cnt);          // 传引用：函数里的 cnt++ 就是 main 的 cnt++
+    cout &lt;&lt; cnt &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 交互示例（输入 5 / 3 1 4 1 5）</div>
+      <pre><code class="output-text">3</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>为什么交换次数恰好等于逆序对数</h4>
+      <ul>
+        <li><b>每交换一次恰好减 1</b>：冒泡交换的是<b>相邻</b>的一对 (a[j], a[j+1])，且只在 a[j] &gt; a[j+1] 时换——这一换正好把这一对从「逆序」变「顺序」，其他任何对的相对关系都不变（相邻交换不跨过第三者）。所以逆序对总数恰好减 1。</li>
+        <li><b>终点是 0</b>：排序结束时数组有序、逆序对为 0——一路上减掉多少次，原来就有多少个逆序对。</li>
+        <li><b>两种写法同复杂度</b>：都是 O(n²)，冒泡计数不比暴力快——它的价值在<b>思想</b>：「排序过程本身就是一种统计」。</li>
+        <li><b>注意第4行</b>：<code>long long&amp; cnt</code>——引用参数把计数结果带回 main，正是示例6 传引用的实战应用。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>课堂追问</h4>
+      <ul>
+        <li>插入排序行吗？——行！内层 while 每次右移也恰好消灭一个逆序对，把 <code>cnt++</code> 加进 while 里即可（挪动次数 = 逆序对数）。</li>
+        <li>选择排序行吗？——<b>不行</b>：它一次交换跨越整个区间，一步消灭的逆序对不止一个，「交换次数 ≠ 逆序对数」。</li>
+      </ul>
+    </div>
+  </article>
+
+  <h3>9-3 第三层（拔尖）：归并排序计数（O(n log n)）</h3>
+  <p>数据范围若升到 <b>n ≤ 10⁵</b>，两层 O(n²) 解法都会 TLE——这才是本题真正「拔尖」的地方：用<b>归并排序</b>在排序顺手完成计数，整体 O(n log n)。核心观察只有一句话：<b>合并两个有序段时，若右段的某个数先于左段剩余的数被取走，说明它比左段剩下的全部都小——它一口气贡献了「左段剩余个数」个逆序对。</b></p>
+
+  <article class="example-card" id="cls2-ex-17">
+    <div class="ex-head">
+      <h3 class="ex-title">示例16：归并排序计数（本题完整答案）</h3>
+      <div class="ex-meta"><span class="tag">知识点：归并 / 分治</span><span class="tag red">拔尖附加</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int a[100005];
+long long tmp[100005];               // 全局大数组：开在全局更安全
+long long cnt = 0;
+
+void mergeCount(int lo, int mid, int hi) {
+    int i = lo, j = mid + 1, k = lo; // i 读左段、j 读右段、k 写 tmp
+    while (i &lt;= mid &amp;&amp; j &lt;= hi) {
+        if (a[i] &lt;= a[j]) {          // 相等取左段：不重不漏，还保稳定
+            tmp[k++] = a[i++];
+        } else {
+            cnt += mid - i + 1;      // 右段这个数，越过左段剩下的全部
+            tmp[k++] = a[j++];
+        }
+    }
+    while (i &lt;= mid) tmp[k++] = a[i++];   // 左段剩余直接搬
+    while (j &lt;= hi)  tmp[k++] = a[j++];   // 右段剩余直接搬
+    for (int t = lo; t &lt;= hi; ++t) a[t] = tmp[t];
+}
+
+void mergeSort(int lo, int hi) {
+    if (lo &gt;= hi) return;            // 0/1 个元素天然有序
+    int mid = lo + (hi - lo) / 2;
+    mergeSort(lo, mid);              // 左半排好（顺手计数）
+    mergeSort(mid + 1, hi);          // 右半排好
+    mergeCount(lo, mid, hi);         // 合并两个有序段
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    for (int i = 0; i &lt; n; ++i) cin &gt;&gt; a[i];
+    mergeSort(0, n - 1);
+    cout &lt;&lt; cnt &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 交互示例（输入 5 / 3 1 4 1 5）</div>
+      <pre><code class="output-text">3</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>完整思路（按这四步讲给同学听）</h4>
+      <ul>
+        <li><b>① 为什么「跨段」才计数</b>：逆序对 (i, j) 要么同段要么跨段。递归把数组切成两半后，<b>同段的逆序对交给两次递归去数</b>（子问题规模减半）；mergeCount 只负责数<b>跨段</b>的——这正是「分治」：大问题拆成同型小问题 + 一次合并。</li>
+        <li><b>② 为什么一次算一整批</b>：合并时两段<b>各自内部已经有序</b>。若 <code>a[i] &gt; a[j]</code>（右段的 a[j] 被取走），由于左段有序，<code>a[i..mid]</code> 全都 ≥ a[i] &gt; a[j]——它们与 a[j] 构成 <code>mid - i + 1</code> 个逆序对，<b>一口气全加上</b>，不用一对对查。这就是 O(n log n) 的来源：每个元素合并时只被「看」常数次。</li>
+        <li><b>③ 为什么相等取左段</b>：<code>a[i] == a[j]</code> 时取左段——相等不构成逆序对；取左段保证 a[j] 被「越过」的左段元素都<b>严格大于</b>它，不重不漏（顺手还保住了稳定性，和排序专题里归并的稳定性口径一致）。</li>
+        <li><b>④ 为什么用 long long</b>：n = 10⁵ 的完全倒序数组有 n(n−1)/2 ≈ 5×10⁹ 个逆序对，<b>远超 int 的 21 亿上限</b>——用 int 计数是未定义行为（溢出），答案变成随机数。这是本题<b>最隐蔽的坑</b>，也呼应「上机考试看清数据范围」的习惯。</li>
+        <li><b>遗留的精打细算</b>：<code>tmp</code> 开在全局而非函数内（局部大数组可能撑爆栈）；严格工程写法应按 <code>hi - lo + 1</code> 动态开——见<a href="sorting.html">排序专题 · 归并</a>的说明。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>考点与延伸</h4>
+      <ul>
+        <li>递归与分治的完整铺垫见<a href="chapters/ch04-functions.html#ch04-ex-11">第4章 示例11：递归调用栈</a>；归并排序本体见<a href="sorting.html">排序专题 · 归并</a>。</li>
+        <li>这道题就是经典 OJ 题「逆序对」的雏形；做过它，以后遇到「统计数组有多乱」类问题都会想起归并。</li>
+      </ul>
+    </div>
+    <script type="application/json" class="ex-steps">{ "steps": [
+      { "line": 33, "vars": { "n": "5", "a[]": "3 1 4 1 5", "cnt": "0" }, "out": "", "note": "读入：3 1 4 1 5，cnt 从 0 起步" },
+      { "line": 35, "vars": { "n": "5", "a[]": "3 1 4 1 5", "cnt": "0" }, "out": "", "note": "mergeSort(0, 4)：先递归把左半 [3,1,4] 排成 [1,3,4]，右半 [1,5] 天然有序" },
+      { "line": 8, "vars": { "lo": "0", "mid": "0", "hi": "1", "a[]": "3 1 4 1 5", "cnt": "0" }, "out": "", "note": "第一次合并 mergeCount(0, 0, 1)：左段 [3]，右段 [1]" },
+      { "line": 14, "vars": { "lo": "0", "mid": "0", "hi": "1", "a[]": "1 3 4 1 5", "cnt": "1" }, "cmp": [0, 1], "out": "", "note": "3 > 1：右段的 1 被取走，cnt += mid - i + 1 = 1——这批贡献 1 个逆序对" },
+      { "line": 28, "vars": { "lo": "0", "mid": "2", "hi": "4", "a[]": "1 3 4 1 5", "cnt": "1" }, "out": "", "note": "（快进）左半 [1,3,4] 排好、右半 [1,5] 就绪，进入最终合并 mergeCount(0, 2, 4)" },
+      { "line": 12, "vars": { "lo": "0", "mid": "2", "hi": "4", "a[]": "1 3 4 1 5", "cnt": "1" }, "cmp": [0, 3], "out": "", "note": "1 与 1 相等：取左段（不构成逆序对，不计数）" },
+      { "line": 14, "vars": { "lo": "0", "mid": "2", "hi": "4", "a[]": "1 1 3 4 5", "cnt": "3" }, "cmp": [1, 3], "out": "", "note": "3 > 1：cnt += mid - i + 1 = 2-1+1 = 2——左段剩下的 3、4 与右段这个 1 各构成一对" },
+      { "line": 36, "vars": { "n": "5", "a[]": "1 1 3 4 5", "cnt": "3" }, "out": "3", "note": "递归全部结束：输出 cnt = 3，与暴力版一致" }
+    ] }</script>
+  </article>
+
+  <h3>9-4 提交前的自查清单</h3>
+  <div class="keypoint"><b>OJ 提交前 6 问：</b>① 输出有没有多余的提示语或行末尾巴？② 数据范围看清了吗——<b>该用 long long 了吗</b>？③ n = 1、全相同、最大规模这三种边界试过了吗？④ 是「多组输入」还是「只有一组」？⑤ 数组按题目上限开了吗、下标有没有 <code>= n</code> 越界？⑥ 提交前把<b>样例</b>在脑子里跑一遍了吗？——样例过了才提交，WA 两次就回头重读题面。</div>
+  <div class="note"><b>作业评分口径：</b>三层解法任选一层提交，通过样例即合格；两层 O(n²) 都值满分——第三层是<b>附加挑战</b>，不强制。写完别忘了在课堂上对照示例16 的逐步执行自查一遍计数逻辑。</div>
+
+  <!-- ================= 10. 随堂测验 ================= -->
+  <section class="quiz" data-source="cls-20261205">
+    <script type="application/json" class="quiz-data">{ "title": "随堂测验：上机考试专题（伯苓学院）",
+      "questions": [
+        { "type": "mcq", "q": "程序里顺手加了一句 <code>cout &lt;&lt; \"请输入两个数：\";</code> 再输出答案，OJ 判题结果是？",
+          "options": ["AC（判题器忽略提示语）", "WA（输出和标准答案不一致）", "TLE", "CE"], "answer": 1,
+          "explain": "判题器把你的输出与标准答案逐字符比对，多出来的提示语就是不一致。上机模式：只打印答案本身。" },
+        { "type": "mcq", "q": "<code>while (cin &gt;&gt; a &gt;&gt; b)</code> 这类 EOF 版多组输入，循环何时结束？",
+          "options": ["读完恰好 100 组后", "a == b 时", "读到文件末尾（没有更多数据）或遇到非法输入", "永远不会结束"], "answer": 2,
+          "explain": "cin 表达式本身的值就是流状态：读成功为真，文件结束/非法输入变假，循环自动停——不需要你数组数。" },
+        { "type": "mcq", "q": "调用 <code>swapByValue(a, b)</code>（传值版交换）后，main 里 a、b 的值？",
+          "options": ["成功交换", "保持不变（函数换的是两份副本）", "编译错误", "变成随机值"], "answer": 1,
+          "explain": "传值复印实参，函数内交换的是副本，返回后副本销毁。要改本尊必须传指针或传引用。" },
+        { "type": "mcq", "q": "与 <code>void f(int a[], int n)</code> 完全等价的函数签名是？",
+          "options": ["void f(int* a, int n)", "void f(int&amp; a, int n)", "void f(int a, int n)", "void f(int a[], int&amp; n)"], "answer": 0,
+          "explain": "数组形参本质就是指针，int a[]、int a[100]、int* a 三种写法等价；所以函数内 sizeof(a) 是指针大小，必须另传 n。" },
+        { "type": "tf", "q": "把数组名 a 传给函数时，它自动退化为指向首元素 a[0] 的指针。",
+          "answer": true,
+          "explain": "a[i] 的本质是 *(a+i)：从首地址前进 i 个元素再解引用。这也是排序函数能直接改 main 数组的原因。" },
+        { "type": "mcq", "q": "按示例10的写法（i、j 都从 1 开始），打印 n 行 m 列乘法表的两层条件是？",
+          "options": ["外层 i &lt;= n，内层 j &lt;= m", "外层 i &lt;= m，内层 j &lt;= n", "外层 i &lt;= n，内层 i &lt;= m", "两层都用 i &lt;= n"], "answer": 0,
+          "explain": "外层管行（1..n），内层管列（1..m）；内层的循环变量必须是独立的 j——两层用同一个 i 会乱套。" },
+        { "type": "mcq", "q": "对 {5, 2, 4, 1, 3} 从左到右做<b>一轮冒泡</b>（大数右沉）之后，数组是？",
+          "options": ["{2, 4, 1, 3, 5}", "{1, 4, 3, 5, 2}", "{2, 5, 4, 1, 3}", "{1, 2, 3, 4, 5}"], "answer": 0,
+          "explain": "5 一路和 2、4、1、3 交换沉底：{2,4,1,3,5}。只有最大值就位，其余顺序未定——这正是手算题的考点。" },
+        { "type": "mcq", "q": "对 {4, 1, 3, 5, 2} 做<b>一轮选择排序</b>（i=0）之后，数组是？",
+          "options": ["{1, 4, 3, 5, 2}", "{1, 2, 3, 4, 5}", "{4, 1, 3, 2, 5}", "{2, 1, 3, 5, 4}"], "answer": 0,
+          "explain": "第 1 轮在 a[1..4] 找到最小值 1（下标 1），与 a[0] 交换 → {1,4,3,5,2}。选择排序每轮头部就位一个，其余不动。" },
+        { "type": "mfill", "q": "补全插入排序的内层（两个空按顺序对应）：",
+          "code": "while (j >= 0 && a[j] > ____) {\n    a[j + 1] = a[j];\n    --j;\n}\na[____] = key;",
+          "blanks": [
+            { "answer": ["key"] },
+            { "answer": ["j + 1", "j+1"] }
+          ],
+          "explain": "比 key 大的往右挪；循环停下时 j 停在第一个不大于 key 的位置，key 落座 a[j+1]。j 可能减到 -1，所以 j >= 0 必须写在 a[j] 之前。" },
+        { "type": "tf", "q": "冒泡排序（相邻比较、逆序交换）的交换总次数恰好等于数组的逆序对数量。",
+          "answer": true,
+          "explain": "每次交换的都是相邻的逆序对，恰好消灭一个逆序对且不影响其他对的相对关系；排序结束时逆序对为 0——减掉多少次原来就有多少个。" },
+        { "type": "mcq", "q": "归并计数中合并两段时，右段的 a[j] 被取走（a[i] &gt; a[j]），此刻应把逆序对数增加？",
+          "options": ["1", "i - lo + 1", "mid - i + 1", "mid - lo + 1"], "answer": 2,
+          "explain": "左段有序且 a[i..mid] 全部 ≥ a[i] &gt; a[j]，它们与 a[j] 各成一对：mid - i + 1 个。相等取左段保证不重不漏。" },
+        { "type": "mcq", "q": "n = 10⁵ 的倒序数组约有 5×10⁹ 个逆序对，用 int 变量计数会发生什么？",
+          "options": ["刚好够用", "溢出——未定义行为，答案不可信，必须 long long", "编译错误", "OJ 会自动换成 long long"], "answer": 1,
+          "explain": "int 上限约 21 亿，5×10⁹ 远超它；溢出是未定义行为。看清数据范围、该上 long long 就上，是上机考试的基本功。" }
+      ] }</script>
+  </section>
+
+  <!-- ================= 11. 课堂小结 ================= -->
+  <h2>课堂小结</h2>
+  <div class="keypoint">一条主线贯穿全课：<b>OJ 只认输出</b>（模板 + 无提示语 + 行末无尾巴）→ <b>三种多组输入</b>（固定组数 / while(t--) / EOF）→ <b>变量与数组是地基</b>（a[i] 的本质是 *(a+i)，数组传参即指针）→ <b>swap 三版看懂参数传递</b>（传值复印、传指针带地址、传引用起别名）→ <b>n×m 乘法表</b>（外层管行、内层管列，两个 9 换成 n、m 就是变通）→ <b>排序三部曲</b>（冒泡沉底、选择就位、插入有序）→ <b>工作台手动演</b>（框住已就位、箭头标下标）→ <b>拔尖作业：逆序对三层</b>（暴力 O(n²) 保底、冒泡计数变现伏笔、归并计数 O(n log n) 冲刺，long long 是隐藏坑）。考前把这页的每段代码都「逐步执行」一遍，再上工作台亲手排一次——上机考试的分数就藏在手熟里。</div>
+
+  <p>本页归属：<a href="classroom.html">← 返回蔡蔡的小课堂（往期课堂列表）</a> &nbsp;·&nbsp; 深入排序请继续：<a href="sorting.html">排序算法专题</a>。</p>
+
+  </main>
+
+<script src="assets/js/highlight.js"></script>
+<script src="assets/js/toc.js"></script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/quiz.js"></script>
+<script src="assets/js/interactive.js"></script>
+<script src="assets/js/sorting-sandbox.js"></script>
+<script src="assets/js/teacher.js"></script>
+<script src="assets/js/mastery.js"></script>
+<script src="assets/js/present.js"></script>
+<script src="assets/js/glossary-data.js"></script>
+<script src="assets/js/glossary.js"></script>
+<script src="assets/js/page-toc.js"></script>
+</body>
+</html>
