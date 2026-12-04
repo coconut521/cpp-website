@@ -133,7 +133,7 @@ v2 pages reuse the original chapter/special content and load a v2 layer after th
 | Presentation | `present.js` groups `main.container` direct children at `h2` / `.section-head` boundaries; v2 skips `.v2-rail`; `Esc` exits |
 | Glossary | `glossary.js` wraps the first occurrence of each term per page; longest-first matching; ASCII aliases use word boundaries |
 | Classic page TOC | `page-toc.js` collects `h2` headings and shows a left-edge tab on wide screens; hidden on v2 chapter/special pages |
-| Stepper | `interactive.js` supports line highlight, variable table, console, auto-play/speed, call stack (`step.stack`) and bars (`vars["a[]"]`, `cmp`, `pivot`) |
+| Stepper | `interactive.js` supports line highlight, variable table, console, auto-play/speed, call stack (`step.stack`), bars (`vars["a[]"]`, `cmp`, `pivot`) and a board panel (`step.board`: `{ n, queens, row, try, hit, done }`, used by the N-queens card) |
 | Parsons | `.widget-parsons` + `script.parsons-data`; two-column pool/target; drag or arrow buttons; first wrong line is reported |
 | Sorting sandbox | `.widget-sortsandbox` + optional `script.sandbox-data` (`{ "values": [...] }`); drag cards to swap or insert-shift, double-click edits values, draggable/resizable boxes highlight covered cards, arrows snap to slots; geometry stored in rem units so it tracks root font-size (presentation mode). Lives on `sorting.html#sort-sandbox` and in the 2026-12-05 lecture page |
 | Multi-blank quiz | `mfill` questions: `code` with `____` holes plus `blanks[]`; validator checks the count |

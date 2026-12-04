@@ -526,6 +526,38 @@ body.exam-open { overflow: hidden; }
 .stk-frame.stk-top { border-left-color: var(--primary); background: var(--primary-soft); font-weight: 700; }
 .stepper-bars { grid-column: 1 / -1; padding: 12px 14px 6px; background: var(--surface); border-top: 1px solid var(--border); }
 .stepper-bars canvas { width: 100%; height: 150px; display: block; }
+/* 逐步执行器增强：棋盘面板（step.board：n 皇后等「在格子上搜索」的问题） */
+.stepper-board { padding: 10px 14px; background: var(--surface); border-left: 1px solid var(--border); overflow-x: auto; }
+.stepper-board h5 { margin: 0 0 6px; font-size: .82rem; color: var(--text-muted); text-transform: none; }
+.stepper.has-board:not(.has-stack) .stepper-grid { grid-template-columns: auto 1fr; }
+.stepper.has-board.has-stack .stepper-grid { grid-template-columns: auto 1fr 1fr; }
+.qb { display: grid; gap: 2px; width: max-content; }
+.qb-label {
+  min-width: 34px; height: 18px; display: grid; place-items: center;
+  font-family: var(--font-mono); font-size: .72rem; color: var(--text-muted);
+}
+.qb-rowlab.qb-cur { color: var(--primary); font-weight: 700; }
+.qb-cell {
+  width: 34px; height: 34px; display: grid; place-items: center;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font-size: 1.25rem; line-height: 1;
+}
+/* 状态类都写成 .qb-cell.xx：v2.css 里有后加载的 .qb-cell { background / color }，单类选择器会被它盖掉 */
+.qb-cell.qb-atk { background: repeating-linear-gradient(135deg, transparent 0 5px, var(--danger-soft) 5px 7px); }
+.qb-cell.qb-q { font-size: 1.5rem; }
+.qb-cell.qb-ok { box-shadow: inset 0 0 0 3px var(--accent); background: var(--accent-soft); }
+.qb-cell.qb-ok:not(.qb-q) { color: var(--accent); }
+.qb-cell.qb-bad { box-shadow: inset 0 0 0 3px var(--danger); background: var(--danger-soft); color: var(--danger); font-weight: 700; }
+.qb-cell.qb-hit { box-shadow: inset 0 0 0 3px var(--danger); color: var(--danger); }
+.qb-done .qb-cell.qb-q { box-shadow: inset 0 0 0 3px var(--accent); background: var(--accent-soft); }
+.qb-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: .76rem; color: var(--text-muted); }
+.qb-legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.qb-sw { display: inline-block; width: 14px; height: 14px; border: 1px solid var(--border); background: var(--surface); }
+.qb-sw.qb-q { display: inline-grid; place-items: center; font-size: .78rem; font-style: normal; color: var(--text); }
+.qb-sw.qb-q::before { content: "♛"; }
+.qb-sw.qb-atk { background: repeating-linear-gradient(135deg, transparent 0 3px, var(--danger-soft) 3px 4.5px); }
+.qb-sw.qb-ok { box-shadow: inset 0 0 0 2px var(--accent); background: var(--accent-soft); }
+.qb-sw.qb-bad { box-shadow: inset 0 0 0 2px var(--danger); background: var(--danger-soft); }
 
 /* ---------- 内存可视化 ---------- */
 .memviz { margin: 12px 0; overflow-x: auto; }
@@ -899,7 +931,8 @@ body.teacher-show-answers .quiz-teacher-answer { display: block; }
 /* ---------- 响应式 ---------- */
 @media (max-width: 860px) {
   .stepper-grid, .stepper.has-stack .stepper-grid { grid-template-columns: 1fr; }
-  .stepper-stack { border-left: none; border-top: 1px solid var(--border); }
+  .stepper.has-board .stepper-grid, .stepper.has-board.has-stack .stepper-grid { grid-template-columns: 1fr; }
+  .stepper-stack, .stepper-board { border-left: none; border-top: 1px solid var(--border); }
   .compare { grid-template-columns: 1fr; }
   .container { padding: 14px 12px 40px; }
   .hero { padding: 24px 20px; }

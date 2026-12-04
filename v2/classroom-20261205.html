@@ -13,6 +13,23 @@
   .tbl-scroll .data-table { min-width: 430px; }
   /* 9-3「四个坑」：首列标签不折行（否则「② 规模没缩小」会掉下一个单字） */
   .pitfalls-table td:first-child { white-space: nowrap; }
+  /* 10-4 八皇后：静态图示（.qb* 棋盘样式复用步进器棋盘面板的规则） */
+  .qb-figures { display: flex; flex-wrap: wrap; gap: 14px 32px; margin: 12px 0 4px; }
+  .qb-fig { margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .qb-fig figcaption { font-size: .86rem; color: var(--text-muted); max-width: 250px; line-height: 1.5; }
+  /* 10-4 冲突判定表 / 剪枝账本：首列标签不折行（否则「同一对角线」「n = 8」会被挤成竖排） */
+  .conflict-table td:first-child, .prune-table td:first-child { white-space: nowrap; }
+  /* 条件表达式不在空格处折断（否则窄屏上会被拆成「r - i == c -」「col[i]」两截）：放不下时由滚动容器横向滚动 */
+  .conflict-table code { white-space: nowrap; }
+  /* 表格下方那句合并说明：几个短表达式也不在空格或「-」处折断（都不到 160px，窄屏放得下） */
+  .codes-nowrap code { white-space: nowrap; }
+  /* 表头副标题：全站 th 是 nowrap，较长的说明另起一行，免得把表格的最小宽度撑大 */
+  .th-sub { display: block; margin-top: 2px; font-weight: 400; font-size: .8rem; letter-spacing: 0; color: var(--text-muted); white-space: normal; }
+  /* 窄屏：冲突判定表取消 430px 最小宽度并收紧内边距，390px 宽可整表放下；更窄的屏幕按内容最小宽度（约 365px）少量横向滚动 */
+  @media (max-width: 600px) {
+    .tbl-scroll .conflict-table { min-width: 0; }
+    .conflict-table th, .conflict-table td { padding-left: 8px; padding-right: 8px; }
+  }
 </style>
 </head>
 <body>
@@ -22,7 +39,7 @@
 
   <header>
     <h1>上机考试专题（伯苓学院）课堂讲义</h1>
-    <p class="muted"><span class="tag amber">备课用</span> 2026 年 12 月 5 日的上机考试专题课：<b>OJ 判题规则 → 输入输出模板 → 前置知识梳理 → n×m 乘法口诀表 → 冒泡/选择/插入排序 → 排序演示工作台 → 递归知识点与三例 → 拔尖作业（逆序对）</b>。所有示例按 OJ 口径书写，重点程序配「逐步执行」。</p>
+    <p class="muted"><span class="tag amber">备课用</span> 2026 年 12 月 5 日的上机考试专题课：<b>OJ 判题规则 → 输入输出模板 → 前置知识梳理 → n×m 乘法口诀表 → 冒泡/选择/插入排序 → 排序演示工作台 → 递归知识点、三例与八皇后 → 拔尖作业（逆序对）</b>。所有示例按 OJ 口径书写，重点程序配「逐步执行」。</p>
   </header>
 
   <!-- ================= 课堂信息 ================= -->
@@ -33,7 +50,7 @@
       <tr><th>听课班级</th><td>伯苓学院</td></tr>
       <tr><th>课型</th><td>上机考试专题</td></tr>
       <tr><th>状态</th><td><b>备课稿</b>——讲义、示例与作业答案已就绪；上完课按实况回填本页</td></tr>
-      <tr><th>主线</th><td>OJ 与判题 → 变量 → 输入输出与多组输入 → if / for → 函数与三种参数传递 → 数组与指针 → n×m 乘法口诀表 → 排序三部曲 → 排序演示工作台 → 递归：三要素与调用栈 → 递归三例（阶乘 / 汉诺塔 / 全排列）→ 拔尖作业：逆序对</td></tr>
+      <tr><th>主线</th><td>OJ 与判题 → 变量 → 输入输出与多组输入 → if / for → 函数与三种参数传递 → 数组与指针 → n×m 乘法口诀表 → 排序三部曲 → 排序演示工作台 → 递归：三要素与调用栈 → 递归三例（阶乘 / 汉诺塔 / 全排列）→ 进阶：八皇后（回溯 + 剪枝）→ 拔尖作业：逆序对</td></tr>
       <tr><th>使用方式</th><td>右上角「🖥 投屏」进入逐屏播放模式（Esc 退出），非投屏时页面左缘有「目录」悬浮按钮；每段示例代码带「复制 / 下载 .cpp / 预期输出 / 逐步执行」</td></tr>
     </table>
   </section>
@@ -49,6 +66,7 @@
       <li>独立写出 <b>n×m 乘法口诀表</b>与<b>冒泡 / 选择 / 插入</b>三种 O(n²) 排序的完整 OJ 程序。</li>
       <li>在<b>排序演示工作台</b>上手动执行排序并标注下标与已就位区间。</li>
       <li>说清<b>递归三要素</b>与调用栈的「递」「归」，避开四个常见坑；独立写出<b>阶乘、汉诺塔、全排列</b>三个由易到难的递归程序。</li>
+      <li>用「回溯 + 剪枝」解决<b>八皇后</b>：说清剪枝砍掉的是什么、为什么不会漏解。</li>
       <li>完成拔尖作业「逆序对统计」：给出暴力、冒泡计数、归并计数三层解法及复杂度论证。</li>
     </ul>
     <p class="small muted">涉及章节：<a href="chapters/ch01-variables.html">第1章 变量</a> · <a href="chapters/ch02-operators.html">第2章 运算符</a> · <a href="chapters/ch03-control-flow.html">第3章 控制流</a> · <a href="chapters/ch04-functions.html">第4章 函数</a> · <a href="chapters/ch05-pointers-references.html">第5章 指针与引用</a> · <a href="chapters/ch06-arrays-strings.html">第6章 数组与字符串</a>（每个知识点都链回原章节）。</p>
@@ -1090,7 +1108,7 @@ int main() {
       <h4>考点与延伸</h4>
       <ul>
         <li><b>另一种写法（交换法）更短：</b>把后面的每个数依次换到第 k 位，递归，再换回去——但输出<b>不是字典序</b>；题目若要求字典序，用本例的「选数法」。</li>
-        <li>「做选择 → 递归 → 撤销选择」是所有「枚举全部方案」类题目的通用套路：子集、组合、N 皇后都是它。</li>
+        <li>「做选择 → 递归 → 撤销选择」是所有「枚举全部方案」类题目的通用套路：子集、组合、N 皇后（见下面的 <a href="#cls2-ex-21">10-4 八皇后</a>）都是它。</li>
         <li><b>只想数排列的个数？</b>写一个求值型递归（示例 19 的 moves 那样）：<code>count(k) = (n - k) * count(k + 1)</code>，出口 <code>count(n) = 1</code>。</li>
         <li>很大的数组开在全局更稳妥（见示例 16 的 <code>tmp</code>）；本题数组很小，定义在 main 里再传参，正好能看清每层共享了什么。</li>
       </ul>
@@ -1120,15 +1138,182 @@ int main() {
     ] }</script>
   </article>
 
-  <h3>10-4 三例对照：递归题的读法</h3>
+  <h3>10-4 进阶：八皇后——给递归「剪枝」</h3>
+  <p>示例 20 的全排列是「先把方案列全，再说别的」。八皇后更进一步：<b>边放边查，一旦打架就不再往下走</b>——这一刀叫<b>剪枝</b>，它是回溯类题目提速的灵魂。课堂建议：先让学生用三要素口头回答三个问题，再点「逐步执行」，<b>盯着左侧棋盘</b>走完前 12 步（第 1 行放第 1 列 → 第 2 行只有第 3 列能放 → 第 3 行四列全冲突 → 回溯），剪枝和回溯就全懂了；后面按「⏭ 末尾」直接看结果。</p>
+
+  <p>先把「冲突」弄明白。皇后横、竖、斜都能吃子，但只要<b>每行只放一个</b>，同行冲突就天然不存在，只剩两种情况要判断：</p>
+  <div class="qb-figures">
+    <figure class="qb-fig">
+      <div class="qb" style="grid-template-columns:repeat(5, auto)">
+        <span class="qb-label"></span><span class="qb-label">1</span><span class="qb-label">2</span><span class="qb-label">3</span><span class="qb-label">4</span>
+        <span class="qb-label qb-rowlab">1</span><span class="qb-cell"></span><span class="qb-cell qb-atk"></span><span class="qb-cell qb-atk"></span><span class="qb-cell qb-atk"></span>
+        <span class="qb-label qb-rowlab">2</span><span class="qb-cell"></span><span class="qb-cell"></span><span class="qb-cell qb-q">♛</span><span class="qb-cell"></span>
+        <span class="qb-label qb-rowlab">3</span><span class="qb-cell"></span><span class="qb-cell qb-atk"></span><span class="qb-cell qb-atk"></span><span class="qb-cell qb-atk"></span>
+        <span class="qb-label qb-rowlab">4</span><span class="qb-cell qb-atk"></span><span class="qb-cell"></span><span class="qb-cell qb-atk"></span><span class="qb-cell"></span>
+      </div>
+      <figcaption>皇后在 (2, 3)：斜纹是它能吃到的格子——第 3 列和两条对角线（同一行靠「每行只放一个」已经天然避开）。</figcaption>
+    </figure>
+    <figure class="qb-fig">
+      <div class="qb" style="grid-template-columns:repeat(5, auto)">
+        <span class="qb-label"></span><span class="qb-label">1</span><span class="qb-label">2</span><span class="qb-label">3</span><span class="qb-label">4</span>
+        <span class="qb-label qb-rowlab">1</span><span class="qb-cell qb-q">♛</span><span class="qb-cell qb-atk"></span><span class="qb-cell qb-atk"></span><span class="qb-cell qb-atk"></span>
+        <span class="qb-label qb-rowlab">2</span><span class="qb-cell qb-atk"></span><span class="qb-cell qb-atk"></span><span class="qb-cell qb-q">♛</span><span class="qb-cell"></span>
+        <span class="qb-label qb-rowlab qb-cur">3</span><span class="qb-cell qb-atk qb-bad">✕</span><span class="qb-cell qb-atk qb-bad">✕</span><span class="qb-cell qb-atk qb-bad">✕</span><span class="qb-cell qb-atk qb-bad">✕</span>
+        <span class="qb-label qb-rowlab">4</span><span class="qb-cell qb-atk"></span><span class="qb-cell"></span><span class="qb-cell qb-atk"></span><span class="qb-cell qb-atk"></span>
+      </div>
+      <figcaption>(1,1)、(2,3) 已放：第 3 行四列全被攻击 → 这一支走到头了，回溯。</figcaption>
+    </figure>
+  </div>
+  <div class="tbl-scroll">
+  <table class="data-table conflict-table">
+    <tr><th>情况</th><th>几何含义</th><th>代码里的判断<span class="th-sub">（第 r 行第 c 列 对比 第 i 行的皇后）</span></th></tr>
+    <tr><td><b>同一列</b></td><td>列号相同</td><td><code>col[i] == c</code></td></tr>
+    <tr><td><b>同一对角线</b></td><td>行差等于列差（新皇后在右下方）</td><td><code>r - i == c - col[i]</code></td></tr>
+    <tr><td><b>同一对角线</b></td><td>行差等于列差的相反数（新皇后在左下方）</td><td><code>r - i == col[i] - c</code></td></tr>
+  </table>
+  </div>
+  <p class="codes-nowrap">上表后两行是两种对角线，可以合成一句：<b>行差的绝对值 = 列差的绝对值</b>。代码里记 <code>dr = r - i</code>、<code>dc = c - col[i]</code>，写成 <code>dc == dr || dc == -dr</code>——等价于 <code>|dr| == |dc|</code>，只是省掉了求绝对值的函数。</p>
+
+  <article class="example-card" id="cls2-ex-21">
+    <div class="ex-head">
+      <h3 class="ex-title">示例21：八皇后（N 皇后）——输出前 3 组解和总数</h3>
+      <div class="ex-meta"><span class="tag">知识点：递归 / 回溯 / 剪枝 / 全局变量</span><span class="tag red">难度：难 · 拔尖</span></div>
+    </div>
+    <p><b>题目（洛谷 P1219）：</b>输入 n，在 n×n 的棋盘上放 n 个皇后，任意两个皇后不同行、不同列、不同对角线。输出前 3 组解：每组一行 n 个数，第 i 个数是第 i 行皇后所在的列；最后一行输出解的总数。原题 6 ≤ n ≤ 13，这里放宽到 1 ≤ n ≤ 13 方便演示。</p>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int n;                    // 棋盘 n × n，也就是皇后个数
+int col[14];              // col[r]：第 r 行的皇后放在第几列（行号、列号都从 1 起）
+int cnt = 0;              // 到目前为止找到了几组解
+
+bool ok(int r, int c) {               // 问：第 r 行第 c 列能放皇后吗？只和第 1 ~ r-1 行比
+    for (int i = 1; i &lt; r; ++i) {
+        if (col[i] == c) return false;              // 同一列
+        int dr = r - i, dc = c - col[i];            // 行差、列差
+        if (dc == dr || dc == -dr) return false;    // 同一条对角线：行差 = ±列差
+    }
+    return true;                                    // 前面的皇后都管不到这里
+}
+
+void solve(int r) {                  // 任务：决定第 r 行的皇后放在哪一列
+    if (r == n + 1) {                // ① 出口：n 行都放好了，得到一组完整解
+        ++cnt;
+        if (cnt &lt;= 3) {              // 题目只要求输出前 3 组
+            for (int i = 1; i &lt;= n; ++i) {
+                cout &lt;&lt; col[i];
+                if (i &lt; n) cout &lt;&lt; " ";
+            }
+            cout &lt;&lt; endl;
+        }
+        return;
+    }
+    for (int c = 1; c &lt;= n; ++c) {   // ② 这一行的 n 列挨个试
+        if (!ok(r, c)) continue;     // ③ 剪枝：和前面的皇后打架 → 不放、不往下递归，看下一列
+        col[r] = c;                  // 放下
+        solve(r + 1);                // ④ 递归：去放第 r + 1 行
+    }                                // 这一行的 n 列都试完了 → return，回到上一层（回溯）
+}
+
+int main() {
+    cin &gt;&gt; n;                        // 1 ≤ n ≤ 13（原题 P1219 是 6 ≤ n ≤ 13）
+    solve(1);
+    cout &lt;&lt; cnt &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 交互示例（输入 6）</div>
+      <pre><code class="output-text">2 4 6 1 3 5
+3 6 2 5 1 4
+4 1 5 2 6 3
+4</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>思路与逐行解释</h4>
+      <ul>
+        <li><b>思路（三要素）：</b>把「放 n 个皇后」看成「逐行决定每一行的皇后放哪一列」。<code>solve(r)</code> 只做一件事：给第 r 行挑一个不和前面打架的列，剩下的行交给 <code>solve(r + 1)</code>。出口：<code>r == n + 1</code>（n 行都放满了，得到一组解）；规模：待放的行每层少一行；关系：第 r 行逐一尝试第 1～n 列，<b>只对合法的列</b>递归。</li>
+        <li><b>一组解长什么样：</b><code>col[1]～col[n]</code> 本身就是一组解——第 i 个数是第 i 行皇后的列号。所以「打印一组解」就是把 <code>col[1]</code> 到 <code>col[n]</code> 打印出来（第 21～25 行），行末不留空格，写法和示例 8、示例 20 相同。</li>
+        <li><b>判定函数 ok（第 8～15 行）：</b>只和第 1～r−1 行比——那些行已经放了皇后；第 r 行之后还没放，不用管。发现第一个冲突就立刻 <code>return false</code>。</li>
+        <li><b>剪枝（第 30 行）：</b><code>continue</code> 的意思是「这一列不放，直接看下一列」。关键在于<b>没有递归</b>：一个和前面打架的位置，不管下面怎么放都不可能变成解，以它为前缀的整棵子树被一刀砍掉。</li>
+        <li><b>回溯（第 33 行）：</b>这一行的 n 列都试完，for 循环自然结束，函数 return——回到上一层，让上一行换下一列。和示例 20 相比这里没有「撤销选择」那一行：<code>ok</code> 只看上面的行，下面几行留下的旧值不会被读到，下次放的时候直接覆盖。</li>
+        <li><b>全局变量（第 4～6 行）：</b>n、col、cnt 定义在所有函数外面，谁都直接用，不用层层传参——这是回溯题最常见的写法。和示例 20 的传参写法相比，递归逻辑一模一样，只是「每层共享什么」从参数表里挪到了全局区。</li>
+        <li><b>只输出前 3 组（第 19～20 行）：</b>先 <code>++cnt</code> 再判断 <code>cnt &lt;= 3</code>，所以 cnt 始终是真实的解数，最后一行输出的总数才是对的。顺序上先自增、后判断，写反了会多打印一组。</li>
+      </ul>
+    </div>
+    <div class="keypoint"><b>剪枝的本质：</b>不可能产生解的分支，越早砍掉越省。因为「能不能放」只看上面已经放好的行，所以放到一半就能发现死路，不必等到最后一行。回溯 + 剪枝 = 逐行做选择 → 当场检查 → 不行就退回去换一个。</div>
+    <div class="note"><b>解数速查：</b>n = 1～13 时解的总数依次是 1、0、0、2、10、4、40、92、352、724、2680、14200、73712。写完程序先拿 n = 4（2 组：<code>2 4 1 3</code> 和 <code>3 1 4 2</code>）、n = 6（4 组，见上面的交互示例）和 n = 8（92 组）自测。</div>
+    <div class="note"><b>剪枝到底省了多少（用本页代码实测）：</b>
+      <div class="tbl-scroll">
+      <table class="data-table prune-table" style="margin:8px 0 4px">
+        <tr><th style="width:100px"></th><th>不剪枝：枚举全排列再查对角线</th><th>剪枝：本例的做法</th></tr>
+        <tr><td><b>n = 8</b></td><td>8! = 40320 个完整排列</td><td><code>ok()</code> 判断 15720 次，真正放下的只有 2056 次</td></tr>
+        <tr><td><b>n = 12</b></td><td>12! = 479001600 个完整排列</td><td><code>ok()</code> 判断约 1000 万次，真正放下 856188 次</td></tr>
+      </table>
+      </div>
+      两者得到的解完全一样（n = 8 都是 92 组）：剪枝只砍「里面一组解都没有」的分支，所以不会漏解。n = 8 时判断次数已经少了六成，n = 12 时相差 47 倍——而且每次 <code>ok()</code> 只和前面几行比，比检查一个完整排列便宜得多。</div>
+    <div class="ex-variants">
+      <h4>考点与延伸</h4>
+      <ul>
+        <li><b>关于逐步执行（输入 n = 4）：</b>到第 1 组解出现为止是一步不省的真实过程（共 33 步）；之后保留了真正的几次冲突和回溯，再「快进」到第 2 组解和总数。变量表里的 n、col、cnt 是全局变量，各层共用；r、c 是每一层自己的。</li>
+        <li><b>对角线 O(1) 判定：</b>再开三个标记数组 <code>colUsed[]</code>、<code>d1[]</code>、<code>d2[]</code>（下标用 <code>r - c + n</code> 和 <code>r + c</code>）：放之前查三个标记，放下后置位，回溯时清零。原题 n = 13 靠这一步把 <code>ok()</code> 从循环变成三次比较。</li>
+        <li><b>只数不解：</b>让 <code>solve</code> 返回 int——出口 <code>return 1</code>，循环里 <code>total += solve(r + 1)</code>，最后 <code>return total</code>。这是「计数型递归」，三要素还是那三个。</li>
+        <li><b>N 皇后是「约束满足」类问题的鼻祖：</b>数独、图着色、任务分配都是「逐层做选择 → 检查 → 不行就回溯」。会了八皇后，这一类题的骨架就都有了。</li>
+        <li><b>位运算写法</b>（n ≤ 32 时用一个 int 的二进制位记录某一列、某条对角线是否被占）竞赛里很常见，学有余力可以了解，考试不要求。</li>
+      </ul>
+    </div>
+    <script type="application/json" class="ex-steps">{ "steps": [
+      { "line": 37, "vars": {"n": "4", "r": "—", "c": "—", "col[1]": "0", "col[2]": "0", "col[3]": "0", "col[4]": "0", "cnt": "0"}, "stack": ["main"], "out": "", "note": "读入 n = 4：在 4×4 的棋盘上放 4 个皇后，行号、列号都从 1 起", "board": {"n": 4, "row": null, "queens": [], "try": null, "hit": [], "done": false} },
+      { "line": 38, "vars": {"n": "4", "r": "—", "c": "—", "col[1]": "0", "col[2]": "0", "col[3]": "0", "col[4]": "0", "cnt": "0"}, "stack": ["main"], "out": "", "note": "调用 solve(1)：从第 1 行开始，逐行往下放。n、col、cnt 是全局变量，所有层直接共用", "board": {"n": 4, "row": 1, "queens": [], "try": null, "hit": [], "done": false} },
+      { "line": 31, "vars": {"n": "4", "r": "1", "c": "1", "col[1]": "1", "col[2]": "0", "col[3]": "0", "col[4]": "0", "cnt": "0"}, "stack": ["main", "solve(1)  r=1"], "out": "", "note": "第 1 行试第 1 列：和前面的皇后都不冲突 → 放下（col[1] = 1），再 solve(2) 去放第 2 行", "board": {"n": 4, "row": 1, "queens": [[1, 1]], "try": {"r": 1, "c": 1, "ok": true}, "hit": [], "done": false} },
+      { "line": 30, "vars": {"n": "4", "r": "2", "c": "1", "col[1]": "1", "col[2]": "0", "col[3]": "0", "col[4]": "0", "cnt": "0", "冲突行 i": "1", "dr": "1", "dc": "0"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2"], "out": "", "note": "第 2 行试第 1 列：和第 1 行的皇后（第 1 列）同一列 → ok() 返回 false，剪枝，看下一列", "board": {"n": 4, "row": 2, "queens": [[1, 1]], "try": {"r": 2, "c": 1, "ok": false}, "hit": [[1, 1]], "done": false} },
+      { "line": 30, "vars": {"n": "4", "r": "2", "c": "2", "col[1]": "1", "col[2]": "0", "col[3]": "0", "col[4]": "0", "cnt": "0", "冲突行 i": "1", "dr": "1", "dc": "1"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2"], "out": "", "note": "第 2 行试第 2 列：和第 1 行的皇后（第 1 列）同一条对角线（行差 1 = 列差 1）→ ok() 返回 false，剪枝，看下一列", "board": {"n": 4, "row": 2, "queens": [[1, 1]], "try": {"r": 2, "c": 2, "ok": false}, "hit": [[1, 1]], "done": false} },
+      { "line": 31, "vars": {"n": "4", "r": "2", "c": "3", "col[1]": "1", "col[2]": "3", "col[3]": "0", "col[4]": "0", "cnt": "0"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2"], "out": "", "note": "第 2 行试第 3 列：和前面的皇后都不冲突 → 放下（col[2] = 3），再 solve(3) 去放第 3 行", "board": {"n": 4, "row": 2, "queens": [[1, 1], [2, 3]], "try": {"r": 2, "c": 3, "ok": true}, "hit": [], "done": false} },
+      { "line": 30, "vars": {"n": "4", "r": "3", "c": "1", "col[1]": "1", "col[2]": "3", "col[3]": "0", "col[4]": "0", "cnt": "0", "冲突行 i": "1", "dr": "2", "dc": "0"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2", "solve(3)  r=3"], "out": "", "note": "第 3 行试第 1 列：和第 1 行的皇后（第 1 列）同一列 → ok() 返回 false，剪枝，看下一列", "board": {"n": 4, "row": 3, "queens": [[1, 1], [2, 3]], "try": {"r": 3, "c": 1, "ok": false}, "hit": [[1, 1]], "done": false} },
+      { "line": 30, "vars": {"n": "4", "r": "3", "c": "2", "col[1]": "1", "col[2]": "3", "col[3]": "0", "col[4]": "0", "cnt": "0", "冲突行 i": "2", "dr": "1", "dc": "-1"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2", "solve(3)  r=3"], "out": "", "note": "第 3 行试第 2 列：和第 2 行的皇后（第 3 列）同一条对角线（行差 1 = 列差 1）→ ok() 返回 false，剪枝，看下一列", "board": {"n": 4, "row": 3, "queens": [[1, 1], [2, 3]], "try": {"r": 3, "c": 2, "ok": false}, "hit": [[2, 3]], "done": false} },
+      { "line": 30, "vars": {"n": "4", "r": "3", "c": "3", "col[1]": "1", "col[2]": "3", "col[3]": "0", "col[4]": "0", "cnt": "0", "冲突行 i": "1", "dr": "2", "dc": "2"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2", "solve(3)  r=3"], "out": "", "note": "第 3 行试第 3 列：和第 1 行的皇后（第 1 列）同一条对角线（行差 2 = 列差 2）→ ok() 返回 false，剪枝，看下一列", "board": {"n": 4, "row": 3, "queens": [[1, 1], [2, 3]], "try": {"r": 3, "c": 3, "ok": false}, "hit": [[1, 1], [2, 3]], "done": false} },
+      { "line": 30, "vars": {"n": "4", "r": "3", "c": "4", "col[1]": "1", "col[2]": "3", "col[3]": "0", "col[4]": "0", "cnt": "0", "冲突行 i": "2", "dr": "1", "dc": "1"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2", "solve(3)  r=3"], "out": "", "note": "第 3 行试第 4 列：和第 2 行的皇后（第 3 列）同一条对角线（行差 1 = 列差 1）→ ok() 返回 false，剪枝，看下一列", "board": {"n": 4, "row": 3, "queens": [[1, 1], [2, 3]], "try": {"r": 3, "c": 4, "ok": false}, "hit": [[2, 3]], "done": false} },
+      { "line": 29, "vars": {"n": "4", "r": "3", "c": "5（> n）", "col[1]": "1", "col[2]": "3", "col[3]": "0", "col[4]": "0", "cnt": "0"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2", "solve(3)  r=3"], "out": "", "note": "第 3 行的 c 加到 5 > n：这一行的 4 列全试完了，一个都放不下 → return（回溯到第 2 行，让它换下一列）", "board": {"n": 4, "row": 3, "queens": [[1, 1], [2, 3]], "try": null, "hit": [], "done": false} },
+      { "line": 31, "vars": {"n": "4", "r": "2", "c": "4", "col[1]": "1", "col[2]": "4", "col[3]": "0", "col[4]": "0", "cnt": "0"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2"], "out": "", "note": "solve(3) 返回了 → 回到第 2 行，试第 4 列：和前面的皇后都不冲突 → 放下（col[2] = 4），再 solve(3) 去放第 3 行", "board": {"n": 4, "row": 2, "queens": [[1, 1], [2, 4]], "try": {"r": 2, "c": 4, "ok": true}, "hit": [], "done": false} },
+      { "line": 30, "vars": {"n": "4", "r": "3", "c": "1", "col[1]": "1", "col[2]": "4", "col[3]": "0", "col[4]": "0", "cnt": "0", "冲突行 i": "1", "dr": "2", "dc": "0"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2", "solve(3)  r=3"], "out": "", "note": "第 3 行试第 1 列：和第 1 行的皇后（第 1 列）同一列 → ok() 返回 false，剪枝，看下一列", "board": {"n": 4, "row": 3, "queens": [[1, 1], [2, 4]], "try": {"r": 3, "c": 1, "ok": false}, "hit": [[1, 1]], "done": false} },
+      { "line": 31, "vars": {"n": "4", "r": "3", "c": "2", "col[1]": "1", "col[2]": "4", "col[3]": "2", "col[4]": "0", "cnt": "0"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2", "solve(3)  r=3"], "out": "", "note": "第 3 行试第 2 列：和前面的皇后都不冲突 → 放下（col[3] = 2），再 solve(4) 去放第 4 行", "board": {"n": 4, "row": 3, "queens": [[1, 1], [2, 4], [3, 2]], "try": {"r": 3, "c": 2, "ok": true}, "hit": [], "done": false} },
+      { "line": 30, "vars": {"n": "4", "r": "4", "c": "1", "col[1]": "1", "col[2]": "4", "col[3]": "2", "col[4]": "0", "cnt": "0", "冲突行 i": "1", "dr": "3", "dc": "0"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2", "solve(3)  r=3", "solve(4)  r=4"], "out": "", "note": "第 4 行试第 1 列：和第 1 行的皇后（第 1 列）同一列 → ok() 返回 false，剪枝，看下一列", "board": {"n": 4, "row": 4, "queens": [[1, 1], [2, 4], [3, 2]], "try": {"r": 4, "c": 1, "ok": false}, "hit": [[1, 1], [3, 2]], "done": false} },
+      { "line": 30, "vars": {"n": "4", "r": "4", "c": "2", "col[1]": "1", "col[2]": "4", "col[3]": "2", "col[4]": "0", "cnt": "0", "冲突行 i": "2", "dr": "2", "dc": "-2"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2", "solve(3)  r=3", "solve(4)  r=4"], "out": "", "note": "第 4 行试第 2 列：和第 2 行的皇后（第 4 列）同一条对角线（行差 2 = 列差 2）→ ok() 返回 false，剪枝，看下一列", "board": {"n": 4, "row": 4, "queens": [[1, 1], [2, 4], [3, 2]], "try": {"r": 4, "c": 2, "ok": false}, "hit": [[2, 4], [3, 2]], "done": false} },
+      { "line": 30, "vars": {"n": "4", "r": "4", "c": "3", "col[1]": "1", "col[2]": "4", "col[3]": "2", "col[4]": "0", "cnt": "0", "冲突行 i": "3", "dr": "1", "dc": "1"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2", "solve(3)  r=3", "solve(4)  r=4"], "out": "", "note": "第 4 行试第 3 列：和第 3 行的皇后（第 2 列）同一条对角线（行差 1 = 列差 1）→ ok() 返回 false，剪枝，看下一列", "board": {"n": 4, "row": 4, "queens": [[1, 1], [2, 4], [3, 2]], "try": {"r": 4, "c": 3, "ok": false}, "hit": [[3, 2]], "done": false} },
+      { "line": 30, "vars": {"n": "4", "r": "4", "c": "4", "col[1]": "1", "col[2]": "4", "col[3]": "2", "col[4]": "0", "cnt": "0", "冲突行 i": "1", "dr": "3", "dc": "3"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2", "solve(3)  r=3", "solve(4)  r=4"], "out": "", "note": "第 4 行试第 4 列：和第 1 行的皇后（第 1 列）同一条对角线（行差 3 = 列差 3）→ ok() 返回 false，剪枝，看下一列", "board": {"n": 4, "row": 4, "queens": [[1, 1], [2, 4], [3, 2]], "try": {"r": 4, "c": 4, "ok": false}, "hit": [[1, 1], [2, 4]], "done": false} },
+      { "line": 29, "vars": {"n": "4", "r": "4", "c": "5（> n）", "col[1]": "1", "col[2]": "4", "col[3]": "2", "col[4]": "0", "cnt": "0"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2", "solve(3)  r=3", "solve(4)  r=4"], "out": "", "note": "第 4 行的 c 加到 5 > n：这一行的 4 列全试完了，一个都放不下 → return（回溯到第 3 行，让它换下一列）", "board": {"n": 4, "row": 4, "queens": [[1, 1], [2, 4], [3, 2]], "try": null, "hit": [], "done": false} },
+      { "line": 30, "vars": {"n": "4", "r": "3", "c": "3", "col[1]": "1", "col[2]": "4", "col[3]": "2", "col[4]": "0", "cnt": "0", "冲突行 i": "1", "dr": "2", "dc": "2"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2", "solve(3)  r=3"], "out": "", "note": "solve(4) 返回了 → 回到第 3 行，试第 3 列：和第 1 行的皇后（第 1 列）同一条对角线（行差 2 = 列差 2）→ ok() 返回 false，剪枝，看下一列", "board": {"n": 4, "row": 3, "queens": [[1, 1], [2, 4]], "try": {"r": 3, "c": 3, "ok": false}, "hit": [[1, 1], [2, 4]], "done": false} },
+      { "line": 30, "vars": {"n": "4", "r": "3", "c": "4", "col[1]": "1", "col[2]": "4", "col[3]": "2", "col[4]": "0", "cnt": "0", "冲突行 i": "2", "dr": "1", "dc": "0"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2", "solve(3)  r=3"], "out": "", "note": "第 3 行试第 4 列：和第 2 行的皇后（第 4 列）同一列 → ok() 返回 false，剪枝，看下一列", "board": {"n": 4, "row": 3, "queens": [[1, 1], [2, 4]], "try": {"r": 3, "c": 4, "ok": false}, "hit": [[2, 4]], "done": false} },
+      { "line": 29, "vars": {"n": "4", "r": "3", "c": "5（> n）", "col[1]": "1", "col[2]": "4", "col[3]": "2", "col[4]": "0", "cnt": "0"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2", "solve(3)  r=3"], "out": "", "note": "第 3 行的 c 加到 5 > n：这一行的 4 列全试完了，一个都放不下 → return（回溯到第 2 行，让它换下一列）。注意 col[3] 里的旧值 2 还在，但第 3 行已经没有皇后了——回溯不等于擦掉，下次放到这一行时会被直接覆盖（ok() 只看上面的行，不会被旧值误导）", "board": {"n": 4, "row": 3, "queens": [[1, 1], [2, 4]], "try": null, "hit": [], "done": false} },
+      { "line": 29, "vars": {"n": "4", "r": "2", "c": "5（> n）", "col[1]": "1", "col[2]": "4", "col[3]": "2", "col[4]": "0", "cnt": "0"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2"], "out": "", "note": "第 2 行的 c 加到 5 > n：这一行的 4 列全试完了，一个都放不下 → return（回溯到第 1 行，让它换下一列）", "board": {"n": 4, "row": 2, "queens": [[1, 1]], "try": null, "hit": [], "done": false} },
+      { "line": 31, "vars": {"n": "4", "r": "1", "c": "2", "col[1]": "2", "col[2]": "4", "col[3]": "2", "col[4]": "0", "cnt": "0"}, "stack": ["main", "solve(1)  r=1"], "out": "", "note": "solve(2) 返回了 → 回到第 1 行，试第 2 列：和前面的皇后都不冲突 → 放下（col[1] = 2），再 solve(2) 去放第 2 行", "board": {"n": 4, "row": 1, "queens": [[1, 2]], "try": {"r": 1, "c": 2, "ok": true}, "hit": [], "done": false} },
+      { "line": 30, "vars": {"n": "4", "r": "2", "c": "1", "col[1]": "2", "col[2]": "4", "col[3]": "2", "col[4]": "0", "cnt": "0", "冲突行 i": "1", "dr": "1", "dc": "-1"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2"], "out": "", "note": "第 2 行试第 1 列：和第 1 行的皇后（第 2 列）同一条对角线（行差 1 = 列差 1）→ ok() 返回 false，剪枝，看下一列", "board": {"n": 4, "row": 2, "queens": [[1, 2]], "try": {"r": 2, "c": 1, "ok": false}, "hit": [[1, 2]], "done": false} },
+      { "line": 30, "vars": {"n": "4", "r": "2", "c": "2", "col[1]": "2", "col[2]": "4", "col[3]": "2", "col[4]": "0", "cnt": "0", "冲突行 i": "1", "dr": "1", "dc": "0"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2"], "out": "", "note": "第 2 行试第 2 列：和第 1 行的皇后（第 2 列）同一列 → ok() 返回 false，剪枝，看下一列", "board": {"n": 4, "row": 2, "queens": [[1, 2]], "try": {"r": 2, "c": 2, "ok": false}, "hit": [[1, 2]], "done": false} },
+      { "line": 30, "vars": {"n": "4", "r": "2", "c": "3", "col[1]": "2", "col[2]": "4", "col[3]": "2", "col[4]": "0", "cnt": "0", "冲突行 i": "1", "dr": "1", "dc": "1"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2"], "out": "", "note": "第 2 行试第 3 列：和第 1 行的皇后（第 2 列）同一条对角线（行差 1 = 列差 1）→ ok() 返回 false，剪枝，看下一列", "board": {"n": 4, "row": 2, "queens": [[1, 2]], "try": {"r": 2, "c": 3, "ok": false}, "hit": [[1, 2]], "done": false} },
+      { "line": 31, "vars": {"n": "4", "r": "2", "c": "4", "col[1]": "2", "col[2]": "4", "col[3]": "2", "col[4]": "0", "cnt": "0"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2"], "out": "", "note": "第 2 行试第 4 列：和前面的皇后都不冲突 → 放下（col[2] = 4），再 solve(3) 去放第 3 行", "board": {"n": 4, "row": 2, "queens": [[1, 2], [2, 4]], "try": {"r": 2, "c": 4, "ok": true}, "hit": [], "done": false} },
+      { "line": 31, "vars": {"n": "4", "r": "3", "c": "1", "col[1]": "2", "col[2]": "4", "col[3]": "1", "col[4]": "0", "cnt": "0"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2", "solve(3)  r=3"], "out": "", "note": "第 3 行试第 1 列：和前面的皇后都不冲突 → 放下（col[3] = 1），再 solve(4) 去放第 4 行", "board": {"n": 4, "row": 3, "queens": [[1, 2], [2, 4], [3, 1]], "try": {"r": 3, "c": 1, "ok": true}, "hit": [], "done": false} },
+      { "line": 30, "vars": {"n": "4", "r": "4", "c": "1", "col[1]": "2", "col[2]": "4", "col[3]": "1", "col[4]": "0", "cnt": "0", "冲突行 i": "3", "dr": "1", "dc": "0"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2", "solve(3)  r=3", "solve(4)  r=4"], "out": "", "note": "第 4 行试第 1 列：和第 3 行的皇后（第 1 列）同一列 → ok() 返回 false，剪枝，看下一列", "board": {"n": 4, "row": 4, "queens": [[1, 2], [2, 4], [3, 1]], "try": {"r": 4, "c": 1, "ok": false}, "hit": [[3, 1]], "done": false} },
+      { "line": 30, "vars": {"n": "4", "r": "4", "c": "2", "col[1]": "2", "col[2]": "4", "col[3]": "1", "col[4]": "0", "cnt": "0", "冲突行 i": "1", "dr": "3", "dc": "0"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2", "solve(3)  r=3", "solve(4)  r=4"], "out": "", "note": "第 4 行试第 2 列：和第 1 行的皇后（第 2 列）同一列 → ok() 返回 false，剪枝，看下一列", "board": {"n": 4, "row": 4, "queens": [[1, 2], [2, 4], [3, 1]], "try": {"r": 4, "c": 2, "ok": false}, "hit": [[1, 2], [2, 4], [3, 1]], "done": false} },
+      { "line": 31, "vars": {"n": "4", "r": "4", "c": "3", "col[1]": "2", "col[2]": "4", "col[3]": "1", "col[4]": "3", "cnt": "0"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2", "solve(3)  r=3", "solve(4)  r=4"], "out": "", "note": "第 4 行试第 3 列：和前面的皇后都不冲突 → 放下（col[4] = 3），再 solve(5) 去放第 5 行", "board": {"n": 4, "row": 4, "queens": [[1, 2], [2, 4], [3, 1], [4, 3]], "try": {"r": 4, "c": 3, "ok": true}, "hit": [], "done": false} },
+      { "line": 18, "vars": {"n": "4", "r": "5", "c": "—", "col[1]": "2", "col[2]": "4", "col[3]": "1", "col[4]": "3", "cnt": "1"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2", "solve(3)  r=3", "solve(4)  r=4", "solve(5)  r=5"], "out": "2 4 1 3", "note": "出口：r = 5 = n + 1，4 行都放好了 → 第 1 组解 2 4 1 3（题目只要前 3 组，所以打印）。打印完就 return", "board": {"n": 4, "row": null, "queens": [[1, 2], [2, 4], [3, 1], [4, 3]], "try": null, "hit": [], "done": true} },
+      { "line": 30, "vars": {"n": "4", "r": "4", "c": "4", "col[1]": "2", "col[2]": "4", "col[3]": "1", "col[4]": "3", "cnt": "1", "冲突行 i": "2", "dr": "2", "dc": "0"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2", "solve(3)  r=3", "solve(4)  r=4"], "out": "", "note": "solve(5) 返回了 → 回到第 4 行，试第 4 列：和第 2 行的皇后（第 4 列）同一列 → ok() 返回 false，剪枝，看下一列", "board": {"n": 4, "row": 4, "queens": [[1, 2], [2, 4], [3, 1]], "try": {"r": 4, "c": 4, "ok": false}, "hit": [[2, 4]], "done": false} },
+      { "line": 29, "vars": {"n": "4", "r": "4", "c": "5（> n）", "col[1]": "2", "col[2]": "4", "col[3]": "1", "col[4]": "3", "cnt": "1"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2", "solve(3)  r=3", "solve(4)  r=4"], "out": "", "note": "第 4 行的 c 加到 5 > n：这一行的列全试完了 → return（回溯到第 3 行）", "board": {"n": 4, "row": 4, "queens": [[1, 2], [2, 4], [3, 1]], "try": null, "hit": [], "done": false} },
+      { "line": 30, "vars": {"n": "4", "r": "3", "c": "2", "col[1]": "2", "col[2]": "4", "col[3]": "1", "col[4]": "3", "cnt": "1", "冲突行 i": "1", "dr": "2", "dc": "0"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2", "solve(3)  r=3"], "out": "", "note": "第 3 行试第 2 列：和第 1 行的皇后（第 2 列）同一列 → ok() 返回 false，剪枝，看下一列", "board": {"n": 4, "row": 3, "queens": [[1, 2], [2, 4]], "try": {"r": 3, "c": 2, "ok": false}, "hit": [[1, 2]], "done": false} },
+      { "line": 30, "vars": {"n": "4", "r": "3", "c": "3", "col[1]": "2", "col[2]": "4", "col[3]": "1", "col[4]": "3", "cnt": "1", "冲突行 i": "2", "dr": "1", "dc": "-1"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2", "solve(3)  r=3"], "out": "", "note": "第 3 行试第 3 列：和第 2 行的皇后（第 4 列）同一条对角线（行差 1 = 列差 1）→ ok() 返回 false，剪枝，看下一列", "board": {"n": 4, "row": 3, "queens": [[1, 2], [2, 4]], "try": {"r": 3, "c": 3, "ok": false}, "hit": [[2, 4]], "done": false} },
+      { "line": 30, "vars": {"n": "4", "r": "3", "c": "4", "col[1]": "2", "col[2]": "4", "col[3]": "1", "col[4]": "3", "cnt": "1", "冲突行 i": "1", "dr": "2", "dc": "2"}, "stack": ["main", "solve(1)  r=1", "solve(2)  r=2", "solve(3)  r=3"], "out": "", "note": "第 3 行试第 4 列：和第 1 行的皇后（第 2 列）同一条对角线（行差 2 = 列差 2）→ ok() 返回 false，剪枝，看下一列", "board": {"n": 4, "row": 3, "queens": [[1, 2], [2, 4]], "try": {"r": 3, "c": 4, "ok": false}, "hit": [[1, 2], [2, 4]], "done": false} },
+      { "line": 39, "vars": {"n": "4", "r": "—", "c": "—", "col[1]": "3", "col[2]": "1", "col[3]": "4", "col[4]": "2", "cnt": "2"}, "stack": ["main"], "out": "3 1 4 2\n2", "note": "（快进）一路回溯到第 1 行、换成 c = 3 之后找到第 2 组解 3 1 4 2；第 1 行 c = 4 整支搜索无解。solve(1) 返回，输出总数 2", "board": {"n": 4, "row": null, "queens": [[1, 3], [2, 1], [3, 4], [4, 2]], "try": null, "hit": [], "done": true} }
+    ] }</script>
+  </article>
+
+  <h3>10-5 四例对照：递归题的读法</h3>
   <div class="tbl-scroll">
   <table class="data-table">
-    <tr><th style="width:150px"></th><th>示例18 阶乘（易）</th><th>示例19 汉诺塔（中）</th><th>示例20 全排列（难）</th></tr>
-    <tr><td><b>出口</b></td><td>n &lt;= 1</td><td>n == 0</td><td>k == n</td></tr>
-    <tr><td><b>规模怎么缩小</b></td><td>n 减 1</td><td>n 减 1</td><td>k 加 1（待填位置少一个）</td></tr>
-    <tr><td><b>每层递归几次</b></td><td>1 次</td><td>2 次</td><td>循环里：最多 n 次</td></tr>
-    <tr><td><b>有返回值吗</b></td><td>有（long long）</td><td>无（void，靠输出）</td><td>无（靠修改共享的数组）</td></tr>
-    <tr><td><b>本例的新东西</b></td><td>「递」与「归」；每层独立的 n</td><td>相信递归；实参按位置对应</td><td>回溯：做选择 / 撤销选择</td></tr>
+    <tr><th style="width:150px"></th><th>示例18 阶乘（易）</th><th>示例19 汉诺塔（中）</th><th>示例20 全排列（难）</th><th>示例21 八皇后（进阶）</th></tr>
+    <tr><td><b>出口</b></td><td>n &lt;= 1</td><td>n == 0</td><td>k == n</td><td>r == n + 1</td></tr>
+    <tr><td><b>规模怎么缩小</b></td><td>n 减 1</td><td>n 减 1</td><td>k 加 1（待填位置少一个）</td><td>r 加 1（待放的行少一行）</td></tr>
+    <tr><td><b>每层递归几次</b></td><td>1 次</td><td>2 次</td><td>循环里：最多 n 次</td><td>循环里：最多 n 次，但只对合法的列递归</td></tr>
+    <tr><td><b>有返回值吗</b></td><td>有（long long）</td><td>无（void，靠输出）</td><td>无（靠修改共享的数组）</td><td>无（靠全局的 col 和计数器 cnt）</td></tr>
+    <tr><td><b>本例的新东西</b></td><td>「递」与「归」；每层独立的 n</td><td>相信递归；实参按位置对应</td><td>回溯：做选择 / 撤销选择</td><td>剪枝：不合法就不往下递归</td></tr>
   </table>
   </div>
 
@@ -1390,13 +1575,19 @@ int main() {
           "explain": "回溯的「撤销选择」：以当前前缀打头、x 放在第 k 位的排列都输出完了，必须把 x 还回去，后面的位置才能再用 x。漏掉这一行，输出里每个数只可能出现一次。" },
         { "type": "mcq", "q": "用递归 <code>sum(n) = n + sum(n - 1)</code>（出口 <code>sum(0) = 0</code>）求 1 + 2 + … + 1000000，最可能的结果是？",
           "options": ["正确输出 500000500000", "递归深度达到一百万层，栈溢出（RE）", "编译不通过", "结果一定是负数"], "answer": 1,
-          "explain": "递归深度等于 n，一百万层栈帧很可能耗尽栈空间。这种「一条线」的累加用 for 循环即可（而且 500000500000 超出 int，还得用 long long）——递归留给树、分治、回溯。" }
+          "explain": "递归深度等于 n，一百万层栈帧很可能耗尽栈空间。这种「一条线」的累加用 for 循环即可（而且 500000500000 超出 int，还得用 long long）——递归留给树、分治、回溯。" },
+        { "type": "mcq", "q": "八皇后中，判断第 r 行第 c 列与第 i 行的皇后（在第 <code>col[i]</code> 列）在同一条对角线上，条件是？",
+          "options": ["c == col[i]", "r - i == c - col[i] 或 r - i == col[i] - c", "r + i == c + col[i]", "r - c == i"], "answer": 1,
+          "explain": "对角线上的格子「行差等于列差」，向左斜、向右斜各一个方向，所以两个式子要写全（等价于 |r - i| == |c - col[i]|）。c == col[i] 判断的是同列；只写一个方向会漏掉另一条对角线。" },
+        { "type": "tf", "q": "八皇后不加剪枝（先枚举 1～n 的全排列，再逐个检查对角线），得到的解与剪枝版完全相同。",
+          "answer": true,
+          "explain": "剪枝只砍掉「里面一组解都没有」的分支，不会漏解也不会多解——n = 8 两种写法都是 92 组。区别只在工作量：n = 12 时不剪枝要查 12! ≈ 4.8 亿个排列，剪枝后 ok() 只调用约 1000 万次。" }
       ] }</script>
   </section>
 
   <!-- ================= 13. 课堂小结 ================= -->
   <h2>课堂小结</h2>
-  <div class="keypoint">一条主线贯穿全课：<b>OJ 只认输出</b>（模板 + 无提示语 + 行末无尾巴）→ <b>三种多组输入</b>（固定组数 / while(t--) / EOF）→ <b>变量与数组是地基</b>（a[i] 的本质是 *(a+i)，数组传参即指针）→ <b>swap 三版看懂参数传递</b>（传值复印、传指针带地址、传引用起别名）→ <b>n×m 乘法表</b>（外层管行、内层管列，两个 9 换成 n、m 就是变通）→ <b>排序三部曲</b>（冒泡沉底、选择就位、插入有序）→ <b>工作台手动演</b>（框住已就位、箭头标下标）→ <b>递归三要素</b>（出口、缩小规模、递归关系；相信小答案，展开交给调用栈）→ <b>递归三例</b>（阶乘看递与归、汉诺塔练相信递归、全排列学回溯）→ <b>拔尖作业：逆序对三层</b>（暴力 O(n²) 保底、冒泡计数变现伏笔、归并计数 O(n log n) 冲刺，long long 是隐藏坑）。考前把这页的每段代码都「逐步执行」一遍，再上工作台亲手排一次——上机考试的分数就藏在手熟里。</div>
+  <div class="keypoint">一条主线贯穿全课：<b>OJ 只认输出</b>（模板 + 无提示语 + 行末无尾巴）→ <b>三种多组输入</b>（固定组数 / while(t--) / EOF）→ <b>变量与数组是地基</b>（a[i] 的本质是 *(a+i)，数组传参即指针）→ <b>swap 三版看懂参数传递</b>（传值复印、传指针带地址、传引用起别名）→ <b>n×m 乘法表</b>（外层管行、内层管列，两个 9 换成 n、m 就是变通）→ <b>排序三部曲</b>（冒泡沉底、选择就位、插入有序）→ <b>工作台手动演</b>（框住已就位、箭头标下标）→ <b>递归三要素</b>（出口、缩小规模、递归关系；相信小答案，展开交给调用栈）→ <b>递归三例</b>（阶乘看递与归、汉诺塔练相信递归、全排列学回溯）→ <b>进阶八皇后</b>（逐行放、放前查、打架就剪枝）→ <b>拔尖作业：逆序对三层</b>（暴力 O(n²) 保底、冒泡计数变现伏笔、归并计数 O(n log n) 冲刺，long long 是隐藏坑）。考前把这页的每段代码都「逐步执行」一遍，再上工作台亲手排一次——上机考试的分数就藏在手熟里。</div>
 
   <p>本页归属：<a href="classroom.html">← 返回蔡蔡的小课堂（往期课堂列表）</a> &nbsp;·&nbsp; 深入排序请继续：<a href="sorting.html">排序算法专题</a>。</p>
 

@@ -214,7 +214,8 @@
        step.stack : 字符串数组，调用栈快照（首元素=栈底，末元素=当前帧）
        step.vars  : 键名以 "[]" 结尾且值为空格分隔数字的项 → 自动渲染柱状图
        step.cmp   : 本步正在比较的下标数组（柱子标橙色）
-       step.pivot : 基准下标（柱子标红色） */
+       step.pivot : 基准下标（柱子标红色）
+       step.board : 棋盘快照 { n, queens, row, try, hit, done } → 渲染 n×n 棋盘面板（n 皇后等） */
   Interact.startStepper = function (card) {
     // 已存在则聚焦
     var exist = card.querySelector(".stepper");
@@ -231,6 +232,7 @@
     if (!steps.length) return;
 
     var hasStack = steps.some(function (s) { return s && Array.isArray(s.stack) && s.stack.length > 0; });
+    var hasBoard = steps.some(function (s) { return s && s.board && s.board.n > 0; });
 
     var pre = card.querySelector("pre.ex-code");
     var codeEl = pre.querySelector("code");
@@ -255,11 +257,13 @@
       '<div class="stepper-note"></div>' +
       '<div class="stepper-grid">' +
       '<div class="stepper-bars" hidden><canvas></canvas></div>' +
+      (hasBoard ? '<div class="stepper-board"><h5>棋盘（上为第 1 行）</h5><div class="qb-host"></div></div>' : "") +
       '<div class="stepper-vars"><h5>变量表（当前步快照）</h5><div class="vars-body"></div></div>' +
       (hasStack ? '<div class="stepper-stack"><h5>调用栈（底 → 顶）</h5><div class="stk-body"></div></div>' : "") +
       '<div class="stepper-console"><h5>控制台输出</h5><pre class="console-out">（尚无输出）</pre></div>' +
       "</div>";
     if (hasStack) box.classList.add("has-stack");
+    if (hasBoard) box.classList.add("has-board");
     var stepHost = card.querySelector(".v2-listing") || pre;
     stepHost.parentNode.insertBefore(box, stepHost.nextSibling);
 
@@ -406,6 +410,53 @@
       el.innerHTML = html;
     }
 
+    /* ---------- 棋盘（step.board：n×n 格子 + 已放的皇后 + 本步正在尝试的格子） ----------
+       step.board = { n, queens: [[行, 列], ...]（从 1 起）, row: 当前在第几行,
+                      try: { r, c, ok } 或 null, hit: [[行, 列], ...] 与 try 冲突的皇后, done: 已是完整解 } */
+    function renderBoard(step) {
+      var host = box.querySelector(".qb-host");
+      if (!host) return;
+      var b = (step && step.board) || null;
+      if (!b) {   // 还没开始走：先摆一张空棋盘
+        var first = steps[0] && steps[0].board;
+        b = first ? { n: first.n, queens: [] } : null;
+      }
+      if (!b) { host.innerHTML = '<span class="muted small">（本步没有棋盘）</span>'; return; }
+      var n = b.n, queens = b.queens || [], hit = b.hit || [], t = b.try || null, r, c, k;
+      function queenAt(r, c) {
+        for (var j = 0; j < queens.length; j++) if (queens[j][0] === r && queens[j][1] === c) return true;
+        return false;
+      }
+      function attacked(r, c) {   // 被任何一个已放的皇后吃到（同行不会发生：一行只放一个）
+        for (var j = 0; j < queens.length; j++) {
+          var a = queens[j][0], p = queens[j][1];
+          if (p === c || Math.abs(a - r) === Math.abs(p - c)) return true;
+        }
+        return false;
+      }
+      function isHit(r, c) {
+        for (k = 0; k < hit.length; k++) if (hit[k][0] === r && hit[k][1] === c) return true;
+        return false;
+      }
+      var html = '<div class="qb' + (b.done ? " qb-done" : "") + '" style="grid-template-columns:repeat(' + (n + 1) + ', auto)">';
+      html += '<span class="qb-label"></span>';
+      for (c = 1; c <= n; c++) html += '<span class="qb-label">' + c + "</span>";
+      for (r = 1; r <= n; r++) {
+        html += '<span class="qb-label qb-rowlab' + (b.row === r ? " qb-cur" : "") + '">' + r + "</span>";
+        for (c = 1; c <= n; c++) {
+          var isQ = queenAt(r, c), isTry = !!(t && t.r === r && t.c === c), cls = "qb-cell";
+          if (isQ) cls += " qb-q" + (isHit(r, c) ? " qb-hit" : "");
+          else if (attacked(r, c)) cls += " qb-atk";
+          if (isTry) cls += t.ok ? " qb-ok" : " qb-bad";
+          html += '<span class="' + cls + '">' + (isQ ? "♛" : (isTry ? (t.ok ? "✓" : "✕") : "")) + "</span>";
+        }
+      }
+      html += "</div>";
+      html += '<div class="qb-legend"><span><i class="qb-sw qb-q"></i>已放的皇后</span><span><i class="qb-sw qb-atk"></i>被攻击的格子</span>' +
+        '<span><i class="qb-sw qb-ok"></i>可放</span><span><i class="qb-sw qb-bad"></i>冲突（红框皇后是肇事者）</span></div>';
+      host.innerHTML = html;
+    }
+
     function render() {
       var step = pos >= 0 ? steps[pos] : null;
       // 行高亮
@@ -433,9 +484,10 @@
       var con = box.querySelector(".console-out");
       con.textContent = consoleLines.length ? consoleLines.join("\n") : "（尚无输出）";
       if (step && step.out) con.textContent = consoleLines.join("\n");
-      // 增强：调用栈 + 柱状图
+      // 增强：调用栈 + 柱状图 + 棋盘
       renderStack(step);
       renderBars();
+      renderBoard(step);
     }
 
     function escHtml(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
