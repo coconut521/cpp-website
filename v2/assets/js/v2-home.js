@@ -142,7 +142,7 @@
     var box = $("#v2-specials");
     if (!box) return;
     var specials = (window.SPECIAL_PAGES || []).filter(function (s) { return s.file; });
-    var icons = ["bug", "card", "grid", "mine", "book"];
+    var icons = ["bug", "card", "grid", "timeline", "mine", "book"];
     box.innerHTML = specials.map(function (s, i) {
       return '<a class="v2-quest" href="' + esc(s.file) + '">' +
         '<div class="v2-quest-top"><span class="v2-quest-no">SIDE ' + String(i + 1).padStart(2, "0") + "</span>" +

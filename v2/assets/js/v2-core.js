@@ -265,9 +265,10 @@
   /* ============================================================
    * 3. 章节页：Listing 工具栏 + 输出终端
    * ============================================================ */
-  function upgradeListings(main, label) {
+  function upgradeListings(main, label, meta) {
     var chapterNo = CHAPTER_ID ? parseInt(CHAPTER_ID.slice(2), 10) : 1;
     var prefix = label || String(chapterNo).padStart(2, "0");
+    var metaText = meta || "C++17";
     $$(".example-card", main).forEach(function (card, i) {
       if (card.getAttribute("data-v2-listing") === "1") return;
       var pre = $("pre.ex-code", card);
@@ -282,7 +283,7 @@
         '<div class="v2-listing-head">' +
           '<div class="v2-listing-id">LISTING ' + prefix + "." + (i + 1) + "</div>" +
           '<div class="v2-listing-file">main.cpp</div>' +
-          '<div class="v2-listing-meta">' + lines + " 行 · C++17</div>" +
+          '<div class="v2-listing-meta">' + lines + " 行 · " + metaText + "</div>" +
           '<div class="v2-listing-tools"></div>' +
         "</div>" +
         '<div class="v2-listing-body"></div>';
@@ -483,6 +484,14 @@
     intro.parentNode.insertBefore(race, intro.nextSibling);
   }
 
+  /* 紧跟潮流：版本铁轨已是页面自有组件，v2 只补专页头 + Listing 检查器 */
+  function initModernPage(main) {
+    var cards = $$(".example-card", main).length;
+    insertSpecialHead(main, "modern", cards || null, cards ? "例" : null);
+    upgradeListings(main, "MOD", "现代 C++");
+    wrapTables(main);
+  }
+
   function initSpecialPage() {
     var main = $("main.container");
     if (!main) return;
@@ -493,6 +502,7 @@
     else if (HERE === "cheatsheets.html") initCheatsheetsPage(main);
     else if (HERE === "exam-pitfalls.html") initPitfallsPage(main);
     else if (HERE === "sorting.html") initSortingPage(main);
+    else if (HERE === "modern.html") initModernPage(main);
     else if (HERE === "classroom.html" || HERE.indexOf("classroom-") === 0) initClassroomPage(main);
   }
 
@@ -744,7 +754,7 @@
     var main = $("main.container");
     if (main && !main.id) main.id = "v2-main";
     if (CHAPTER_ID && main && main.classList.contains("chapter")) initChapterPage();
-    else if (HERE === "errors.html" || HERE === "cheatsheets.html" || HERE === "exam-pitfalls.html" || HERE === "sorting.html" || HERE === "classroom.html" || HERE.indexOf("classroom-") === 0) initSpecialPage();
+    else if (HERE === "errors.html" || HERE === "cheatsheets.html" || HERE === "exam-pitfalls.html" || HERE === "sorting.html" || HERE === "modern.html" || HERE === "classroom.html" || HERE.indexOf("classroom-") === 0) initSpecialPage();
     polishHeaderButtons();
     initPalette();
   }

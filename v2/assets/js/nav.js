@@ -72,6 +72,7 @@
           '<a href="' + prefix + 'errors.html"' + (here === "errors.html" ? ' class="active"' : "") + '>错误</a>' +
           '<a href="' + prefix + 'cheatsheets.html"' + (here === "cheatsheets.html" ? ' class="active"' : "") + '>速查</a>' +
           '<a href="' + prefix + 'sorting.html"' + (here === "sorting.html" ? ' class="active"' : "") + '>排序</a>' +
+          '<a href="' + prefix + 'modern.html"' + (here === "modern.html" ? ' class="active"' : "") + '>潮流</a>' +
           '<a href="' + prefix + 'exam-pitfalls.html"' + (here === "exam-pitfalls.html" ? ' class="active"' : "") + '>易错</a>' +
           '<a href="' + prefix + 'classroom.html"' + (here === "classroom.html" || here === "classroom-20261115.html" ? ' class="active"' : "") + '>课堂</a>' +
         "</nav>" +

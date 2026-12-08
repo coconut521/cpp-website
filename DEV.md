@@ -21,6 +21,7 @@ All development documentation in this repository is written in English. The site
 index.html                     Classic home
 errors.html                    Classic compiler-error museum
 sorting.html                   Classic sorting topic
+modern.html                    Classic modern-C++ evolution topic (C++20/23/26)
 cheatsheets.html               Classic cheat sheets
 exam-pitfalls.html             Classic exam pitfalls + bug hunt
 chapters/ch01...ch12.html      Classic lecture chapters
@@ -136,6 +137,7 @@ v2 pages reuse the original chapter/special content and load a v2 layer after th
 | Stepper | `interactive.js` supports line highlight, variable table, console, auto-play/speed, call stack (`step.stack`), bars (`vars["a[]"]`, `cmp`, `pivot`) and a board panel (`step.board`: `{ n, queens, row, try, hit, done }`, used by the N-queens card) |
 | Parsons | `.widget-parsons` + `script.parsons-data`; two-column pool/target; drag or arrow buttons; first wrong line is reported |
 | Sorting sandbox | `.widget-sortsandbox` + optional `script.sandbox-data` (`{ "values": [...] }`); drag cards to swap or insert-shift, double-click edits values, draggable/resizable boxes highlight covered cards, arrows snap to slots; geometry stored in rem units so it tracks root font-size (presentation mode). Lives on `sorting.html#sort-sandbox` and in the 2026-12-05 lecture page |
+| Modern C++ topic | `modern.html` covers C++20/23/26 evolution with old-vs-new comparisons (`md-oldnew` panels), "why it appeared" callouts (`md-why`), a CSS version rail (`md-hero`/`md-station`) and version pills. Special-page id `modern` (`sc-indigo` gradient). No online-run buttons by design (modern syntax is excluded by the `cpp-run.js` heuristic). v2 adds the special head via `initModernPage` in `v2-core.js` and `upgradeListings` accepts an optional meta label for the listing header |
 | Multi-blank quiz | `mfill` questions: `code` with `____` holes plus `blanks[]`; validator checks the count |
 | Pointer diagram | `.widget-ptrviz` + `script.ptrviz-data`; field name must be `frames`, not `steps`; `"null"` draws a null badge; `freed` draws a dangling red dashed arrow |
 | Exam builder | Teacher panel uses `QUIZBANK_DATA`, `PITFALLS_DATA[].quiz` and `BUGHUNT_DATA`; data scripts are injected on demand; print CSS prints only the overlay |

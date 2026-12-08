@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>紧跟潮流 | 大学C++离线助教</title>
+<script src="assets/js/theme-init.js"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  /* ============ 本页专属设计：「版本铁轨」主题 ============
+     目的：突出"追赶时代潮流"——站牌 = 版本，铁轨 = 演进线。
+     颜色全部走全局变量 + 本页 --md-* 变量，暗色自动适配。 */
+  :root {
+    --md-indigo: #4f46e5;  --md-indigo-soft: #eef2ff;
+    --md-cyan:   #0e7490;  --md-cyan-soft:   #ecfeff;
+    --md-violet: #a21caf;  --md-violet-soft: #fdf4ff;
+    --md-oldink: #9a3412;  --md-old-soft:   #fff7ed;
+  }
+  html[data-theme="dark"] {
+    --md-indigo: #a5b4fc;  --md-indigo-soft: #26243d;
+    --md-cyan:   #67e8f9;  --md-cyan-soft:   #0e2a33;
+    --md-violet: #e879f9;  --md-violet-soft: #331633;
+    --md-oldink: #fdba74;  --md-old-soft:   #33200f;
+  }
+
+  /* ---- 首屏：宣言 + 版本铁轨 ---- */
+  .md-hero {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--md-indigo-soft), var(--surface) 55%, var(--md-cyan-soft));
+    padding: 20px 22px 8px;
+    margin: 0 0 18px;
+  }
+  .md-hero-kicker {
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    letter-spacing: .18em;
+    color: var(--md-indigo);
+  }
+  .md-hero-line { font-size: 1.28rem; font-weight: 700; margin: .45em 0 .2em; }
+  .md-hero-sub  { color: var(--text-muted); font-size: .92rem; margin: 0 0 14px; }
+  .md-scope {
+    border: 1px dashed var(--md-indigo);
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    margin: 0 0 14px;
+    font-size: .93rem;
+  }
+  .md-scope b { color: var(--md-indigo); }
+  .md-rail {
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 2px 0 12px;
+  }
+  .md-station {
+    position: relative;
+    flex: 1;
+    min-width: 86px;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 2px;
+    padding: 0 6px 2px;
+    text-decoration: none;
+    color: var(--text-muted);
+  }
+  .md-station::before {           /* 铁轨：站与站之间由各站自己补线 */
+    content: "";
+    position: absolute;
+    top: 13px; left: 0; right: 0;
+    height: 2px;
+    background: var(--border-strong);
+  }
+  .md-station:first-child::before { left: 50%; }
+  .md-station:last-child::before  { right: 50%; }
+  .md-station:hover { text-decoration: none; }
+  .md-station:hover .md-st-dot { transform: scale(1.3); }
+  .md-st-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--border-strong);
+    margin-bottom: 4px;
+    z-index: 1;
+    transition: transform .25s ease;
+  }
+  .md-st-year { font-family: var(--font-mono); font-size: .64rem; letter-spacing: .06em; }
+  .md-st-name { font-weight: 700; color: var(--text); font-size: .86rem; white-space: nowrap; }
+  .md-st-tag  { font-size: .66rem; color: var(--text-muted); white-space: nowrap; }
+  .md-station.md-hit20 .md-st-dot  { background: var(--md-indigo); border-color: var(--md-indigo); }
+  .md-station.md-hit20 .md-st-tag  { color: var(--md-indigo); }
+  .md-station.md-hit23 .md-st-dot  { background: var(--md-cyan); border-color: var(--md-cyan); }
+  .md-station.md-hit23 .md-st-tag  { color: var(--md-cyan); }
+  .md-station.md-now .md-st-dot    { background: var(--md-violet); border-color: var(--md-violet); }
+  .md-station.md-now .md-st-tag    { color: var(--md-violet); font-weight: 600; }
+  .md-station.md-now .md-st-name::after {
+    content: "NOW";
+    font-family: var(--font-mono);
+    font-size: .54rem;
+    letter-spacing: .1em;
+    color: var(--md-violet);
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  @keyframes md-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 transparent; }
+    50%      { box-shadow: 0 0 0 6px var(--md-violet-soft); }
+  }
+  .md-station.md-now .md-st-dot { animation: md-pulse 2.6s ease-in-out infinite; }
+
+  /* ---- 版本徽章（标题 / 卡片通用） ---- */
+  .md-pill {
+    display: inline-block;
+    vertical-align: middle;
+    font-family: var(--font-mono);
+    font-size: .62rem;
+    letter-spacing: .12em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-left: 10px;
+    transform: translateY(-2px);
+    white-space: nowrap;
+  }
+  .md-pill-20 { color: var(--md-indigo); border: 1px solid var(--md-indigo); background: var(--md-indigo-soft); }
+  .md-pill-23 { color: var(--md-cyan);   border: 1px solid var(--md-cyan);   background: var(--md-cyan-soft); }
+  .md-pill-26 { color: var(--md-violet); border: 1px solid var(--md-violet); background: var(--md-violet-soft); }
+
+  /* ---- 签名组件：旧写法 → 新写法 对照面板 ---- */
+  .md-oldnew {
+    display: grid;
+    grid-template-columns: 1fr 46px 1fr;
+    gap: 10px;
+    align-items: stretch;
+    margin: 14px 0;
+  }
+  .md-col { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; min-width: 0; }
+  .md-old { background: var(--md-old-soft); }
+  .md-new { background: var(--md-indigo-soft); border-color: var(--md-indigo); }
+  .md-new.md-c23 { background: var(--md-cyan-soft);   border-color: var(--md-cyan); }
+  .md-new.md-c26 { background: var(--md-violet-soft); border-color: var(--md-violet); }
+  .md-chip {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: .62rem;
+    letter-spacing: .1em;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    color: var(--md-oldink);
+    background: var(--surface);
+    border: 1px solid currentColor;
+  }
+  .md-new .md-chip        { color: var(--md-indigo); }
+  .md-new.md-c23 .md-chip { color: var(--md-cyan); }
+  .md-new.md-c26 .md-chip { color: var(--md-violet); }
+  .md-col pre code { background: var(--surface); font-size: .82rem; }
+  .md-col .md-frag {
+    display: block;
+    font-size: .74rem;
+    color: var(--text-muted);
+    margin: 8px 0 0;
+  }
+  .md-arrow {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 8px;
+    color: var(--md-indigo);
+  }
+  .md-arrow-i {                     /* 纯 CSS 长箭头：线 + 箭头尖 */
+    position: relative;
+    width: 30px; height: 2px;
+    background: var(--md-indigo);
+  }
+  .md-arrow-i::after {
+    content: "";
+    position: absolute;
+    right: -1px; top: -4px;
+    width: 9px; height: 9px;
+    border-top: 2px solid var(--md-indigo);
+    border-right: 2px solid var(--md-indigo);
+    transform: rotate(45deg);
+  }
+  .md-arrow span {
+    font-family: var(--font-mono);
+    font-size: .58rem;
+    letter-spacing: .15em;
+    color: var(--text-muted);
+  }
+
+  /* ---- 签名组件：「为什么出现」注解块 ---- */
+  .md-why {
+    border-left: 3px solid var(--md-indigo);
+    background: var(--md-indigo-soft);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 10px 14px 10px 12px;
+    margin: 12px 0;
+  }
+  .md-why-chip {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: .6rem;
+    letter-spacing: .14em;
+    font-weight: 700;
+    color: var(--md-indigo);
+  }
+  .md-why p { margin: 4px 0 0; font-size: .93rem; }
+  .md-why.md-c23 { border-color: var(--md-cyan);   background: var(--md-cyan-soft); }
+  .md-why.md-c23 .md-why-chip { color: var(--md-cyan); }
+  .md-why.md-c26 { border-color: var(--md-violet); background: var(--md-violet-soft); }
+  .md-why.md-c26 .md-why-chip { color: var(--md-violet); }
+
+  /* 对照总表：行内 code 不折行（放不下由滚动容器滚） */
+  .md-map td code { white-space: nowrap; }
+  .tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  /* Parsons 长代码行防溢出：列允许收缩、代码行换行（保留缩进）。
+     全局 .parsons-code 是 white-space:pre，超长行会把 1fr 列的 min-content 撑爆。 */
+  .widget-parsons .parsons-col { min-width: 0; }
+  .widget-parsons .parsons-code { white-space: pre-wrap; word-break: break-word; overflow-x: hidden; }
+
+  @media (max-width: 760px) {
+    .md-oldnew { grid-template-columns: 1fr; }
+    .md-arrow  { flex-direction: row; padding: 2px 0; }
+    .md-arrow-i { transform: rotate(90deg); }
+    .md-station { min-width: 78px; }
+    .md-hero { padding: 16px 14px 6px; }
+  }
+  @media print {
+    .md-hero { background: var(--surface); }
+    .md-station.md-now .md-st-dot { animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .md-station.md-now .md-st-dot { animation: none; }
+    .md-st-dot { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main class="container">
+
+  <p class="crumbs"><a href="index.html">首页</a> / 紧跟潮流</p>
+
+  <header>
+    <h1>紧跟潮流</h1>
+    <p class="muted"><b>C++20 / 23 / 26 新特性全景</b>：概念、范围、协程、模块、三路比较、print、expected、deducing this、反射、契约……每个新写法都配<b>旧代码对照</b>与「为什么出现」的演进分析。本页代码面向新标准（需 <code>-std</code> 开关），不配备在线运行。</p>
+  </header>
+
+  <!-- 课程范围提示 -->
+  <div class="md-scope"><b>课程范围：</b>「人工智能 C++」与「C++ 程序设计基础」课程的同学<b>无需学习此页面</b>——本页是面向 C++20/23/26 新标准的拓展阅读，不属于两门课程的教学与考试范围。</div>
+
+  <!-- 首屏：宣言 + 版本铁轨 -->
+  <section class="md-hero">
+    <div class="md-hero-kicker">MODERN C++ · TREND TRACK</div>
+    <p class="md-hero-line">每一个新写法，都是对一段旧痛点的回答。</p>
+    <p class="md-hero-sub">这条铁轨上没有「炫技」：从 1998 到 2026，每一站都在偿还上一站欠下的债。点击站牌直达对应章节，从下一节开始学会问三个问题——<b>它替代了什么旧写法？它把哪类错误挪到了编译期？它让哪类代码不用再写？</b></p>
+    <nav class="md-rail" aria-label="C++ 版本时间线">
+      <a class="md-station" href="#md-sec-era" title="C++98 / 03 / 11 / 14 / 17：演进全景">
+        <span class="md-st-dot"></span><span class="md-st-year">1998</span><span class="md-st-name">C++98</span><span class="md-st-tag">类·模板·STL</span>
+      </a>
+      <a class="md-station" href="#md-sec-era" title="C++03：缺陷修订">
+        <span class="md-st-dot"></span><span class="md-st-year">2003</span><span class="md-st-name">C++03</span><span class="md-st-tag">缺陷修订</span>
+      </a>
+      <a class="md-station" href="#md-sec-era" title="C++11：现代化起点">
+        <span class="md-st-dot"></span><span class="md-st-year">2011</span><span class="md-st-name">C++11</span><span class="md-st-tag">auto·移动·并发</span>
+      </a>
+      <a class="md-station" href="#md-sec-era" title="C++14：小步完善">
+        <span class="md-st-dot"></span><span class="md-st-year">2014</span><span class="md-st-name">C++14</span><span class="md-st-tag">泛型 lambda</span>
+      </a>
+      <a class="md-station" href="#md-sec-era" title="C++17：表达力升级">
+        <span class="md-st-dot"></span><span class="md-st-year">2017</span><span class="md-st-name">C++17</span><span class="md-st-tag">结构化绑定·optional</span>
+      </a>
+      <a class="md-station md-hit20" href="#md-sec-20" title="C++20：四大件">
+        <span class="md-st-dot"></span><span class="md-st-year">2020</span><span class="md-st-name">C++20</span><span class="md-st-tag">四大件</span>
+      </a>
+      <a class="md-station md-hit23" href="#md-sec-23" title="C++23：日常书写打磨">
+        <span class="md-st-dot"></span><span class="md-st-year">2024</span><span class="md-st-name">C++23</span><span class="md-st-tag">print·expected</span>
+      </a>
+      <a class="md-station md-now" href="#md-sec-26" title="C++26：反射与契约（已冻结特性）">
+        <span class="md-st-dot"></span><span class="md-st-year">2026</span><span class="md-st-name">C++26</span><span class="md-st-tag">反射·契约</span>
+      </a>
+    </nav>
+  </section>
+
+  <!-- ================= 0. 学习目标 ================= -->
+  <section class="card">
+    <h2 style="margin-top:0">学习目标</h2>
+    <ul>
+      <li>说出每个新写法<b>替代了什么旧写法、解决了什么旧痛点</b>——本页每一节都按「旧 → 新 → 为什么」展开。</li>
+      <li>认全 C++20「四大件」（concepts / ranges / coroutines / modules）的概念与最常用用法，能在别人的新代码里读出它们。</li>
+      <li>掌握 C++23 的高频新件：<code>print/println</code>、<code>expected</code>、deducing this、<code>enumerate/zip/ranges::to</code>、<code>generator</code>。</li>
+      <li>了解 C++26 已冻结的方向：反射、契约、<code>std::execution</code> 等，看到新闻能对上号。</li>
+      <li>建立「版本纪律」意识：考试与工程里知道什么时候必须用旧写法、什么时候可以尝新。</li>
+    </ul>
+    <p class="small muted">前置知识：<a href="chapters/ch09-move-smart-pointers.html">第9章 移动语义与智能指针</a>、<a href="chapters/ch10-templates-stl.html">第10章 模板与 STL</a>、<a href="chapters/ch12-lambda-modern-cpp.html">第12章 Lambda 与现代 C++</a>（C++11/14/17 基础都在那里）。</p>
+  </section>
+
+  <!-- ================= 1. 演进全景 ================= -->
+  <h2 id="md-sec-era">1. 演进全景：语言为什么长成今天的样子</h2>
+  <p>C++ 从 2011 年起保持<b>每三年一个版本</b>的列车时刻表。语法从来不是凭空增加的——每个新写法背后，都是三类持续升级的压力在推动：</p>
+  <div class="tbl-scroll">
+  <table class="data-table">
+    <tr><th>压力来源</th><th>典型问题</th><th>标准里的回应</th></tr>
+    <tr><td><b>硬件</b></td><td>多核普及、缓存层次、SIMD 向量</td><td>C++11 线程内存模型 → C++20 原子等待/信号量 → C++26 <code>std::simd</code>；<code>span</code>/<code>flat_map</code> 呼应缓存友好</td></tr>
+    <tr><td><b>软件规模</b></td><td>编译时间失控、接口边界模糊、错误处理不统一</td><td><code>modules</code>（编译时间）、<code>concepts</code>/<code>contracts</code>（接口约束）、<code>expected</code>（错误处理）</td></tr>
+    <tr><td><b>语言使用者</b></td><td>错误信息不可读、初学者坑多、表达力被 Python 等语言比下去</td><td><code>concepts</code>（报错直指约束）、<code>ranges</code>/<code>enumerate</code>/<code>zip</code>/<code>print</code>（把惯用法变成一行）</td></tr>
+  </table>
+  </div>
+  <div class="md-why"><span class="md-why-chip">WHY · 读新特性的三个问题</span>
+    <p>后面每一节都按同一副眼镜来读：<b>① 它替代的旧写法错在哪？② 它把哪类错误从运行期挪到了编译期？③ 它让哪类代码不用再写？</b>三问都能答上，这个特性才算学会；一问答不上，就说明还只是背了语法。</p>
+  </div>
+
+  <div class="tbl-scroll">
+  <table class="data-table">
+    <tr><th>年份</th><th>版本</th><th>主线</th><th>代表性新特性</th><th>回应的问题</th></tr>
+    <tr><td>1998</td><td><b>C++98</b></td><td>定调</td><td>类、模板、STL、异常、命名空间</td><td>把「C with Classes」变成有标准库的工业语言</td></tr>
+    <tr><td>2003</td><td>C++03</td><td>修订</td><td>缺陷报告汇总、<code>vector&lt;bool&gt;</code> 等修补</td><td>还 98 的技术债，无新语法</td></tr>
+    <tr><td>2011</td><td><b>C++11</b></td><td>现代化</td><td><code>auto</code>、lambda、移动语义、智能指针、线程与内存模型、range-for、<code>nullptr</code></td><td>多核时代 + 「让 C++ 重新好写」</td></tr>
+    <tr><td>2014</td><td>C++14</td><td>完善</td><td>泛型 lambda、函数返回值推导、<code>constexpr</code> 放宽</td><td>给 11 擦亮边角</td></tr>
+    <tr><td>2017</td><td><b>C++17</b></td><td>表达力</td><td>结构化绑定、<code>optional/variant/any</code>、if 带初始化、<code>string_view</code>、CTAD、折叠表达式、文件系统</td><td>让类型系统替人记账</td></tr>
+    <tr><td>2020</td><td><b>C++20</b></td><td>四大件</td><td>concepts、ranges、coroutines、modules、<code>&lt;=&gt;</code>、指定初始化器、<code>format</code>、<code>span</code>、<code>jthread</code></td><td>十年一遇的大版本：模板可用性、迭代器繁琐、异步失控、头文件复制粘贴</td></tr>
+    <tr><td>2024</td><td><b>C++23</b></td><td>顺滑</td><td><code>print/println</code>、<code>expected</code>、deducing this、<code>generator</code>、<code>flat_map</code>、<code>enumerate/zip</code></td><td>把 20 的机制补齐库、把日常书写磨顺</td></tr>
+    <tr><td>2026</td><td><b>C++26</b></td><td>正确性</td><td>contracts、reflection、<code>std::execution</code>、<code>std::simd</code>、<code>#embed</code>、pack indexing</td><td>把「约定」写进语言、把重复劳动交回编译器</td></tr>
+  </table>
+  </div>
+  <div class="note"><b>想在本地试试新写法：</b><code>g++ main.cpp -std=c++20</code>（或 <code>-std=c++23</code>）；较新的 GCC（14+）/Clang（20+）已接受 <code>-std=c++26</code>；MSVC 用 <code>/std:c++20</code> 或 <code>/std:c++latest</code>。同一特性在不同编译器上的落地进度不一样，动手前查 cppreference 的 <b>Compiler Support</b> 表（第 6 节有取用建议）。本站其余章节为了照顾考试环境统一用 C++11/14 兼容写法；只有本页专门讲新标准。</div>
+
+  <!-- ================= 2. C++20 ================= -->
+  <h2 id="md-sec-20">2. C++20：「四大件」与语言的第二次现代化 <span class="md-pill md-pill-20">C++20</span></h2>
+  <p>如果说 C++11 解决的是「写起来累」，C++20 解决的是<b>「用模板难受、迭代器啰嗦、异步失控、头文件拖慢编译」</b>这四笔旧债——对应四大语言特性 concepts、ranges、coroutines、modules。四件之外，还有一批「小而高频」的改进：三路比较、指定初始化器、<code>constexpr</code> 再解放，以及一整批实用标准库。</p>
+
+  <h3>2.1 概念 Concepts：给模板装上「报名条件」</h3>
+  <p>模板从 C++98 起就是<b>「先写后验」</b>：函数体里想怎么用 <code>T</code> 都行，直到有人用错误的类型实例化，编译器才在模板深处爆出一屏错误——错误发生在「别人的代码」里，初学者通常只敢删掉重试。<b>concept</b> 把「我能接受什么类型」从隐式约定升级成显式声明：</p>
+  <div class="md-oldnew">
+    <div class="md-col md-old"><span class="md-chip">旧 · ≤C++17</span>
+      <pre><code class="cpp">template &lt;typename T&gt;                    // 什么都能传，错了才爆
+T maxi(T a, T b) { return a &gt; b ? a : b; }
+
+maxi(2, 3.5);   // 编译器在模板深处报一大屏错误</code></pre>
+      <span class="md-frag">片段：错误信息指向模板内部，与调用点隔了十万八千里。</span>
+    </div>
+    <div class="md-arrow" aria-hidden="true"><span class="md-arrow-i" aria-hidden="true"></span><span>演进</span></div>
+    <div class="md-col md-new"><span class="md-chip">新 · C++20</span>
+      <pre><code class="cpp">template &lt;std::integral T&gt;               // 先声明：只收整数
+T maxi(T a, T b) { return a &gt; b ? a : b; }
+
+maxi(2, 3.5);   // 一行报错：约束 std::integral&lt;T&gt; 未满足</code></pre>
+      <span class="md-frag">约束不满足时，模板直接从重载集中出局——错误指向约束本身。</span>
+    </div>
+  </div>
+  <div class="md-why"><span class="md-why-chip">WHY · 为什么出现这种写法</span>
+    <p>concepts 一笔把「错误位置」从实例化深处挪回声明处：约束是一份<b>活文档</b>（读函数签名就知道能传什么），也是编译期检查器。它还有进阶玩法——<code>requires</code> 子句可以放在函数上参与重载决议（更受限的版本优先），<code>requires</code> 表达式可以检测「这个类型有没有某成员」：</p>
+    <pre><code class="cpp">template &lt;class T&gt;
+concept HasSize = requires(T t) { { t.size() } -&gt; std::convertible_to&lt;std::size_t&gt;; };
+
+template &lt;class T&gt; void report(const T&amp; v) requires HasSize&lt;T&gt; { /* 用 v.size() */ }</code></pre>
+  </div>
+
+  <article class="example-card" id="md-ex-01">
+    <div class="ex-head">
+      <h3 class="ex-title">示例1：概念检查——编译器视角逐步执行</h3>
+      <div class="ex-meta"><span class="md-pill md-pill-20">C++20</span><span class="tag">需 -std=c++20</span><span class="tag amber">对照旧写法</span></div>
+    </div>
+    <p>下面这张卡的逐步执行模拟的是<b>编译器做约束检查的过程</b>（示意）：约束通过则正常实例化；无约束的旧写法，则连 <code>double</code> 都照单全收。</p>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+#include &lt;concepts&gt;
+
+template &lt;typename T&gt;              // 旧写法：无约束，谁来都能实例化
+int sum_native(T a, T b) {
+    return static_cast&lt;int&gt;(a + b);
+}
+
+template &lt;std::integral T&gt;         // 新写法：先把「只收整数」写进声明
+int sum_integral(T a, T b) {
+    return a + b;
+}
+
+int main() {
+    std::cout &lt;&lt; sum_integral(2, 3) &lt;&lt; "\n";
+    std::cout &lt;&lt; sum_native(2.5, 3.7) &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">5
+6</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>逐行解释</h4>
+      <ul>
+        <li><b>第4~7行</b>：旧写法。没有约束，<code>double</code> 也能实例化；<code>static_cast&lt;int&gt;</code> 是作者亲手「掰」类型——6.2 变 6，静默通过。</li>
+        <li><b>第9行</b>：新写法。<code>std::integral</code> 是标准库自带的 concept（还有 <code>std::floating_point</code>、<code>std::same_as</code>、<code>std::convertible_to</code>、<code>std::invocable</code> 等）。</li>
+        <li><b>第15~16行</b>：两个调用对比——一个走了约束检查，一个完全无人拦截。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>延伸</h4>
+      <ul>
+        <li>自定 concept 就是一个 <code>bool</code> 编译期谓词：<code>template &lt;class T&gt; concept Score = std::integral&lt;T&gt; || std::floating_point&lt;T&gt;;</code></li>
+        <li>缩写形式：<code>void f(std::integral auto x)</code>——不写 <code>template</code> 头也能加约束。</li>
+      </ul>
+    </div>
+    <script type="application/json" class="ex-steps">{ "steps": [
+      { "line": 9, "vars": {}, "out": "", "note": "编译器视角：准备实例化 sum_integral，先检查调用实参满足约束" },
+      { "line": 15, "vars": { "T": "int" }, "out": "", "note": "实参 int 是整数类型 → std::integral<T> 成立，模板参与重载" },
+      { "line": 11, "vars": { "T": "int", "a": "2", "b": "3" }, "out": "", "note": "约束通过，正常实例化并调用" },
+      { "line": 15, "vars": { "T": "int" }, "out": "5", "note": "sum_integral(2, 3) 返回 5" },
+      { "line": 16, "vars": { "T": "double" }, "out": "", "note": "sum_native(2.5, 3.7)：无约束模板照单全收——没有任何拦截" },
+      { "line": 6, "vars": { "T": "double", "a": "2.5", "b": "3.7" }, "out": "", "note": "a+b = 6.2，static_cast<int> 掰成 6：静默通过，无人提醒" },
+      { "line": 16, "vars": {}, "out": "6", "note": "输出 6 —— 旧写法的错连一点声响都没有" },
+      { "line": 9, "vars": {}, "out": "", "note": "对照：假如把第 16 行改成 sum_integral(2.5, 3.7)，约束检查失败、模板出局，报错直指这一行的 std::integral——这正是概念要给用户的错误信息" }
+    ] }</script>
+  </article>
+
+  <h3>2.2 范围 Ranges：从「迭代器配对」到「一条流水线」</h3>
+  <p>1998 年的 STL 用<b>迭代器</b>表达「一段数据」：通用，但啰嗦——<code>sort(v.begin(), v.end())</code>、手写中间循环、临时容器手动搬运。C++20 的 ranges 从两头下手：算法收容器本身（<code>std::ranges::sort(v)</code>，还支持<b>投影</b>），处理步骤用 <code>|</code> 串成<b>视图流水线</b>——filter、transform 各管一段，<b>惰性</b>逐元素产出，中间不落容器。</p>
+  <div class="md-why"><span class="md-why-chip">WHY · 为什么出现这种写法</span>
+    <p>核心是让「<b>做什么</b>」从「<b>怎么迭代</b>」里解放出来：<code>sort(v.begin(), v.end())</code> 暴露的是机制，<code>ranges::sort(v)</code> 表达的是意图；手写循环暴露的是下标搬运，<code>v | filter | transform</code> 表达的是数据流。惰性还有个隐性收益：拿 <code>views::iota(1)</code> 这样的<b>无限序列</b>接 <code>take(5)</code>，只算前五个——「先声明无限，再按需取用」在旧式循环里要靠边界条件人肉保证。</p>
+  </div>
+
+  <article class="example-card" id="md-ex-02">
+    <div class="ex-head">
+      <h3 class="ex-title">示例2：ranges 流水线（惰性逐元素）</h3>
+      <div class="ex-meta"><span class="md-pill md-pill-20">C++20</span><span class="tag">需 -std=c++20</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+#include &lt;ranges&gt;
+
+int main() {
+    std::vector&lt;int&gt; v{8, 3, 9, 1, 5, 7};
+
+    std::ranges::sort(v);                    // 不再写 begin() / end()
+
+    for (int x : v
+              | std::views::filter([](int n) { return n % 2 == 1; })
+              | std::views::transform([](int n) { return n * 10; })) {
+        std::cout &lt;&lt; x &lt;&lt; "\n";              // 惰性：边筛边乘边打印
+    }
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">10
+30
+50
+70
+90</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>逐行解释</h4>
+      <ul>
+        <li><b>第9行</b>：<code>std::ranges::sort(v)</code> 直接收容器；投影版可以写 <code>ranges::sort(v, {}, &amp;Student::score)</code> 按成员排——省掉取字段的小 lambda。</li>
+        <li><b>第11~13行</b>：管道从左往右读——「筛出奇数 → 乘 10」。两个 lambda 各管一步，谁也不认识谁。</li>
+        <li><b>第14行</b>：循环每要一个元素，流水线才推进一格——这就是逐步执行里看到的「filter 拦一个、transform 才算一个」。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>C++20 常用视图速览</h4>
+      <ul>
+        <li><code>views::filter / transform / take / drop / take_while / drop_while / reverse</code>——切与变形。</li>
+        <li><code>views::iota(1) / iota(1, 10)</code>——计数序列（可无限）；<code>views::elements&lt;0&gt; / keys / values</code>——拆 pair。</li>
+        <li><code>views::split / join</code>——切分与拼接。<b>enumerate、zip、chunk、slide 等要等 C++23</b>（见第 3 节）。</li>
+      </ul>
+    </div>
+    <script type="application/json" class="ex-steps">{ "steps": [
+      { "line": 9, "vars": { "v[]": "1 3 5 7 8 9" }, "out": "", "note": "ranges::sort 原地排好：1 3 5 7 8 9" },
+      { "line": 11, "vars": { "v[]": "1 3 5 7 8 9" }, "out": "", "note": "for 向流水线伸手要第一个元素——视图这时才开始干活" },
+      { "line": 13, "vars": { "n": "1", "x": "10" }, "out": "", "note": "filter：1 是奇数放行 → transform：1×10 = 10" },
+      { "line": 14, "vars": { "x": "10" }, "out": "10", "note": "打印 10" },
+      { "line": 12, "vars": { "n": "2" }, "out": "", "note": "filter：2 是偶数 → 拦下，transform 根本见不到它" },
+      { "line": 13, "vars": { "n": "3", "x": "30" }, "out": "", "note": "filter：3 放行 → transform：3×10 = 30" },
+      { "line": 14, "vars": { "x": "30" }, "out": "30", "note": "打印 30" },
+      { "line": 12, "vars": { "n": "4" }, "out": "", "note": "filter：4 偶数，拦下" },
+      { "line": 13, "vars": { "n": "5", "x": "50" }, "out": "", "note": "filter：5 放行 → transform：5×10 = 50" },
+      { "line": 14, "vars": { "x": "50" }, "out": "50", "note": "打印 50" },
+      { "line": 12, "vars": { "n": "6" }, "out": "", "note": "filter：6 偶数，拦下" },
+      { "line": 13, "vars": { "n": "7", "x": "70" }, "out": "", "note": "filter：7 放行 → transform：7×10 = 70" },
+      { "line": 14, "vars": { "x": "70" }, "out": "70", "note": "打印 70" },
+      { "line": 12, "vars": { "n": "8" }, "out": "", "note": "filter：8 偶数，拦下" },
+      { "line": 13, "vars": { "n": "9", "x": "90" }, "out": "", "note": "filter：9 放行 → transform：9×10 = 90" },
+      { "line": 14, "vars": { "x": "90" }, "out": "90", "note": "打印 90" },
+      { "line": 11, "vars": {}, "out": "", "note": "流水线榨干，循环结束——视图是惰性的：元素按需逐个产出，没有中间容器" }
+    ] }</script>
+  </article>
+
+  <h3>2.3 三路比较 <code>&lt;=&gt;</code>：一次声明，六个运算符</h3>
+  <p>六个比较运算符手写六份，是 C++98 的样板代码重灾区，更是 bug 温床——写了 <code>&lt;</code> 忘了 <code>==</code>，两处逻辑不一致，排序容器直接乱套。C++17 的 <code>std::tie</code> 缓解了书写，但六个函数仍要逐个声明。<b>三路比较</b>（俗称太空船运算符）把「怎么比」收敛成一次声明：</p>
+  <div class="md-oldnew">
+    <div class="md-col md-old"><span class="md-chip">旧 · ≤C++17</span>
+      <pre><code class="cpp">struct Point { int x, y; };
+
+bool operator==(const Point&amp; a, const Point&amp; b) {
+    return a.x == b.x &amp;&amp; a.y == b.y;
+}
+bool operator!=(const Point&amp; a, const Point&amp; b) {
+    return !(a == b);
+}
+bool operator&lt;(const Point&amp; a, const Point&amp; b) {   // 手写字典序
+    return a.x &lt; b.x || (a.x == b.x &amp;&amp; a.y &lt; b.y);
+}
+// &lt;=  &gt;  &gt;= 还要照抄三份……</code></pre>
+    </div>
+    <div class="md-arrow" aria-hidden="true"><span class="md-arrow-i" aria-hidden="true"></span><span>演进</span></div>
+    <div class="md-col md-new"><span class="md-chip">新 · C++20</span>
+      <pre><code class="cpp">struct Point { int x, y; };
+
+auto operator&lt;=&gt;(const Point&amp;, const Point&amp;) = default; // &lt;  &lt;=  &gt;  &gt;= 一次到位
+bool operator==(const Point&amp;, const Point&amp;)  = default; // ==  != 顺手补上
+
+Point{1,2} &lt; Point{1,3};   // true：按成员字典序</code></pre>
+      <span class="md-frag">default 的 <code>&lt;=&gt;</code> 在未显式声明 <code>==</code> 时还会隐式生成它；工程惯例仍显式写一行 default <code>==</code>，让意图一目了然。</span>
+    </div>
+  </div>
+  <div class="md-why"><span class="md-why-chip">WHY · 为什么出现这种写法</span>
+    <p>语言在这里回答的问题是：<b>能不能让「默认就该对」的事不需要人写？</b>三路比较返回的是 <code>strong_ordering / weak_ordering / partial_ordering</code>（分别对应整数、大小写不敏感字符串、浮点数这三种真实世界的序），<code>&lt;</code> 等关系只是它的衍生物——一处定义，处处一致。手写（非 default）<code>&lt;=&gt;</code> 时必须自己补 <code>==</code>，这是常见的考法/坑点。</p>
+  </div>
+
+  <h3>2.4 协程 Coroutines：语言先行，库后来补</h3>
+  <p>异步的旧范式是<b>回调</b>：一层套一层，状态和错误处理全靠闭包手工传递，「回调地狱」由此得名；用线程硬等又浪费资源。协程把「<b>暂停 / 恢复</b>」做成语言原语——函数里 <code>co_await</code> 一个异步操作，挂起时让出线程，恢复时原地继续，代码重新长得像同步代码：</p>
+  <pre><code class="cpp">// 协程的「肉」只有几行；但 C++20 没有配套外壳，promise_type 得自己写
+MyTask&lt;int&gt; compute() {            // ← 这个外壳在 C++20 里要手写几十行模板
+    int x = co_await step1();      // 挂起：去等异步结果，线程去干别的活
+    co_yield x * 2;                // 暂停：把中间值交出去，下次从这继续
+    co_return done();              // 结束
+}</code></pre>
+  <p class="small muted">↑ 语法示意（不能直接编译）：<code>co_await / co_yield / co_return</code> 三个关键字就是协程的全部「语言部分」。</p>
+  <div class="md-why md-c23"><span class="md-why-chip">WHY · 语言先行，库补齐</span>
+    <p>值得注意的是标准库的节奏：C++20 只给了机制不给箱子——想要一个「能 co_yield 出序列」的生成器，得先手写几十行 <code>promise_type</code> 外壳，工程里只能靠 cppcoro 等第三方库。直到 C++23 才有官方的 <code>std::generator</code>（第 3.5 节）。<b>这是标准委员会「语言先行、库补齐」演进模式的活例子</b>：先钉住语言语义，库在下一班车补齐。</p>
+  </div>
+
+  <h3>2.5 模块 Modules：告别 <code>#include</code> 的复制粘贴</h3>
+  <p><code>#include</code> 是<b>文本复制</b>：每个翻译单元都重抄一遍 <code>&lt;iostream&gt;</code> 的几万行，项目一大编译时间以分钟计；宏还会顺着 include 链泄漏到全局。模块把「接口」变成<b>编译产物</b>：</p>
+  <pre><code class="cpp">// math.ixx（MSVC）或 math.cppm（Clang）——模块接口单元
+export module math;                // 对外只发布这一个名字
+export int add(int a, int b) {     // export：跨模块可见
+    return a + b;
+}
+
+// main.cpp
+import math;                       // 不复制文本，导入的是编译好的接口
+int main() { return add(2, 3); }</code></pre>
+  <p class="small muted">↑ 模块示意：不同编译器的文件后缀与编译开关至今仍在统一中。</p>
+  <div class="md-why"><span class="md-why-chip">WHY · 为什么出现这种写法</span>
+    <p>模块是回应「软件规模」压力最直接的一笔：<code>import</code> 不重新解析源文本，编译一次反复使用；宏、实现细节默认不出模块边界。<b>它也是新特性里落地最慢的一个</b>——构建系统（CMake/Ninja）、包管理、编译器三方至今仍在磨合。所以本页如实标注：方向已定（C++23 还有 <code>import std;</code>，第 3.6 节），日用尚早。</p>
+  </div>
+
+  <h3>2.6 指定初始化器与 constexpr 再解放</h3>
+  <p>聚合类型 <code>{2026, 12, 8}</code> 的三个值靠<b>位置</b>自证身份——第三个是月还是日？答错没人拦。C++20 的<b>指定初始化器</b>把位置升级成名字：</p>
+  <div class="md-oldnew">
+    <div class="md-col md-old"><span class="md-chip">旧 · ≤C++17</span>
+      <pre><code class="cpp">struct Date { int year, month, day; };
+
+Date d{2026, 12, 8};   // 第三个是日还是月？
+Date e{12, 8, 2026};   // 写反了也能编译，数据全错</code></pre>
+    </div>
+    <div class="md-arrow" aria-hidden="true"><span class="md-arrow-i" aria-hidden="true"></span><span>演进</span></div>
+    <div class="md-col md-new"><span class="md-chip">新 · C++20</span>
+      <pre><code class="cpp">struct Date { int year, month, day; };
+
+Date d{ .year = 2026, .month = 12, .day = 8 };
+Date e{ .month = 12 };            // 漏掉的成员零初始化
+Date f{ .day = 8, .year = 2026 }; // 乱序 → 编译错误</code></pre>
+    </div>
+  </div>
+  <div class="md-why"><span class="md-why-chip">WHY · 为什么出现这种写法</span>
+    <p>C++20 特意比 C99 更严：<b>必须按成员声明顺序写</b>，跳过可以、乱序不行。多付一点书写成本，换的是「读代码的人不用翻结构体定义」——又是把错误前移到编译期的一笔。</p>
+  </div>
+  <p><b>constexpr 的第二次解放</b>：C++11 的 <code>constexpr</code> 只说「<i>可以</i>在编译期算」，编译器仍有权拖到运行期；「必须编译期」的语义只能用宏或模板元编程硬凑。C++20 补齐了这组关键字：</p>
+  <div class="md-oldnew">
+    <div class="md-col md-old"><span class="md-chip">旧 · ≤C++17</span>
+      <pre><code class="cpp">#define SQ(x) ((x) * (x))        // 宏：无类型检查
+// 想强制编译期求值？没有语法，只能 static_assert 兜底
+static_assert(SQ(4) == 16);</code></pre>
+    </div>
+    <div class="md-arrow" aria-hidden="true"><span class="md-arrow-i" aria-hidden="true"></span><span>演进</span></div>
+    <div class="md-col md-new"><span class="md-chip">新 · C++20</span>
+      <pre><code class="cpp">consteval int sq(int x) { return x * x; }  // 只许编译期调用
+constinit int N = sq(4);                   // 静态存储，编译期初始化
+constexpr virtual int f() const;           // 虚函数、new/delete
+                                           // 也进 constexpr 了</code></pre>
+    </div>
+  </div>
+  <div class="md-why"><span class="md-why-chip">WHY · 为什么出现这种写法</span>
+    <p><code>consteval</code>（立即函数）把「必须编译期」钉死：传运行期变量直接编译错；<code>constinit</code> 保证静态变量<b>不带静态初始化顺序问题</b>；<code>constexpr</code> 虚函数与动态分配让编译期也能造对象。方向依旧：<b>错误越早发现越便宜</b>，编译期算错是零成本报错。</p>
+  </div>
+
+  <h3>2.7 C++20 标准库精选</h3>
+  <p>四大件之外，C++20 的库更新同样密集。挑高频的列成一张「痛点 → 新工具」对照表：</p>
+  <div class="tbl-scroll">
+  <table class="data-table">
+    <tr><th>新工具</th><th>替代的旧写法 / 痛点</th><th>一句话理由</th></tr>
+    <tr><td><code>std::span</code></td><td><code>const int* p, size_t n</code> 成对出现</td><td>数据+长度打包成一个视图，接口不可能只传一半（见示例3）</td></tr>
+    <tr><td><code>std::format</code></td><td><code>printf</code>（不安全）与 <code>iostream</code>（啰嗦）二选一</td><td><code>{}</code> 占位符编译期检查类型，<code>{:.2f}</code> 又保留格式化表达力；23 的 <code>print/println</code> 在其上再加糖</td></tr>
+    <tr><td><code>std::jthread</code></td><td><code>std::thread</code> 析构不 join 就 terminate</td><td>自动 join + 自带 <code>stop_token</code> 协作取消——「忘记收尾」这类事故被类型抹掉</td></tr>
+    <tr><td>chrono 日历 / 时区</td><td>手算年月日与时区偏移</td><td><code>year_month_day</code>、<code>zoned_time</code> 成为类型，而不是注释</td></tr>
+    <tr><td><code>std::osyncstream</code></td><td>多线程 <code>cout</code> 交错出乱码</td><td>缓冲整块提交，一行输出不再被撕裂</td></tr>
+    <tr><td>原子 wait/notify、<code>semaphore</code> / <code>latch</code> / <code>barrier</code></td><td>自旋轮询浪费 CPU</td><td>回应多核：阻塞等待与阶段同步成为标准原语</td></tr>
+    <tr><td><code>std::popcount / rotl / bit_ceil</code> 等位操作</td><td>各编译器内建函数各自为政</td><td>统一、可移植，还带 <code>constexpr</code>；<code>std::endian</code> 检测字节序</td></tr>
+    <tr><td><code>std::bit_cast</code></td><td><code>memcpy</code> 转位（无类型检查）</td><td>constexpr 的安全位级转换</td></tr>
+    <tr><td><code>std::midpoint / lerp</code></td><td><code>(a + b) / 2</code> 会溢出、<code>a + 0.5*(b-a)</code> 有精度坑</td><td>防溢出、防精度丢失的官方实现</td></tr>
+    <tr><td><code>std::numbers::pi</code> 等</td><td>每个项目自己 <code>#define PI 3.14...</code></td><td>标准数学常量，精度随类型走</td></tr>
+    <tr><td><code>std::source_location</code></td><td><code>__LINE__</code> 宏散落各处</td><td>类型化的「代码位置」，日志与断言自动记录出处</td></tr>
+    <tr><td><code>contains / starts_with / ends_with</code>、<code>erase_if</code></td><td><code>find(...) != npos</code>、手写删除循环</td><td>语义直白的一次调用——把惯用法变成成员函数</td></tr>
+    <tr><td><code>std::to_array</code>、<code>std::assume_aligned</code></td><td>手写模板推数组长度 / 对齐靠巧合</td><td>小事也要有标准答案</td></tr>
+    <tr><td><code>constexpr std::string / vector</code></td><td>编译期造不出字符串和动态数组</td><td>constexpr 解放的第二批受益者（配合 constexpr new）</td></tr>
+  </table>
+  </div>
+
+  <article class="example-card" id="md-ex-03">
+    <div class="ex-head">
+      <h3 class="ex-title">示例3：span——把「指针 + 长度」打包成类型</h3>
+      <div class="ex-meta"><span class="md-pill md-pill-20">C++20</span><span class="tag">需 -std=c++20</span><span class="tag amber">对照旧写法</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;cstddef&gt;
+#include &lt;iostream&gt;
+#include &lt;span&gt;
+
+// 旧式接口：数据和长度必须成对出现，靠注释约定
+int sum_old(const int* p, std::size_t n) {
+    int s = 0;
+    for (std::size_t i = 0; i &lt; n; ++i) s += p[i];
+    return s;
+}
+
+// C++20：span 一个参数同时携带「数据 + 长度」
+int sum_span(std::span&lt;const int&gt; data) {
+    int s = 0;
+    for (int x : data) s += x;
+    return s;
+}
+
+int main() {
+    int a[]{1, 2, 3, 4};
+    std::cout &lt;&lt; sum_old(a, 4) &lt;&lt; "\n";                   // 10：长度自己传，传错就是 UB
+    std::cout &lt;&lt; sum_span(a) &lt;&lt; "\n";                     // 10：数组自动转 span
+    std::cout &lt;&lt; sum_span(std::span(a).first(2)) &lt;&lt; "\n"; // 3：前缀视图，零复制
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">10
+10
+3</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>逐行解释</h4>
+      <ul>
+        <li><b>第6行</b>：旧接口把「数据」和「长度」拆成两个参数——<code>sum_old(a, 3)</code> 能编译，只是悄悄少算一个（或者越界）。</li>
+        <li><b>第13行</b>：<code>span&lt;const int&gt;</code> 自带长度，range-for 直接遍历；<code>.size()</code>、<code>.first(n)</code>、<code>.last(n)</code>、<code>.subspan(off, n)</code> 都是成员。</li>
+        <li><b>第23行</b>：<code>std::span(a)</code> 从数组推导，<code>.first(2)</code> 切出前缀<b>视图</b>——不复制任何数据。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>特点与坑</h4>
+      <ul>
+        <li>span 是<b>视图不是所有者</b>：底层数据没了，span 就悬空——它解决「接口传一半」的问题，不解决生命周期问题（那是 <code>vector</code> 的职责）。</li>
+        <li><code>span&lt;const int&gt;</code> 能从 <code>vector</code>、数组、<code>string</code> 隐式构造——这正是它替代「指针+长度」的接口基础。</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ================= 3. C++23 ================= -->
+  <h2 id="md-sec-23">3. C++23：把日常书写打磨顺滑 <span class="md-pill md-pill-23">C++23</span></h2>
+  <p>C++23 的气质和 20 不同：没有四大件式的地震，而是<b>把上一班车欠的「库」补齐、把每天要写的代码磨顺</b>。语言侧一面旗帜（deducing this），库侧一片丰收（print、expected、generator、flat_map、ranges 补全）。</p>
+
+  <h3>3.1 deducing this：四份重载合并成一份</h3>
+  <p>同一个成员函数逻辑，<code>const</code> 与非 <code>const</code> 各写一份、<code>&amp;</code>/<code>&amp;&amp;</code> 限定再翻倍——C++98 留下的重复代码量在这里达到顶峰。C++23 的<b>显式对象形参</b>（俗称 deducing this）把「this」变成一个普通参数，让模板自己推导限定：</p>
+  <div class="md-oldnew">
+    <div class="md-col md-old"><span class="md-chip">旧 · ≤C++20</span>
+      <pre><code class="cpp">struct Acc {
+    int bal;
+    int  get() const       { return bal; }
+    void add(int x)        { bal += x; }
+    void add(int x) const  { /* 逻辑重复，只能重抄 */ }
+    // ref-qualified 组合还要再来两份……
+};</code></pre>
+    </div>
+    <div class="md-arrow" aria-hidden="true"><span class="md-arrow-i" aria-hidden="true"></span><span>演进</span></div>
+    <div class="md-col md-new md-c23"><span class="md-chip">新 · C++23</span>
+      <pre><code class="cpp">struct Acc {
+    int bal;
+    int  get(this const Acc&amp; self)  { return self.bal; }
+    void add(this Acc&amp; self, int x) { self.bal += x; }
+};   // 一份定义，const / 非 const 自动适配</code></pre>
+    </div>
+  </div>
+  <div class="md-why md-c23"><span class="md-why-chip">WHY · 为什么出现这种写法</span>
+    <p>「this 隐式存在、类型靠限定符拼凑」是历史包袱：限定组合有 4+ 种，逻辑却常常只有一份。把 <code>this</code> 显式化后，它就是普通参数——能参与推导、能转发值类别，还顺手解决了两个老问题：<b>递归 lambda</b>（<code>auto fib = [](this auto&amp;&amp; self, int n) -&gt; int { ... self(n-1) ... };</code>）和 CRTP 静态多态的简化。这是 C++23 的「四大件之首」，也是编译器支持最久的 23 特性。</p>
+  </div>
+
+  <article class="example-card" id="md-ex-04">
+    <div class="ex-head">
+      <h3 class="ex-title">示例4：显式对象形参（deducing this）</h3>
+      <div class="ex-meta"><span class="md-pill md-pill-23">C++23</span><span class="tag">需 -std=c++23</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;iostream&gt;
+
+struct Acc {
+    int bal = 0;
+
+    // 旧写法：const / 非 const 各一份
+    int  get() const { return bal; }
+    void add(int x)  { bal += x; }
+
+    // C++23：「这个对象」自己当参数
+    int  get2(this const Acc&amp; self) { return self.bal; }
+    void add2(this Acc&amp; self, int x) { self.bal += x; }
+};
+
+int main() {
+    Acc a;
+    a.add(10);  a.add2(5);
+    std::cout &lt;&lt; a.get() &lt;&lt; " " &lt;&lt; a.get2() &lt;&lt; "\n";   // 15 15
+    const Acc&amp; ca = a;
+    std::cout &lt;&lt; ca.get2() &lt;&lt; "\n";                    // 15：同一份代码适配 const
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">15 15
+15</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>逐行解释</h4>
+      <ul>
+        <li><b>第11~12行</b>：<code>this const Acc&amp; self</code> 显式声明「调用者自己」；<code>get2</code> 在 const 对象上调用时，<code>self</code> 自动推导为 <code>const Acc&amp;</code>——一份定义适配所有限定。</li>
+        <li><b>第19~20行</b>：<code>ca.get2()</code> 走的就是第 11 行那一份代码。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>进阶</h4>
+      <ul>
+        <li><code>this auto&amp;&amp; self</code> 能感知值类别（左值/右值调用分别推导），成员函数链式调用「按值转发」不再需要 <code>&amp;</code>/<code>&amp;&amp;</code> 双份。</li>
+        <li>递归 lambda 是它最出名的用法：<code>[](this auto self, int n) { return n &lt; 2 ? n : self(n-1) + self(n-2); }</code>。</li>
+      </ul>
+    </div>
+  </article>
+
+  <h3>3.2 print / println：<code>printf</code> 与 <code>cout</code> 之争的终结</h3>
+  <div class="md-oldnew">
+    <div class="md-col md-old"><span class="md-chip">旧 · ≤C++20</span>
+      <pre><code class="cpp">printf("%s 的成绩是 %d，占比 %.0f%%\n",
+       name, score, ratio);        // %d 对 double？运行期照样执行（UB）
+
+std::cout &lt;&lt; name &lt;&lt; " 的成绩是 "
+          &lt;&lt; score &lt;&lt; "，占比 "
+          &lt;&lt; std::fixed &lt;&lt; std::setprecision(0)
+          &lt;&lt; ratio &lt;&lt; "%\n";       // 安全但啰嗦，状态还粘在流上</code></pre>
+    </div>
+    <div class="md-arrow" aria-hidden="true"><span class="md-arrow-i" aria-hidden="true"></span><span>演进</span></div>
+    <div class="md-col md-new md-c23"><span class="md-chip">新 · C++23</span>
+      <pre><code class="cpp">#include &lt;print&gt;
+
+std::println("{} 的成绩是 {}，占比 {:.0f}%",
+             name, score, ratio);  // 类型编译期检查 + 自动换行</code></pre>
+    </div>
+  </div>
+  <div class="md-why md-c23"><span class="md-why-chip">WHY · 为什么出现这种写法</span>
+    <p><code>printf</code> 的 <code>%d</code> 靠<b>运行期</b>解释，实参类型错了照样执行；<code>iostream</code> 安全但格式控制啰嗦，格式状态还会粘在流上忘记恢复。C++20 的 <code>std::format</code> 已把「编译期检查的占位符 + printf 式格式串」做好，C++23 的 <code>print/println</code> 只是补上「直接打印到 stdout」这一步——<b>一行代码，两头的好处都拿到</b>。这也是本页「语言先行、库补齐」的第二例：format 先行，print 补齐。</p>
+  </div>
+
+  <article class="example-card" id="md-ex-05">
+    <div class="ex-head">
+      <h3 class="ex-title">示例5：println 的格式化细节</h3>
+      <div class="ex-meta"><span class="md-pill md-pill-23">C++23</span><span class="tag">需 -std=c++23</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;print&gt;
+#include &lt;string&gt;
+
+int main() {
+    std::string name = "小椰";
+    int score = 92;
+
+    std::println("{} 的成绩是 {}，占比 {:.0f}%", name, score, 92.0 / 120.0 * 100);
+    std::println("{:&gt;6.2f}", 3.14159);   // 右对齐、总宽 6、两位小数
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">小椰 的成绩是 92，占比 77%
+  3.14</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>逐行解释</h4>
+      <ul>
+        <li><b>第8行</b>：<code>{}</code> 按顺序填参，<code>{:.0f}</code> 是 printf 家族的格式迷你语言（对齐、宽度、精度、填充 <code>{:&gt;6.2f}</code> 都支持）；占位符数量与实参不匹配是<b>编译错误</b>。</li>
+        <li><b>第9行</b>：宽度 6、右对齐，<code>3.14</code> 占 4 格，前面补两个空格——与 <code>printf("%6.2f")</code> 行为一致。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>顺带记</h4>
+      <ul>
+        <li><code>std::print(FILE*, ...)</code> 可打印到文件流（C++26 进一步扩到 <code>std::ofstream</code> 等流类型）。</li>
+        <li>自定义类型格式化：给类型特化 <code>std::formatter</code>，或提供 <code>format_as()</code>——按值类成员复用格式器。</li>
+      </ul>
+    </div>
+  </article>
+
+  <h3>3.3 <code>expected&lt;T, E&gt;</code>：把错误变成值</h3>
+  <p>错误处理的老三样各有硬伤：<b>错误码</b>（返回 <code>-1</code>）——调用方可以假装没看见，而且 <code>-1</code> 可能本来就是合法值；<b>异常</b>——控制流隐身、性能路径难审计；<b>断言</b>——发布版直接蒸发。<code>expected</code> 给出第四种答案：<b>成功时装值，失败时装原因，两条路都写在返回类型里</b>，编译器逼你显式面对：</p>
+  <div class="md-oldnew">
+    <div class="md-col md-old"><span class="md-chip">旧 · ≤C++20</span>
+      <pre><code class="cpp">int parse_int(const std::string&amp; s) {
+    // 失败返回 -1：调用方忘了检查也没人提醒
+    // 而且 -1 可能是合法解析结果
+}
+
+// 或者 throw：控制流看不见，性能路径难审计</code></pre>
+    </div>
+    <div class="md-arrow" aria-hidden="true"><span class="md-arrow-i" aria-hidden="true"></span><span>演进</span></div>
+    <div class="md-col md-new md-c23"><span class="md-chip">新 · C++23</span>
+      <pre><code class="cpp">std::expected&lt;int, std::string&gt;
+parse_int(const std::string&amp; s);   // 类型自描述
+
+if (!r) use(r.error());            // 不看就取值？
+else    use(*r);                   // 编译器提醒你先检查
+r.and_then(parse_int)              // 还能链式组合
+ .transform(square);</code></pre>
+    </div>
+  </div>
+  <div class="md-why md-c23"><span class="md-why-chip">WHY · 为什么出现这种写法</span>
+    <p>这是标准对函数式语言（Rust 的 <code>Result</code>、Haskell 的 <code>Either</code>）多年验证的回应：<b>错误是返回值的一部分，不是隐藏的控制流</b>。它不替代异常——异常适合「罕见的、跨多层传播的灾难」，expected 适合「常见的、可预期的失败」（解析失败、找不到配置、网络超时）。选哪个，从此是一道有标准答案的工程题。</p>
+  </div>
+
+  <article class="example-card" id="md-ex-06">
+    <div class="ex-head">
+      <h3 class="ex-title">示例6：expected 的两条路</h3>
+      <div class="ex-meta"><span class="md-pill md-pill-23">C++23</span><span class="tag">需 -std=c++23</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;expected&gt;
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+// 成功时给 int，失败时给原因——两条路都写在返回类型里
+std::expected&lt;int, std::string&gt; parse_int(const std::string&amp; s) {
+    if (s.empty()) return std::unexpected("空字符串");
+    for (char c : s)
+        if (c &lt; '0' || c &gt; '9') return std::unexpected("含非数字字符");
+    return std::stoi(s);
+}
+
+int main() {
+    auto ok  = parse_int("42");
+    auto bad = parse_int("4x2");
+
+    if (ok)   std::cout &lt;&lt; "解析成功：" &lt;&lt; *ok &lt;&lt; "\n";
+    if (!bad) std::cout &lt;&lt; "解析失败：" &lt;&lt; bad.error() &lt;&lt; "\n";
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">解析成功：42
+解析失败：含非数字字符</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>逐行解释</h4>
+      <ul>
+        <li><b>第7~10行</b>：失败就 <code>return std::unexpected(原因)</code>，成功就 <code>return 42</code>——两种结局走同一个返回类型，签名自描述。</li>
+        <li><b>第17~18行</b>：<code>if (ok)</code> / <code>if (!bad)</code> 先问有没有值，<code>*ok</code> 才取值、<code>.error()</code> 取原因。<code>value()</code> 无值时会抛异常（兜底路径）。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>单子式组合（链式传播错误）</h4>
+      <ul>
+        <li><code>r.and_then(g)</code>：有值就继续调 <code>g</code>（<code>g</code> 也返回 expected），无值就把错误传下去——一整条流水线只在末尾检查一次。</li>
+        <li><code>r.transform(f)</code>：有值就变换值；<code>r.or_else(h)</code>：无值就处理错误。</li>
+        <li><code>r.value_or(0)</code>：失败时给默认值——快速路径专用。</li>
+      </ul>
+    </div>
+  </article>
+
+  <h3>3.4 ranges 补齐：enumerate、zip 与 <code>ranges::to</code></h3>
+  <p>C++20 的 ranges 留了三块明显短板：拿不到下标、两条序列不能并肩、视图没法收成真容器。C++23 一次补齐——这三样恰好都是 Python 玩家习以为常的写法：</p>
+  <div class="md-oldnew">
+    <div class="md-col md-old"><span class="md-chip">旧 · ≤C++20</span>
+      <pre><code class="cpp">for (std::size_t i = 0; i &lt; v.size(); ++i)   // i 和元素两头照应
+    use(i, v[i]);
+
+for (std::size_t i = 0; i &lt; std::min(a.size(), b.size()); ++i)  // 并肩遍历
+    use(a[i], b[i]);
+
+std::vector&lt;int&gt; out;                        // 视图 → 容器要手抄
+for (int x : v | views::filter(f)) out.push_back(x);</code></pre>
+    </div>
+    <div class="md-arrow" aria-hidden="true"><span class="md-arrow-i" aria-hidden="true"></span><span>演进</span></div>
+    <div class="md-col md-new md-c23"><span class="md-chip">新 · C++23</span>
+      <pre><code class="cpp">for (auto [i, x] : v | views::enumerate)
+    use(i, x);                    // 下标+值 一次到手
+
+for (auto [a1, b1] : views::zip(a, b))
+    use(a1, b1);                  // 两条序列并肩配对
+
+auto out = v | views::filter(f)
+             | std::ranges::to&lt;std::vector&gt;();  // 流水线末端收容器</code></pre>
+    </div>
+  </div>
+  <div class="md-why md-c23"><span class="md-why-chip">WHY · 为什么出现这种写法</span>
+    <p>这三个适配器补的都是「最后一公里」：enumerate 把 <code>i</code> 从手工账本变成绑定值；zip 让「并行遍历」不再需要 <code>min(size)</code> 的人肉对齐；<code>ranges::to</code> 让流水线可以<b>一直用视图流动，需要落盘时一行收容器</b>。同班还有 <code>chunk / slide / chunk_by / adjacent / cartesian_product / repeat / stride</code> 一整批视图——ranges 自此从「能用」变成「顺手」。</p>
+  </div>
+
+  <article class="example-card" id="md-ex-07">
+    <div class="ex-head">
+      <h3 class="ex-title">示例7：enumerate / zip / ranges::to 三连</h3>
+      <div class="ex-meta"><span class="md-pill md-pill-23">C++23</span><span class="tag">需 -std=c++23</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;print&gt;
+#include &lt;ranges&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+int main() {
+    namespace views = std::views;
+    std::vector&lt;int&gt;         score{78, 92, 55, 84};
+    std::vector&lt;std::string&gt; name {"甲", "乙", "丙", "丁"};
+
+    for (auto [i, s] : score | views::enumerate)      // 下标+值 一起到手
+        if (i % 2 == 0) std::print("seat{}={} ", i, s);
+
+    for (auto [n, s] : views::zip(name, score))       // 两条序列并肩配对
+        std::print("{}={} ", n, s);
+
+    auto passed = score
+                | views::filter([](int s) { return s &gt;= 60; })
+                | std::ranges::to&lt;std::vector&gt;();      // 流水线末端收进真容器
+    std::println("pass={}", passed.size());            // 3
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">seat0=78 seat2=55 甲=78 乙=92 丙=55 丁=84 pass=3</code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>逐行解释</h4>
+      <ul>
+        <li><b>第11~12行</b>：<code>views::enumerate</code> 产出 <code>(下标, 元素)</code> 对，配合结构化绑定一次拆开——旧写法的「手工账本 <code>i</code>」消失。</li>
+        <li><b>第14~15行</b>：<code>views::zip(name, score)</code> 两条序列并肩；长度不齐时按短的截断。</li>
+        <li><b>第17~19行</b>：<code>ranges::to&lt;std::vector&gt;()</code> 把流水线末端收成真实容器——C++20 时代要手写循环 <code>push_back</code> 的最后一步。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>同班同学</h4>
+      <ul>
+        <li><code>views::chunk(3)</code> 每 3 个一组；<code>views::slide(2)</code> 滑窗；<code>views::chunk_by(pred)</code> 按条件分组；<code>views::adjacent&lt;2&gt;</code> 相邻成对。</li>
+        <li>算法侧补齐：<code>ranges::contains / starts_with / ends_with / fold_left / find_last / shift_left</code>——折叠 <code>fold_left(v, 0, std::plus{})</code> 一行求和。</li>
+      </ul>
+    </div>
+  </article>
+
+  <h3>3.5 <code>generator</code>：协程终于有了官方「箱子」</h3>
+  <p>2.4 节说过：C++20 的协程只给机制不给箱子，想 co_yield 一个序列得先手写几十行 <code>promise_type</code>。C++23 补上 <code>std::generator</code>——「生成序列」从此是一行声明的事：</p>
+
+  <article class="example-card" id="md-ex-08">
+    <div class="ex-head">
+      <h3 class="ex-title">示例8：std::generator 斐波那契</h3>
+      <div class="ex-meta"><span class="md-pill md-pill-23">C++23</span><span class="tag">需 -std=c++23</span><span class="tag amber">20 的机制 + 23 的箱子</span></div>
+    </div>
+    <pre class="ex-code"><code class="cpp">#include &lt;generator&gt;   // C++23：协程终于有了官方「箱子」
+#include &lt;print&gt;
+
+std::generator&lt;int&gt; fib() {
+    int a = 0, b = 1;
+    while (true) {
+        co_yield a;                  // 暂停：把 a 交出去，下次从这里继续
+        int t = a + b;
+        a = b;
+        b = t;
+    }
+}
+
+int main() {
+    int count = 0;
+    for (int x : fib()) {            // 惰性：要一个才算一个
+        std::print("{} ", x);
+        if (++count == 7) break;
+    }
+    std::println("");
+    return 0;
+}</code></pre>
+    <div class="ex-btns"></div>
+    <div class="ex-output">
+      <div class="ex-output-label">▶ 预期输出</div>
+      <pre><code class="output-text">0 1 1 2 3 5 8 </code></pre>
+    </div>
+    <div class="ex-explain">
+      <h4>逐行解释</h4>
+      <ul>
+        <li><b>第4~11行</b>：<code>while (true)</code> 的「无限」在这里完全合法——协程是<b>惰性</b>的，调用方要几个才推进几步。</li>
+        <li><b>第7行</b>：<code>co_yield a</code> 把 <code>a</code> 交给 for 循环后<b>暂停</b>；下次迭代从这一行的下一句继续，<code>a</code>、<code>b</code> 的值原样保留（这就是协程与普通函数的本质区别）。</li>
+        <li><b>第16~18行</b>：消费端 <code>break</code> 后，协程帧随之销毁——无限序列 + 有限消费，正是「按需取用」。</li>
+      </ul>
+    </div>
+    <div class="ex-variants">
+      <h4>对比旧写法</h4>
+      <ul>
+        <li>用 <b>迭代器类</b> 写同一件事要定义 begin/end/++/* 五件套（第 10 章的迭代器协议）；用 <b>回调</b> 写则控制流倒置。generator 把两种样板都省掉。</li>
+        <li>C++26 继续扩展协程库（层级调度、<code>std::execution</code> 里也大量使用 sender 协程）。</li>
+      </ul>
+    </div>
+  </article>
+
+  <h3>3.6 C++23 其余新件速览</h3>
+  <p>剩下的按「语言 / 库」分两表收尾——每行保留同一个格式：替代了什么、为什么。</p>
+  <div class="tbl-scroll">
+  <table class="data-table">
+    <tr><th>语言小件</th><th>替代的旧写法</th><th>一句话理由</th></tr>
+    <tr><td><code>if consteval</code></td><td><code>std::is_constant_evaluated()</code> 函数调用</td><td>「现在是不是编译期」升级为语法，分支更直白</td></tr>
+    <tr><td><code>auto(x)</code> 衰变拷贝</td><td><code>static_cast&lt;std::decay_t&lt;decltype(x)&gt;&gt;(x)</code></td><td>把数组退化成指针、引用退化成值的惯用法一行化</td></tr>
+    <tr><td>多维下标 <code>a[i, j]</code></td><td><code>operator()(i, j)</code> 或 <code>map&lt;pair&gt;</code></td><td><code>operator[]</code> 终于可以收多个参数——数学写法回归</td></tr>
+    <tr><td><code>static operator()</code></td><td>无状态 lambda 里多余的 <code>this</code></td><td>调用不取 this，代码更短（对 lambda 自动适用）</td></tr>
+    <tr><td><code>1uz</code> 字面量后缀</td><td><code>size_t(0)</code> / <code>0u</code> 的类型陷阱</td><td><code>uz</code> = <code>size_t</code>、<code>z</code> = <code>ptrdiff_t</code>，天生正确</td></tr>
+    <tr><td><code>#elifdef</code> / <code>#elifndef</code></td><td><code>#elif defined(X)</code></td><td>预处理链更顺眼</td></tr>
+    <tr><td><code>import std;</code></td><td>十几个 <code>#include</code></td><td>整个标准库打包成一个模块（依赖 modules 的落地进度）</td></tr>
+  </table>
+  </div>
+  <div class="tbl-scroll">
+  <table class="data-table">
+    <tr><th>库小件</th><th>替代的旧写法 / 痛点</th><th>一句话理由</th></tr>
+    <tr><td><code>std::flat_map / flat_set</code></td><td><code>map</code> 的链式节点（缓存不友好）</td><td>有序 vector 底层，查询快一截；代价是插入 O(n)——读多写少的场景专用</td></tr>
+    <tr><td><code>std::mdspan</code></td><td>手算下标 <code>i * n + j</code></td><td>多维视图（span 的多维版），布局策略可换；26 补 <code>submdspan</code></td></tr>
+    <tr><td>optional 单子操作 <code>and_then / transform / or_else</code></td><td>层层判空嵌套</td><td>「可能没有的值」也能链式组合</td></tr>
+    <tr><td><code>std::move_only_function</code></td><td><code>function</code> 要求可拷贝，装不下 <code>unique_ptr</code> 捕获</td><td>移动-only 的可调用包装</td></tr>
+    <tr><td><code>std::stacktrace</code></td><td>崩溃现场靠猜</td><td>标准化的栈回溯打印（平台支持见编译器文档）</td></tr>
+    <tr><td><code>std::string::contains</code></td><td><code>find(s) != npos</code></td><td>直说</td></tr>
+    <tr><td><code>resize_and_overwrite</code></td><td>反复 assign 浪费拷贝</td><td>一次性给出原始缓冲，自己写完设长度</td></tr>
+    <tr><td><code>std::spanstream</code></td><td>为了流接口把数据拷进 stringstream</td><td>直接在 span 上开流，零拷贝</td></tr>
+    <tr><td><code>std::unreachable</code></td><td>「这分支到不了」只能写注释</td><td>显式标记；真走到即 UB——诚实标注「这是你的责任」</td></tr>
+    <tr><td><code>std::byteswap / to_underlying / forward_like / invoke_r / bind_back / out_ptr</code></td><td>散落在各项目的惯用法</td><td>小工具也有标准答案</td></tr>
+  </table>
+  </div>
+
+  <!-- ================= 4. C++26 ================= -->
+  <h2 id="md-sec-26">4. C++26：已冻结的方向，正在到来的工具箱 <span class="md-pill md-pill-26">C++26</span></h2>
+  <div class="note"><b>阅读姿势：</b>截至本页更新，C++26 的<b>特性集合已经冻结</b>（2025 年年中），标准文本正在定稿路上，编译器以实验开关陆续跟进。把这一节当「读得懂的新代码 + 判断新闻的坐标系」来用，不当「马上能用的工具」。</div>
+
+  <h3>4.1 反射 Reflection：让编译器看见你写的每一个名字</h3>
+  <p>「枚举值转字符串」是所有 C++ 项目的必备苦工：手写 <code>switch</code> 映射、宏注册表，或者干脆上外部代码生成器——每加一个枚举值都要人肉同步。C++26 的静态反射把「程序自己的结构」变成编译期数据：</p>
+  <div class="md-oldnew">
+    <div class="md-col md-old"><span class="md-chip">旧 · ≤C++23</span>
+      <pre><code class="cpp">const char* name(Color c) {          // 每加一个枚举值都要手工同步
+    switch (c) {
+        case Color::Red:   return "Red";
+        case Color::Green: return "Green";
+        case Color::Blue:  return "Blue";
+    }
+    return "?";
+}</code></pre>
+    </div>
+    <div class="md-arrow" aria-hidden="true"><span class="md-arrow-i" aria-hidden="true"></span><span>演进</span></div>
+    <div class="md-col md-new md-c26"><span class="md-chip">新 · C++26（P2996 语法）</span>
+      <pre><code class="cpp">template &lt;class E&gt;                   // 对任意枚举都成立
+constexpr std::string_view name(E value) {
+    template for (constexpr auto e : std::meta::enumerators_of(^^E))
+        if ([:e:] == value) return std::meta::identifier_of(e);
+    return "?";
+}</code></pre>
+      <span class="md-frag"><code>^^E</code> 拿类型的反射元信息，<code>[:e:]</code> 把元信息拼回真实代码，<code>template for</code> 展开所有枚举值——这是提案语法，编译器尚未全面支持。</span>
+    </div>
+  </div>
+  <div class="md-why md-c26"><span class="md-why-chip">WHY · 为什么出现这种写法</span>
+    <p>序列化、ORM 映射、GUI 绑定、调试打印——这些「按成员/枚举值机械展开」的代码，过去全靠宏和代码生成器，工具链各玩各的。反射把「读取程序结构」做成标准库（<code>std::meta</code>），展开结果仍是<b>普通 C++ 代码</b>，编译器全程类型检查。它回应的问题可以一句话概括：<b>凡是「按结构重复」的代码，都应该由编译器替你写</b>。</p>
+  </div>
+
+  <h3>4.2 契约 Contracts：把「约定」写进签名</h3>
+  <p><code>assert</code> 的三宗罪：被 <code>NDEBUG</code> 一刀切；只属于函数体内，调用方看不见；表达不了「谁的责任」。「调用方必须保证 <code>lo &lt;= hi</code>」这类约定，过去只能写在注释里。契约把它写进<b>函数签名</b>：</p>
+  <div class="md-oldnew">
+    <div class="md-col md-old"><span class="md-chip">旧 · ≤C++23</span>
+      <pre><code class="cpp">// 约定：调用方保证 lo &lt;= hi（这句话编译器看不见）
+int clamp(int x, int lo, int hi) {
+    assert(lo &lt;= hi);        // NDEBUG 一定义就人间蒸发
+    if (x &lt; lo) return lo;
+    if (x &gt; hi) return hi;
+    return x;
+}</code></pre>
+    </div>
+    <div class="md-arrow" aria-hidden="true"><span class="md-arrow-i" aria-hidden="true"></span><span>演进</span></div>
+    <div class="md-col md-new md-c26"><span class="md-chip">新 · C++26（P2900 语法）</span>
+      <pre><code class="cpp">int clamp(int x, int lo, int hi)
+    pre  (lo &lt;= hi)                          // 前置条件：调用方的责任
+    post (r : lo &lt;= r &amp;&amp; r &lt;= hi);            // 后置条件：返回值必在区间内
+
+// 函数体内还能 contract_assert(x &gt; 0);   // 中途不变量
+// 评估语义（ignore / observe / enforce）由构建配置选择</code></pre>
+    </div>
+  </div>
+  <div class="md-why md-c26"><span class="md-why-chip">WHY · 为什么出现这种写法</span>
+    <p>契约的本质是<b>把接口约定从注释升级为代码</b>：签名即文档（读函数原型就知道谁保证什么），违反即报错（enforce 模式下运行期检查），发布构建可整体降级为 ignore——同一行代码在调试/发布两种构建里有不同强度，而不是像 assert 那样非黑即白。它是「正确性」主题在语言层的收官：20 让错误可检查（concepts），26 让约定可执行（contracts）。</p>
+  </div>
+
+  <h3>4.3 <code>std::execution</code>：异步的统一模型</h3>
+  <p>C++ 的异步工具长期碎片化：<code>std::async</code>、future/promise、回调、线程池各自为政，组合两个异步操作要么嵌套回调要么人肉同步。<code>std::execution</code>（senders/receivers 模型）给出统一抽象：<b>一切异步工作都是 sender（一段可以连接、调度、组合的工作描述）</b>：</p>
+  <pre><code class="cpp">using namespace std::execution;
+
+sender auto job = schedule(pool.get_scheduler())      // ① 从线程池拿执行时机
+               | then([] { return load(); })          // ② 在该时机上做一步
+               | then([](Data d) { return work(d); }); // ③ 结果接着走下一棒
+
+this_thread::sync_wait(std::move(job));               // 等整条链完成</code></pre>
+  <p class="small muted">↑ 示意代码：sender 管道和 ranges 管道长得像——「描述工作」与「执行工作」分离，调度、取消、错误传播都在框架内标准化。</p>
+  <div class="md-why md-c26"><span class="md-why-chip">WHY · 为什么出现这种写法</span>
+    <p>这是「异步失控」痛点十年演进后的终点站：C++11 给了线程和 future（能用但组合性差），C++20 给了协程（表达力强但缺统一调度），<code>std::execution</code> 把调度器、取消、错误路径全部收进一个模型，而且 sender 可以<code>co_await</code>——协程与线程池从此共享同一套底座。</p>
+  </div>
+
+  <h3>4.4 其余方向速览</h3>
+  <div class="tbl-scroll">
+  <table class="data-table">
+    <tr><th>方向</th><th>替代的旧写法 / 痛点</th><th>一句话理由</th></tr>
+    <tr><td><code>std::simd</code></td><td>编译器自动向量化「靠缘分」、SIMD 内建不可移植</td><td>显式数据并行类型：写法可移植，性能意图明确</td></tr>
+    <tr><td><code>#embed</code></td><td><code>xxd</code> 把资源文件生成头文件</td><td>二进制文件编译期直接嵌入数组</td></tr>
+    <tr><td>pack indexing <code>T...[0]</code></td><td><code>std::tuple_element</code> 绕路取参数包元素</td><td>直接下标，一行</td></tr>
+    <tr><td>占位符 <code>_</code></td><td><code>[[maybe_unused]]</code> + 起名困难</td><td><code>auto _</code> 可重复声明；结构化绑定里随便扔</td></tr>
+    <tr><td><code>= delete("原因")</code></td><td>删除原因只能写注释</td><td>禁用接口时直接告诉用户为什么</td></tr>
+    <tr><td>constexpr 异常</td><td>编译期错误处理只能 <code>static_assert</code></td><td>throw/catch 进编译期，常量求值也能走异常路径</td></tr>
+    <tr><td>erroneous behavior</td><td>读未初始化变量 = 纯 UB</td><td>改为「错误但有定义的值」——工具更容易诊断，UB 面积缩小</td></tr>
+    <tr><td><code>std::breakpoint / is_debugger_present</code></td><td>内建 asm 或平台 API</td><td>调试交互标准化</td></tr>
+    <tr><td><code>std::text_encoding</code></td><td>文本编码靠约定</td><td>类型化的编码标识</td></tr>
+    <tr><td><code>std::add_sat</code> 等饱和算术</td><td>手写 clamp 防溢出</td><td>溢出即饱和的标准运算（音频/图像常用）</td></tr>
+    <tr><td><code>std::linalg</code></td><td>每个项目自带 BLAS 封装</td><td>基于 mdspan 的线性代数标准接口</td></tr>
+    <tr><td>hazard pointer / RCU</td><td>各家自研的读多写少同步方案</td><td>无锁读的两大经典算法进标准</td></tr>
+    <tr><td><code>std::function_ref</code></td><td>接口收 <code>function</code> 却只想借用可调用体</td><td>非拥有的可调用视图（对应 string → string_view 的关系）</td></tr>
+    <tr><td><code>std::indirect / polymorphic</code></td><td>手写 <code>unique_ptr + clone</code></td><td>带值语义的可拷贝/多态持有箱</td></tr>
+    <tr><td><code>print</code> 到文件流、<code>runtime_format</code></td><td>print 只能 stdout、格式串必须字面量</td><td>补齐 format/print 的边角</td></tr>
+  </table>
+  </div>
+
+  <!-- ================= 5. 对照总表 ================= -->
+  <h2 id="md-sec-map">5. 旧 → 新 对照总表</h2>
+  <p>本页所有「演进」浓缩成一张表。读法：先看旧写法哪一栏扎心，再看新写法，最后核对版本号——<b>版本号决定了你现在能不能用</b>。</p>
+  <div class="tbl-scroll">
+  <table class="data-table md-map">
+    <tr><th>旧写法（≤C++17）</th><th>新写法</th><th>版本</th><th>解决了什么</th></tr>
+    <tr><td><code>sort(v.begin(), v.end())</code></td><td><code>ranges::sort(v)</code></td><td>20</td><td>迭代器配对样板</td></tr>
+    <tr><td>手写六个比较运算符</td><td><code>operator&lt;=&gt;(...) = default</code></td><td>20</td><td>比较逻辑不一致的 bug</td></tr>
+    <tr><td>模板无约束 / <code>enable_if</code></td><td><code>template&lt;std::integral T&gt;</code></td><td>20</td><td>一屏模板报错、接口不自描述</td></tr>
+    <tr><td>手写循环 + 临时容器</td><td><code>v | filter | transform</code></td><td>20</td><td>中间容器的分配与可读性</td></tr>
+    <tr><td>回调地狱 / 裸线程等待</td><td><code>co_await</code> / 协程</td><td>20</td><td>异步控制流隐身</td></tr>
+    <tr><td><code>#include</code> 复制粘贴</td><td><code>export module</code> / <code>import</code></td><td>20</td><td>编译时间、宏泄漏</td></tr>
+    <tr><td><code>const int* p, size_t n</code></td><td><code>std::span&lt;const int&gt;</code></td><td>20</td><td>「指针+长度」只传一半</td></tr>
+    <tr><td><code>printf</code> / <code>cout</code></td><td><code>format</code> → <code>println</code></td><td>20→23</td><td>不安全 / 啰嗦二选一</td></tr>
+    <tr><td><code>struct Date d{2026,12,8}</code></td><td><code>.year = 2026</code> 指定初始化</td><td>20</td><td>位置初始化含义靠猜</td></tr>
+    <tr><td>「必须编译期」靠宏硬凑</td><td><code>consteval / constinit</code></td><td>20</td><td>编译期语义无法表达</td></tr>
+    <tr><td>返回 <code>-1</code> 或抛异常</td><td><code>std::expected&lt;T,E&gt;</code></td><td>23</td><td>错误路径可隐身</td></tr>
+    <tr><td>成员函数限定组合四份重载</td><td><code>(this auto&amp;&amp; self)</code></td><td>23</td><td>同一逻辑抄四遍</td></tr>
+    <tr><td>手写下标 <code>v[i]</code></td><td><code>views::enumerate</code></td><td>23</td><td>i 与元素两头照应</td></tr>
+    <tr><td><code>min(size)</code> 人肉对齐双循环</td><td><code>views::zip</code></td><td>23</td><td>并行遍历样板</td></tr>
+    <tr><td>迭代器五件套实现序列</td><td><code>std::generator</code> + <code>co_yield</code></td><td>23</td><td>惰性序列的样板代码</td></tr>
+    <tr><td><code>map</code>（读多写少）</td><td><code>flat_map</code></td><td>23</td><td>缓存不友好</td></tr>
+    <tr><td>枚举名映射 / 宏注册表</td><td>静态反射 <code>^^T</code> / <code>[:x:]</code></td><td>26</td><td>「按结构重复」的人肉劳动</td></tr>
+    <tr><td><code>assert</code> + 注释约定</td><td><code>pre / post</code> 契约</td><td>26</td><td>接口约定编译器看不见</td></tr>
+    <tr><td>async/future/回调各玩各的</td><td><code>std::execution</code></td><td>26</td><td>异步模型碎片化</td></tr>
+  </table>
+  </div>
+
+  <!-- ================= 6. 取舍 ================= -->
+  <h2 id="md-sec-mix">6. 取舍：什么时候用新写法</h2>
+  <div class="warn"><b>考场与课程环境：</b>OJ 与判分环境的 <code>-std</code> 版本要先确认；课程默认按 C++11/14 出题判分，<b>用本页写法前先问老师</b>。本站其余章节刻意使用兼容写法，不是「落后」，是「考试的方言」。</div>
+  <div class="warn"><b>团队代码库：</b>统一编译开关是前提（CI 里固定 <code>-std</code>）；新特性按「团队共识 + 编译器三件套（GCC/Clang/MSVC）都支持」两道门启用。查支持进度用 cppreference 的 <b>Compiler Support</b> 表，别靠口口相传。</div>
+  <div class="note"><b>新 ≠ 自动更好：</b>modules 方向已定但工具链仍在磨合；协程心智负担大、没配套库时别硬上；<code>flat_map</code> 查询快但插入 O(n)——每个新工具都有适用面，本页每张表都保留了「一句话理由」就是提醒你先问场景再选型。</div>
+  <div class="tip"><b>学习顺序建议：</b>先吃透 C++20 四大件的<b>概念层</b>（写得出、读得懂），再挑一两个库特性深入（<code>format/print</code>、<code>span</code>、<code>expected</code> 是回报率最高的三个）；C++26 内容以「能读懂新闻、能认出提案语法」为达标线。</div>
+
+  <!-- ================= 7. 互动练习 ================= -->
+  <h2 id="md-sec-lab">7. 互动练习：拼回一条 C++20 流水线</h2>
+  <article class="example-card" id="md-ex-09">
+    <div class="ex-head">
+      <h3 class="ex-title">练习：把「前五个整数的平方」流水线排回正确顺序</h3>
+      <div class="ex-meta"><span class="md-pill md-pill-20">C++20</span><span class="tag purple">互动练习</span></div>
+    </div>
+    <p>下面 10 行是完整的现代 C++ 程序，顺序被打乱了。请拖动（或用 ↑↓ 按钮）恢复成「头文件 → 入口 → 建无限序列 → 截断 → 变换 → 消费 → 收尾」的正确结构：</p>
+    <div class="widget-parsons"><script type="application/json" class="parsons-data">{ "title": "拼回流水线", "items": [
+      "#include <print>",
+      "#include <ranges>",
+      "int main() {",
+      "    namespace views = std::views;",
+      "    auto squares = views::iota(1)",
+      "                 | views::take(5)",
+      "                 | views::transform([](int x) { return x * x; });",
+      "    for (int s : squares) std::print(\"{} \", s);",
+      "    std::println(\"\");",
+      "}"
+    ], "hint": "先备好两个头文件和 main；iota(1) 是无限序列，必须用 take(5) 截断；transform 平方放在 take 之后；最后 for 消费、println 收尾。",
+    "explain": "views::iota(1) 是 1,2,3,… 的惰性无限视图——没有 take(5) 截断它就永远不结束；transform 逐个平方；整条管道直到 for 循环来「拉」数据时才真正计算。这就是 C++20 范围编程的形状。" }</script></div>
+  </article>
+
+  <!-- ================= 8. 随堂测验 ================= -->
+  <section class="quiz" data-source="modern">
+    <script type="application/json" class="quiz-data">{ "title": "随堂测验：紧跟潮流",
+      "questions": [
+        { "type": "mcq", "q": "C++20 被称为「四大件」的语言特性是？",
+          "options": ["概念、范围、协程、模块", "format、span、jthread、位操作", "auto、lambda、移动语义、智能指针", "结构化绑定、optional、variant、string_view"], "answer": 0,
+          "explain": "四大件 = concepts / ranges / coroutines / modules。B 是 20 的库精选；C 属于 C++11；D 属于 C++17。" },
+        { "type": "mcq", "q": "为聚合类型 default 了 operator&lt;=&gt; 且<b>没有</b>显式声明 operator== 时，六个比较运算符还缺吗？",
+          "options": ["不缺：== 会被隐式 default 生成", "缺 == 与 !=", "缺 &lt; 和 &gt;", "缺 &lt;= 与 &gt;="], "answer": 0,
+          "explain": "C++20 规定：声明了 default 的 &lt;=&gt; 而没有显式 == 时，== 会被隐式声明为 default。工程惯例仍显式补一行 default ==，让意图一目了然；注意手写（非 default）&lt;=&gt; 时必须自己补 ==。" },
+        { "type": "tf", "q": "C++20 指定初始化器允许不按成员声明顺序书写。",
+          "answer": false,
+          "explain": "必须按声明顺序：跳过成员可以（零初始化），乱序直接编译错误——比 C99 更严格。" },
+        { "type": "mcq", "q": "<code>std::span</code> 替代的旧写法是？",
+          "options": ["迭代器 begin/end 配对", "指针 + 长度成对出现的接口参数", "宏定义常量", "printf 格式化"], "answer": 1,
+          "explain": "span 把「数据指针 + 长度」打包成一个轻量视图，接口不可能只传一半；它不管理生命周期（那是 vector 的事）。" },
+        { "type": "mcq", "q": "与 printf 相比，<code>std::println</code> 的核心优势是？",
+          "options": ["运行更快", "占位符与实参由编译器检查类型，且自动补换行", "不需要头文件", "支持任意类型的二进制输出"], "answer": 1,
+          "explain": "printf 的 %d 靠运行期解释，类型错了照样执行（UB）；format/println 的占位符在编译期检查，数量不匹配直接编译错误。" },
+        { "type": "mcq", "q": "<code>std::expected&lt;T, E&gt;</code> 的设计动机是？",
+          "options": ["替代 vector 作为默认容器", "把错误变成返回值的一部分：调用方必须显式面对失败，还能用 and_then 等组合", "让异常抛得更快", "替代 assert 做发布版检查"], "answer": 1,
+          "explain": "expected 适合「常见的、可预期的失败」；异常适合「罕见的、跨多层传播的灾难」——两者分工而不是替代。" },
+        { "type": "fill", "q": "补全：同时拿到下标和元素的 C++23 写法 <code>for (auto [i, x] : v | views::____)</code>",
+          "answer": ["enumerate"], "explain": "views::enumerate 把 (下标, 元素) 打包成对，配合结构化绑定一次拆开——这是 Python enumerate 的 C++ 化。" },
+        { "type": "tf", "q": "C++20 的协程自带 <code>std::generator</code>，可以直接 co_yield 生成序列。",
+          "answer": false,
+          "explain": "C++20 只给语言机制（co_await/co_yield/co_return），想要生成器得手写几十行 promise_type 外壳；std::generator 到 C++23 才进标准库——「语言先行、库补齐」的活例子。" },
+        { "type": "mcq", "q": "C++23 deducing this（显式对象形参）主要解决什么？",
+          "options": ["模板编译变慢", "同一逻辑因 const/&amp;/&amp;&amp; 限定不同要写多份成员函数重载", "lambda 捕获变量过多", "数组越界难排查"], "answer": 1,
+          "explain": "把 this 显式化为参数后，一份定义自动适配所有 cv/引用限定组合；顺带解决了递归 lambda 与 CRTP 的样板。" },
+        { "type": "mcq", "q": "契约（C++26 的 pre/post）与 assert 的本质区别是？",
+          "options": ["契约检查更快", "契约写进函数签名、属于接口的一部分，评估语义可按构建配置选择；assert 被 NDEBUG 一刀切", "契约只能在运行期检查", "assert 是 C++26 新增的"], "answer": 1,
+          "explain": "契约把「调用方必须保证什么 / 函数保证返回什么」写在签名上——签名即文档；评估语义（ignore/observe/enforce）按构建选择强度，不再非黑即白。" }
+      ] }</script>
+  </section>
+
+  <!-- ================= 9. 小结 ================= -->
+  <h2>小结</h2>
+  <div class="keypoint">本页主线只有一句话：<b>新写法 = 旧痛点 + 编译期化</b>。C++20 用四大件还清「模板难用 / 迭代器繁琐 / 异步失控 / 头文件复制粘贴」四笔旧债，再用 <code>&lt;=&gt;</code>、指定初始化器、<code>consteval</code> 把样板代码和错误前移；C++23 补库、磨书写（print、expected、deducing this、enumerate/zip、generator）；C++26 把「正确性」写进语言（契约、反射、execution）。读新代码时先问「它替代了什么」，写新代码时先看「团队版本开关」——追赶潮流的正确姿势是：<b>看得懂在前，用得上在后</b>。</div>
+  <p>继续深入：<a href="chapters/ch09-move-smart-pointers.html">第9章 移动语义与智能指针</a> · <a href="chapters/ch10-templates-stl.html">第10章 模板与 STL</a> · <a href="chapters/ch12-lambda-modern-cpp.html">第12章 Lambda 与现代 C++</a> · <a href="cheatsheets.html">速查表</a></p>
+
+  </main>
+
+<script src="assets/js/highlight.js"></script>
+<script src="assets/js/toc.js"></script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/quiz.js"></script>
+<script src="assets/js/interactive.js"></script>
+<script src="assets/js/teacher.js"></script>
+<script src="assets/js/mastery.js"></script>
+<script src="assets/js/present.js"></script>
+<script src="assets/js/glossary-data.js"></script>
+<script src="assets/js/glossary.js"></script>
+<script src="assets/js/page-toc.js"></script>
+</body>
+</html>

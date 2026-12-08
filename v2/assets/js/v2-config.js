@@ -552,7 +552,8 @@
       bughunt: { kicker: "CASE BOARD", title: "找错案件板", lead: "每段代码是一份案卷，只有一行是真正的凶手。" },
       classroom: { kicker: "LECTURE LOG", title: "蔡蔡的小课堂", lead: "每一次课都是一份听课存档：按班级与日期归档，点开一期，把当堂代码重新单步走一遍。" },
       "classroom-20261115": { kicker: "LECTURE REVIEW", title: "期中复习专题 · 生科院+0991", lead: "2026-11-15 的复习课主线：框架 → cout/cin → 变量 → 句子·词组·单词 → if → switch → for → 九九乘法表 → 数组。" },
-      "classroom-20261205": { kicker: "LECTURE REVIEW", title: "上机考试专题 · 伯苓学院（备课稿）", lead: "2026-12-05 的备课讲义主线：OJ 与判题 → 前置梳理 → n×m 乘法口诀表 → 排序三部曲 → 排序演示工作台 → 递归三要素与三例 → 进阶八皇后 → 拔尖作业：逆序对。" }
+      "classroom-20261205": { kicker: "LECTURE REVIEW", title: "上机考试专题 · 伯苓学院（备课稿）", lead: "2026-12-05 的备课讲义主线：OJ 与判题 → 前置梳理 → n×m 乘法口诀表 → 排序三部曲 → 排序演示工作台 → 递归三要素与三例 → 进阶八皇后 → 拔尖作业：逆序对。" },
+      modern: { kicker: "FRONTIER TRACK", title: "紧跟潮流 · 现代 C++ 演进", lead: "C++20 → 23 → 26：每一个新写法都是对一段旧痛点的回答。沿版本铁轨前进，看清语言为什么长成今天的样子。" }
     }
   };
 })();
